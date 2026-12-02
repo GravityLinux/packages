@@ -35,47 +35,49 @@
   },
   "uboot-tools": {
     "kind": "spec",
-    "note": "Asahi/Fedora source plus nine checked-in Gravity patches through a2f6913694ff26908c16948af3f8372429782263; see UPSTREAM.md."
+    "upstream_url": "https://github.com/GravityLinux/u-boot.git",
+    "upstream_branch": "neo-bringup",
+    "upstream_ref": "29272e482c6c54409263478436678bbddd31e477",
+    "note": "Asahi/Fedora source plus Gravity patches through a2f6913694ff, experimental Neo delta through 29272e482c6c, and T8132 MTP live-handoff patches; see UPSTREAM.md."
+  },
+  "beatdropd": {
+    "kind": "git",
+    "url": "https://github.com/GravityLinux/beatdropd.git",
+    "ref": null,
+    "archive": "beatdropd-0.1.0.tar.gz",
+    "root": "beatdropd-0.1.0",
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge. Publish GravityLinux/beatdropd and pin its commit before building."
   },
   "gravity-audio-j713": {
     "kind": "spec",
-    "note": "J713 (MacBook Air 13\", M4) UCM profiles, WirePlumber DSP rules and speakersafetyd profile, added to Fedora's alsa-ucm-asahi 10, asahi-audio 4.1 and speakersafetyd 2.0.1 without changing them; see gravity-audio-j713/README.md."
+    "note": "J713 (MacBook Air 13\", M4) headphone and AOP microphone UCM profiles and WirePlumber mic rule, added to Fedora's alsa-ucm-asahi 10 and asahi-audio 4.1. Internal speakers are handled by beatdropd."
   },
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "f5f5d4520587b6b8e2d8eb4d866baae129f47765",
+    "ref": "5b13a57c5d5d2d9be76231d1bab8bf1758d26ef8",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "M4 bring-up on top of GravityLinux/bootloader main 79ff30c70f06: T8132 GPU calibration and core mask, MTP and AOP DAPF setup, system-level cache, CPU frequency init, ISP heap, NO_DISPLAY build, and m1n1.conf.example restored. Preserve DCP firmware-version and firmware-compat as 26.6.2; pair with the kernel's exact actual-version check."
+    "note": "GravityLinux/bootloader PR_audio_calibration on top of main (96e1e997): M4/M4 Pro/Max + Neo display/GPU/ISP/CIO/GAPF handoff plus /chosen Apple audio calibration forwarding for beatdropd."
   },
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "12418e50125a72749a75917db578db55ea42704c",
+    "ref": "3c85b18a0277cc4825939ef4232d13aedc8adc05",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Publish this locally pinned scripts commit to the Gravity repository."
-  },
-  "gravity-installer": {
-    "kind": "git",
-    "url": "https://github.com/GravityLinux/installer.git",
-    "ref": "f54140ea4957363c6fcdd8f1699b2e38730603ab",
-    "archive": "gravity-installer-0.9.1.tar.gz",
-    "omit_submodules": [
-      "artwork",
-      "bootloader"
-    ],
-    "root": "gravity-installer-0.9.1",
-    "note": "Qualified recovery extraction plus J713/J773g firmware profiles and boot-logo variable parsing."
+    "note": "Experimental branch (3c85b18): unified scripts + python3-gravity_firmware (retiring gravity-installer), Neo MTP initramfs retry, beatdropd 3-tier speaker tuning extractor, Neo oca2/wcal calibration, and all 11 board profiles."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"
   },
   "gravity-repos": {
+    "kind": "spec"
+  },
+  "gravity-repos-experimental": {
     "kind": "spec"
   },
   "gravity-remix-scripts": {

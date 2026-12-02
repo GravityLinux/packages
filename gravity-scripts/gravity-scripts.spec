@@ -1,10 +1,17 @@
+%global pypi_name gravity_firmware
+%if 0%{?__isa_bits} == 32
+%global libsymbolsuffix %{nil}
+%else
+%global libsymbolsuffix ()(64bit)
+%endif
+
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        106.gravity%{?dist}
+Release:        107.gravity.experimental%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
-License:        MIT
+License:        MIT AND GPL-2.0-or-later
 URL:            https://github.com/GravityLinux/scripts
 Source0:        %{name}-%{version}.tar.gz
 Source:         update-m1n1.sysconfig
@@ -13,7 +20,6 @@ Source2:        15-update-m1n1.install
 Patch02:        0002-fedora-update-m1n1-handle-dangling-boot-dtb-symlinks.patch
 Patch03:        0003-dracut-gravity-firmware-include-when-building-images.patch
 Patch04:        0004-gravity-diagnose-p3s-t8132-package-names.patch
-Patch05:        0005-gravity-fwupdate-select-j713-profile.patch
 
 BuildArch:      noarch
 Conflicts:      asahi-scripts
@@ -21,6 +27,10 @@ Conflicts:      asahi-scripts
 BuildRequires:  make
 BuildRequires:  sed
 BuildRequires:  systemd-rpm-macros
+BuildRequires:  python3-devel
+BuildRequires:  pyproject-rpm-macros
+BuildRequires:  python3dist(setuptools)
+BuildRequires:  python3dist(asn1)
 
 Requires:       bash
 Requires:       coreutils
@@ -36,11 +46,24 @@ This package contains miscellaneous admin scripts for Gravity Linux.
 Summary:        Gravity Linux firmware extractor
 
 Requires:       %{name} = %{version}-%{release}
-# Not using python3dist(gravity-firmware) because its version is fixed
-Requires:       python3-gravity_firmware >= 0.9.1-105.gravity
+Requires:       python3-%{pypi_name} = %{version}-%{release}
 
 %description -n gravity-fwupdate
 Gravity Linux firmware updater.
+
+%package -n     python3-%{pypi_name}
+Summary:        Gravity Linux firmware extraction tools
+License:        MIT AND GPL-2.0-or-later
+Requires:       liblzfse.so.1%{libsymbolsuffix}
+Requires:       python3dist(asn1)
+Requires:       tar
+Conflicts:      python3-asahi_firmware
+
+%description -n python3-%{pypi_name}
+Extract machine-specific firmware and speaker tuning configs saved by the Swift
+macOS installer using gravity-fwextract and gravity-beatdrop-extract. This
+replaces the binary package formerly built from the retired gravity-installer
+source RPM. No Apple firmware or tuning data is distributed.
 
 %package -n     dracut-gravity
 Summary:        Dracut config for Apple Silicon Macs
@@ -87,20 +110,32 @@ on system start.
 
 %prep
 %autosetup -p1
+# Use Fedora's ASN.1 library, as in the previous firmware-tool package.
+rm %{pypi_name}/asn1.py
+
+%generate_buildrequires
+%pyproject_buildrequires
 
 %build
-# nothing to do here
+%pyproject_wheel
 
 %install
 %make_install install-fedora \
   PREFIX="%{_prefix}" \
   BIN_DIR="%{_sbindir}" \
+  INSTALL_FIRMWARE=0 \
   CONFIG_DIR="%{_sysconfdir}/sysconfig"
+%pyproject_install
+%pyproject_save_files %{pypi_name}
 
 install -Ddpm0755 %{buildroot}%{_prefix}/lib/firmware/vendor
 install -Dpm0644 %SOURCE1 %{buildroot}%{_sysconfdir}/sysconfig/update-m1n1
 # Install kernel-install script
 install -Dpm0755 -t %{buildroot}%{_kernel_install_dir} %{SOURCE2}
+
+%check
+%pyproject_check_import
+make check PYTHON=%{python3}
 
 %transfiletriggerin -n gravity-fwupdate -- %{_sbindir}/gravity-fwupdate %{_bindir}/gravity-fwextract
 %{_sbindir}/gravity-fwupdate || :
@@ -122,6 +157,12 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %files -n gravity-fwupdate
 %license LICENSE
 %{_sbindir}/gravity-fwupdate
+
+%files -n python3-%{pypi_name} -f %{pyproject_files}
+%license LICENSE
+%doc docs/swift-firmware-handoff.md
+%{_bindir}/gravity-fwextract
+%{_bindir}/gravity-beatdrop-extract
 
 %files -n dracut-gravity
 %license LICENSE
@@ -146,6 +187,11 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Wed Dec 02 2026 Gravity Linux maintainers - 20260915-107.gravity.experimental
+- Build python3-gravity_firmware directly from gravity-scripts (retiring gravity-installer)
+- Add beatdropd speaker tuning extractor (gravity-beatdrop-extract), Neo MTP initramfs retry,
+  Neo oca2/wcal Wi-Fi calibration validation, and all M4 board firmware profiles
+
 * Wed Nov 11 2026 Niklas Sheth <hi@niklassheth.com> - 20260915-106.gravity
 - Select the J713 firmware profile and require the extractor that supports it.
 

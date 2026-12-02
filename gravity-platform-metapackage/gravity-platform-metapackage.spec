@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        115.gravity%{?dist}
+Release:        116.gravity.experimental%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -45,9 +45,9 @@ Requires:       alsa-ucm-asahi
 # Keep platform scripts current, including the exact-match migration from
 # the old automatic disk-swap/zswap setup to Fedora's default zram policy.
 # Disk swap remains supported as an administrator choice.
-Requires:       gravity-fwupdate >= 20260915-103
-Requires:       dracut-gravity >= 20260915-103
-Requires:       update-m1n1 >= 20260915-103
+Requires:       gravity-fwupdate >= 20260915-107
+Requires:       dracut-gravity >= 20260915-107
+Requires:       update-m1n1 >= 20260915-107
 Requires:       gravity-remix-scripts >= 20260915-108
 # kernel(p3s) is provided by kernel-16k from 7.3.0-514.gravity on: the one
 # Gravity kernel for every supported board (one config, all device trees).
@@ -131,13 +131,10 @@ fi
 %package audio
 Summary:        Metapackage declaring audio support Asahi platform dependencies
 Requires:       asahi-audio >= 0.5-1
-# J773g speaker protection is implemented by the kernel driver.
-# J713 (MacBook Air 13", M4): gravity-audio-j713 adds its UCM profiles
-# (speakers, headphones, AOP mics), DSP rules and speakersafetyd profile to
-# Fedora's alsa-ucm-asahi, asahi-audio and speakersafetyd, and replaces the
-# Gravity forks of those three. speakersafetyd is started by udev only for
-# macaudio cards it has a profile for, so it stays inactive on the mini.
-Requires:       gravity-audio-j713
+# Unified internal speaker protection and acoustic DSP across Apple Silicon Macs.
+Requires:       beatdropd >= 0.1.0-1
+# J713 headphone and AOP microphone UCM/WirePlumber add-on (speakers owned by beatdropd).
+Requires:       gravity-audio-j713 >= 1-6
 Conflicts:      pulseaudio
 
 %description audio
@@ -271,6 +268,10 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Wed Dec 02 2026 Gravity Linux maintainers - 0-116.gravity.experimental
+- Require beatdropd and trimmed gravity-audio-j713 (>= 1-6) in -audio
+- Require gravity-fwupdate, dracut-gravity, and update-m1n1 >= 20260915-107
+
 * Fri Nov 13 2026 Niklas Sheth <hi@niklassheth.com> - 0-115.gravity
 - Require the Flatpak driver update that also supports software GL requests.
 

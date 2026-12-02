@@ -7,7 +7,7 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  205.gravity%{?candidate:.%{candidate}}%{?dist}
+Release:  205.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -126,7 +126,7 @@ Patch205: gravity-4b738f4f51b.patch
 Patch206: gravity-ddecfb8eb6a.patch
 Patch207: gravity-6e594cafea8.patch
 Patch208: gravity-a2f6913694f.patch
-# 209 is taken by the Neo patch on experimental
+Patch209: gravity-neo-29272e482c6.patch
 Patch210: gravity-t8132-mtp-skip.patch
 # Only with a device tree that marks the MTP helper apple,live-handoff-capable
 Patch211: gravity-t8132-mtp-handoff.patch
@@ -396,6 +396,9 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Wed Dec 02 2026 Gravity Linux maintainers - 1:2026.07-205.gravity.experimental
+- Rebase experimental Neo U-Boot patch (29272e482c6) on top of main's 205.gravity MTP handoff
+
 * Thu Nov 19 2026 Gravity Linux maintainers - 1:2026.07-205.gravity
 - Internal keyboard on the M4 Air: keep the MTP running for a kernel whose
   device tree says it adopts the running session
