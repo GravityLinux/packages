@@ -1,7 +1,7 @@
 Name:           gravity-remix-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        110.gravity%{?dist}
+Release:        111.gravity%{?dist}
 Summary:        Fedora-specific Gravity first-boot utilities
 License:        MIT
 URL:            https://github.com/GravityLinux/packages
@@ -32,17 +32,24 @@ Allow suspend-to-idle only on machines whose kernel and board support it.
 %build
 
 %install
-install -Dpm0644 -t %{buildroot}%{_unitdir} gravity-*.service
+install -Dpm0644 -t %{buildroot}%{_unitdir} gravity-extras-firstboot.service gravity-usb4-sleep-inhibit@.service
+install -Dpm0644 -t %{buildroot}%{_userunitdir} gravity-default-vrr.service
+install -d %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants %{buildroot}%{_userunitdir}/plasma-workspace.target.wants
+ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants/gravity-default-vrr.service
+ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
 install -Dpm0644 -t %{buildroot}%{_udevrulesdir} 90-gravity-usb4-sleep-inhibit.rules 91-gravity-smc-restart.rules
 install -Dpm0644 -t %{buildroot}%{_udevhwdbdir} 65-autosuspend-override-asahi.hwdb
-install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk
+install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk set-default-vrr.sh
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name} gravity-enable-zswap.conf
 install -Dpm0644 -t %{buildroot}%{_tmpfilesdir} 60-gravity-mglru-min-ttl.conf
-install -Dpm0755 -t %{buildroot}%{_systemdgeneratordir} gravity-sleep-generator
+install -Dpm0644 -t %{buildroot}%{_sysctldir} 90-gravity-power.conf
+install -Dpm0755 -t %{buildroot}%{_systemdgeneratordir} gravity-sleep-generator gravity-ecore-generator
+install -Dpm0755 -t %{buildroot}%{_systemdusergeneratordir} gravity-ecore-user-generator
 
 %post
 %systemd_post gravity-extras-firstboot.service
 %tmpfiles_create 60-gravity-mglru-min-ttl.conf
+%sysctl_apply 90-gravity-power.conf
 # Release 102 dropped gravity-setup-swap-firstboot.service. Remove an enablement
 # link left by an install where it never ran (the unit disables itself on success).
 if [ $1 -gt 1 ]; then
@@ -87,16 +94,31 @@ fi
 %files
 %license LICENSE
 %doc SLEEP-POLICY.md SWAP-POLICY.md
-%{_unitdir}/gravity-*.service
+%{_unitdir}/gravity-extras-firstboot.service
+%{_unitdir}/gravity-usb4-sleep-inhibit@.service
+%{_userunitdir}/gravity-default-vrr.service
+%{_userunitdir}/plasma-login-wayland.target.wants/gravity-default-vrr.service
+%{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
 %{_udevrulesdir}/90-gravity-usb4-sleep-inhibit.rules
 %{_udevrulesdir}/91-gravity-smc-restart.rules
 %{_udevhwdbdir}/65-autosuspend-override-asahi.hwdb
 %{_libexecdir}/%{name}/
 %{_datadir}/%{name}/
 %{_tmpfilesdir}/60-gravity-mglru-min-ttl.conf
+%{_sysctldir}/90-gravity-power.conf
 %{_systemdgeneratordir}/gravity-sleep-generator
+%{_systemdgeneratordir}/gravity-ecore-generator
+%{_systemdusergeneratordir}/gravity-ecore-user-generator
 
 %changelog
+* Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-111.gravity
+- sysctl: set kernel.sched_util_clamp_min_rt_default = 0 so periodic RT audio
+  threads do not boost heterogeneous P-core clusters to max OPP.
+- systemd generators: dynamically pin background audio services (beatdropd,
+  rtkit-daemon, pipewire, wireplumber) to efficiency cores via CPU capacity.
+- user service: enable Adaptive Sync (VRR) once by default on VRR-capable
+  internal eDP panels via kscreen-doctor for both plasmalogin and desktop
+  sessions, preserving full user control in Display Settings.
 * Wed Nov 11 2026 Niklas Sheth <hi@niklassheth.com> - 20260915-110.gravity
 - Fix the trackpad reset line check: it did not enter the device tree
   directory, so 109 still detached the SMC reboot driver on kernel 7.3.0-519.
