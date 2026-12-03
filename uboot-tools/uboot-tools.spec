@@ -7,7 +7,7 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  205.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
+Release:  207.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -130,6 +130,7 @@ Patch209: gravity-neo-29272e482c6.patch
 Patch210: gravity-t8132-mtp-skip.patch
 # Only with a device tree that marks the MTP helper apple,live-handoff-capable
 Patch211: gravity-t8132-mtp-handoff.patch
+Patch212: gravity-m4-mtp-live-handoff.patch
 
 BuildRequires:  bc
 BuildRequires:  bison
@@ -396,6 +397,11 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-207.gravity.experimental
+- Generalize MTP live-handoff (apple,mtp + apple,live-handoff-capable) and M4
+  memory map to T6040/T6041 (M4 Pro/Max) and T8140 (MacBook Neo), dropping the
+  superseded Neo of_to_plat skip hunk that conflicted with Patch210.
+
 * Wed Dec 02 2026 Gravity Linux maintainers - 1:2026.07-205.gravity.experimental
 - Rebase experimental Neo U-Boot patch (29272e482c6) on top of main's 205.gravity MTP handoff
 
