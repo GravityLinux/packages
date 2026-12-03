@@ -108,5 +108,21 @@
   "steam": {
     "kind": "spec",
     "note": "Launcher only. Valve's ARM64 client and the ARM64 Proton build are not sources: fetch-client downloads them at each user's first start from the URLs and SHA-256 values it pins (steam/README.md, steam/PROTON-SOURCE.md)."
+  },
+  "avd-fw": {
+    "kind": "git",
+    "url": "https://github.com/sofus13/avd-fw.git",
+    "ref": "09e88568aebbb04c75a3ccb60e6e2ee41765da5e",
+    "archive": "avd-fw-0.2.tar.gz",
+    "root": "avd-fw-0.2",
+    "note": "Open-source MIT Cortex-M3 firmware for Apple Video Decoder (AVD) matching the kernel's bits/220-avd piodma protocol (0x1000 completion status)."
+  },
+  "asahi-va-driver": {
+    "kind": "git",
+    "url": "https://github.com/AsahiLinux/asahi-va-driver.git",
+    "ref": "60e1558f1585ebc9519843cb753e957a7cbb1373",
+    "archive": "asahi-va-driver-2.0.tar.gz",
+    "root": "asahi-va-driver-2.0",
+    "note": "VA-API backend (asahi_drv_video.so) bridging libva clients (Firefox, FFmpeg, mpv) to the V4L2 stateless Request API exposed by apple-avd."
   }
 }

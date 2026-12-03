@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        116.gravity.experimental%{?dist}
+Release:        117.gravity.experimental%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -48,7 +48,8 @@ Requires:       alsa-ucm-asahi
 Requires:       gravity-fwupdate >= 20260915-107
 Requires:       dracut-gravity >= 20260915-107
 Requires:       update-m1n1 >= 20260915-107
-Requires:       gravity-remix-scripts >= 20260915-108
+Requires:       gravity-remix-scripts >= 20260915-111
+Requires:       avd-fw
 # kernel(p3s) is provided by kernel-16k from 7.3.0-514.gravity on: the one
 # Gravity kernel for every supported board (one config, all device trees).
 # Requiring the kernel-16k name would accept the 7.1.13 kernel, which has no
@@ -224,6 +225,8 @@ exit 0
 Summary:        Metapackage shipping Mesa configuration for Asahi systems
 Requires:       mesa-filesystem
 Requires:       gravity-flatpak-graphics >= 26.3.0~devel-112.gravity
+Requires:       asahi-va-driver
+Requires:       libva
 
 %description mesa
 This package contains Asahi-specific Mesa driconf files.
@@ -268,6 +271,11 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 0-117.gravity.experimental
+- core: require avd-fw and gravity-remix-scripts >= 20260915-111 (power and
+  VRR defaults).
+- mesa: require asahi-va-driver and libva for hardware H.264/HEVC/VP9/AV1
+  video decoding via AVD.
 * Wed Dec 02 2026 Gravity Linux maintainers - 0-116.gravity.experimental
 - Require beatdropd and trimmed gravity-audio-j713 (>= 1-6) in -audio
 - Require gravity-fwupdate, dracut-gravity, and update-m1n1 >= 20260915-107
