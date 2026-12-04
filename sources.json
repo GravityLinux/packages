@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "7ceeee4fe0a038c771b74f70667960b85c176168",
+    "ref": "4111800fbd713fab57ab2b6328aca320ca7881e9",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
