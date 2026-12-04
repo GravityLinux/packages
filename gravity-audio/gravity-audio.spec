@@ -1,8 +1,8 @@
-Name:           gravity-audio-j713
+Name:           gravity-audio
 Version:        1
-Release:        7.gravity.experimental%{?dist}
+Release:        8.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
-Summary:        Headphone UCM and AOP microphone DSP profiles for M4-family Macs
+Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
 # UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause); WirePlumber rules and
 # microphone filter graphs follow asahi-audio (MIT).
 License:        MIT AND BSD-3-Clause
@@ -20,10 +20,13 @@ Source16:       macaudio-j604-Headphones.conf
 Source17:       aop_audio-j604.conf
 Source18:       aop_audio-j614.conf
 Source19:       aop_audio-j616.conf
-Source20:       wireplumber-j713.conf
+Source20:       wireplumber-gravity-audio.conf
 Source21:       aop_audio-j715.conf
 Source22:       mic-air.json
 Source23:       mic-mbp.json
+Source24:       macaudio-j715.conf
+Source25:       macaudio-j715-HiFi.conf
+Source26:       macaudio-j715-Headphones.conf
 
 BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
@@ -35,6 +38,9 @@ Requires:       alsa-ucm-asahi >= 10
 Requires:       lv2-triforce >= 0.2.0
 Requires:       pipewire-module-filter-chain-lv2
 Requires:       wireplumber >= 0.5.1-2
+# Seamless upgrade from the earlier J713-only package name.
+Provides:       gravity-audio-j713 = %{version}-%{release}
+Obsoletes:      gravity-audio-j713 < %{version}-%{release}
 # Replace Gravity's legacy forks of the three packages with Fedora's builds.
 Obsoletes:      alsa-ucm-asahi = 10-100.gravity%{?dist}
 Obsoletes:      alsa-ucm-asahi = 10-101.gravity%{?dist}
@@ -47,9 +53,10 @@ Conflicts:      gravity-asahi-audio
 Conflicts:      gravity-speakersafetyd
 
 %description
-ALSA UCM profiles (headphones and internal microphones) and AOP microphone
-WirePlumber DSP rules for the MacBook Air 13" (M4, J713). Internal speaker
-protection and DSP are provided by beatdropd.
+ALSA UCM profiles (headphones and internal microphones) and AOP 3-channel
+microphone WirePlumber DSP rules for Apple M4-family Macs (J713, J715, J604,
+J614, J616). Internal speaker protection and acoustic DSP are provided by
+beatdropd.
 
 %prep
 %setup -c -T
@@ -63,6 +70,9 @@ install -Dpm0644 macaudio-j713.conf "$ucm/macaudio/MacBook Air J713.conf"
 install -Dpm0644 macaudio-j713-HiFi.conf $ucm/macaudio/j713/HiFi.conf
 install -Dpm0644 macaudio-j713-Headphones.conf $ucm/macaudio/j713/Headphones.conf
 install -Dpm0644 aop_audio-j713.conf "$ucm/aop_audio/MacBook Air J713 High-Power Audio Interface.conf"
+install -Dpm0644 macaudio-j715.conf "$ucm/macaudio/MacBook Air J715 Headphones.conf"
+install -Dpm0644 macaudio-j715-HiFi.conf $ucm/macaudio/j715/HiFi.conf
+install -Dpm0644 macaudio-j715-Headphones.conf $ucm/macaudio/j715/Headphones.conf
 install -Dpm0644 aop_audio-j715.conf "$ucm/aop_audio/MacBook Air J715 High-Power Audio Interface.conf"
 install -Dpm0644 macaudio-j604.conf "$ucm/macaudio/MacBook Pro J604.conf"
 install -Dpm0644 macaudio-j604-HiFi.conf $ucm/macaudio/j604/HiFi.conf
@@ -70,7 +80,7 @@ install -Dpm0644 macaudio-j604-Headphones.conf $ucm/macaudio/j604/Headphones.con
 install -Dpm0644 aop_audio-j604.conf "$ucm/aop_audio/MacBook Pro J604 High-Power Audio Interface.conf"
 install -Dpm0644 aop_audio-j614.conf "$ucm/aop_audio/MacBook Pro J614 High-Power Audio Interface.conf"
 install -Dpm0644 aop_audio-j616.conf "$ucm/aop_audio/MacBook Pro J616 High-Power Audio Interface.conf"
-install -Dpm0644 wireplumber-j713.conf %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/99-asahi-j713.conf
+install -Dpm0644 wireplumber-gravity-audio.conf %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/99-gravity-audio.conf
 install -Dpm0644 mic-air.json %{buildroot}%{_datadir}/gravity-audio/mic-air.json
 install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
 
@@ -80,16 +90,21 @@ install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
 "%{_datadir}/alsa/ucm2/conf.d/macaudio/MacBook Air J713.conf"
 %{_datadir}/alsa/ucm2/conf.d/macaudio/j713/
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Air J713 High-Power Audio Interface.conf"
+"%{_datadir}/alsa/ucm2/conf.d/macaudio/MacBook Air J715 Headphones.conf"
+%{_datadir}/alsa/ucm2/conf.d/macaudio/j715/
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Air J715 High-Power Audio Interface.conf"
 "%{_datadir}/alsa/ucm2/conf.d/macaudio/MacBook Pro J604.conf"
 %{_datadir}/alsa/ucm2/conf.d/macaudio/j604/
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J604 High-Power Audio Interface.conf"
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J614 High-Power Audio Interface.conf"
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J616 High-Power Audio Interface.conf"
-%{_datadir}/wireplumber/wireplumber.conf.d/99-asahi-j713.conf
+%{_datadir}/wireplumber/wireplumber.conf.d/99-gravity-audio.conf
 %{_datadir}/gravity-audio/
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 1-8.gravity.experimental
+- Rename gravity-audio-j713 to gravity-audio (with Provides/Obsoletes for
+  seamless upgrades) and add J715 headphone-only macaudio UCM profile.
 * Thu Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 1-7.gravity.experimental
 - Bundle minimal MIT 3-channel AOP microphone beamforming graphs
   (mic-air.json, mic-mbp.json) and RawMics WirePlumber rule directly; drop

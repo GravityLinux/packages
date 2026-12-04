@@ -48,9 +48,9 @@
     "root": "beatdropd-0.1.0",
     "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 13e07d5: presets/first-boot ESP extraction, PR #1 MCA V/I sense + PCM ranking + dBV_rms->Vpk fixes, and conservative per-driver max hw Vfs resolution)."
   },
-  "gravity-audio-j713": {
+  "gravity-audio": {
     "kind": "spec",
-    "note": "J713 (MacBook Air 13\", M4) and experimental J604/J614/J616 headphone and AOP microphone UCM profiles and WirePlumber mic rule, added to Fedora's alsa-ucm-asahi 10 and asahi-audio 4.1. Internal speakers are handled by beatdropd."
+    "note": "Self-contained Apple M4-family (J713, J715, J604, J614, J616) headphone UCM profiles, AOP microphone UCM profiles, and 3-channel microphone beamforming WirePlumber rules (no asahi-audio dependency). Internal speakers are handled by beatdropd."
   },
   "gravity-bootloader": {
     "kind": "git",

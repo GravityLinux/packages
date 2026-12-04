@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        118.gravity.experimental%{?dist}
+Release:        119.gravity.experimental%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -135,7 +135,7 @@ Summary:        Metapackage declaring audio support Asahi platform dependencies
 Requires:       beatdropd >= 0.1.0-1
 # Self-contained M4-family headphone UCM and AOP 3-channel microphone DSP
 # (no dependency on legacy asahi-audio or speakersafetyd).
-Requires:       gravity-audio-j713 >= 1-7
+Requires:       gravity-audio >= 1-8
 Conflicts:      pulseaudio
 
 %description audio
@@ -271,6 +271,8 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0-119.gravity.experimental
+- audio: switch Requires from gravity-audio-j713 to renamed gravity-audio (>= 1-8).
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 0-117.gravity.experimental
 - core: require avd-fw and gravity-remix-scripts >= 20260915-111 (power and
   VRR defaults).
