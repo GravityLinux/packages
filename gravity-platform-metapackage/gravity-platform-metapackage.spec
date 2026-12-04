@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        117.gravity.experimental%{?dist}
+Release:        118.gravity.experimental%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -131,11 +131,11 @@ fi
 
 %package audio
 Summary:        Metapackage declaring audio support Asahi platform dependencies
-Requires:       asahi-audio >= 0.5-1
 # Unified internal speaker protection and acoustic DSP across Apple Silicon Macs.
 Requires:       beatdropd >= 0.1.0-1
-# J713 headphone and AOP microphone UCM/WirePlumber add-on (speakers owned by beatdropd).
-Requires:       gravity-audio-j713 >= 1-6
+# Self-contained M4-family headphone UCM and AOP 3-channel microphone DSP
+# (no dependency on legacy asahi-audio or speakersafetyd).
+Requires:       gravity-audio-j713 >= 1-7
 Conflicts:      pulseaudio
 
 %description audio
