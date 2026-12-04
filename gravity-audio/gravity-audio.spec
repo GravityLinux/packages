@@ -1,6 +1,6 @@
 Name:           gravity-audio
 Version:        1
-Release:        8.gravity.experimental%{?dist}
+Release:        9.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
 # UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause); WirePlumber rules and
@@ -102,6 +102,9 @@ install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
 %{_datadir}/gravity-audio/
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 1-9.gravity.experimental
+- Enable node.software-dsp in WirePlumber main profile so the triforce
+  beamforming microphone filter-chain actually loads and hides RawMics.
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 1-8.gravity.experimental
 - Rename gravity-audio-j713 to gravity-audio (with Provides/Obsoletes for
   seamless upgrades) and add J715 headphone-only macaudio UCM profile.
