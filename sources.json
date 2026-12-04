@@ -43,33 +43,33 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": null,
+    "ref": "253902f1780b9419beed02fa3f294ad4c9cdbf90",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge. Publish GravityLinux/beatdropd and pin its commit before building."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 253902f: DSP/safety parity, lockstep ringbuffer, smooth volume/mute ramps, J616/J700 live verification)."
   },
   "gravity-audio-j713": {
     "kind": "spec",
-    "note": "J713 (MacBook Air 13\", M4) headphone and AOP microphone UCM profiles and WirePlumber mic rule, added to Fedora's alsa-ucm-asahi 10 and asahi-audio 4.1. Internal speakers are handled by beatdropd."
+    "note": "J713 (MacBook Air 13\", M4) and experimental J604/J614/J616 headphone and AOP microphone UCM profiles and WirePlumber mic rule, added to Fedora's alsa-ucm-asahi 10 and asahi-audio 4.1. Internal speakers are handled by beatdropd."
   },
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "5b13a57c5d5d2d9be76231d1bab8bf1758d26ef8",
+    "ref": "5b9c348d259ff85ad03949224c8d7dc8d9278989",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "GravityLinux/bootloader PR_audio_calibration on top of main (96e1e997): M4/M4 Pro/Max + Neo display/GPU/ISP/CIO/GAPF handoff plus /chosen Apple audio calibration forwarding for beatdropd."
+    "note": "GravityLinux/bootloader main (5b9c348d): M4/M4 Pro/Max + Neo display/GPU/ISP/CIO/GAPF handoff, MCC, T6040 support, PCIe/NVMe/SMP/SIQ fixes, and /chosen Apple audio calibration forwarding for beatdropd."
   },
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "3c85b18a0277cc4825939ef4232d13aedc8adc05",
+    "ref": "5f2c3a5f228dc56acee75ce5290026deb7327da3",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (3c85b18): unified scripts + python3-gravity_firmware (retiring gravity-installer), Neo MTP initramfs retry, beatdropd 3-tier speaker tuning extractor, Neo oca2/wcal calibration, and all 11 board profiles."
+    "note": "Experimental branch (5f2c3a5): unified scripts + python3-gravity_firmware (retiring gravity-installer), Neo MTP initramfs retry, beatdropd 3-tier speaker tuning extractor with lsm2/spp3/atsp parity, Neo oca2/wcal calibration, all 11 board profiles, and GL9755 sdhci-pci dracut module."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"
