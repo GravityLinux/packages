@@ -59,6 +59,8 @@ class KernelConfigTests(unittest.TestCase):
                                          variant.startswith("aarch64-16k"))
                         self.assertEqual("CONFIG_MT7932E=m\n" in result,
                                          variant.startswith("aarch64-16k"))
+                        self.assertEqual("# CONFIG_MT7932E is not set\n" in result,
+                                         not variant.startswith("aarch64-16k"))
                         self.assertIn("CONFIG_OTHER=y\n", result)
                     else:
                         # Other architectures get only the gravity-other.config values.
