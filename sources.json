@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "871137790bb4b41f7ea52aa698dd443239c062be",
+    "ref": "13e07d514a9f15c3b26e7280443533116b755924",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 8711377: DSP/safety parity, lockstep ringbuffer, smooth volume/mute ramps, systemd presets + first-boot ESP config extraction)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 13e07d5: presets/first-boot ESP extraction, PR #1 MCA V/I sense + PCM ranking + dBV_rms->Vpk fixes, and conservative per-driver max hw Vfs resolution)."
   },
   "gravity-audio-j713": {
     "kind": "spec",

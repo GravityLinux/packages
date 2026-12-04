@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        3.gravity.experimental%{?dist}
+Release:        4.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -98,6 +98,11 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-4.gravity.experimental
+- Pin beatdropd main 13e07d5 (MCA V/I sense 14.0 V / 3.75 A defaults, DMA skew
+  tolerance, PCM discovery ranking, idle sense drop/prepare, dBV_rms -> Vpk fix,
+  and conservative per-driver max hardware Vfs resolution)
+
 * Fri Dec 04 2026 Gravity Linux maintainers - 0.1.0-3.gravity.experimental
 - Add 85-beatdropd{,-user}.preset so beatdropd services are enabled by default on fresh images
 - Add beatdropd-setup.service and /usr/libexec/beatdropd-ensure-config for first-boot offline ESP config extraction
