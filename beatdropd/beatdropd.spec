@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        1.gravity.experimental%{?dist}
+Release:        2.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -64,8 +64,35 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %systemd_post beatdropd.service
 %systemd_user_post beatdropd-pipewire.service
 # On live Apple Silicon systems, compile the host's AID<n>.json config if missing.
+# Prefer Tier 1 (<ESP>/gravity/all_firmware.tar.gz) when available, falling back
+# to Tier 2 (local macOS volume) and Tier 3 (Apple OTA CDN).
 if [ -d /proc/device-tree ] && [ -x %{_bindir}/gravity-beatdrop-extract ]; then
-    %{_bindir}/gravity-beatdrop-extract --output-dir %{_sharedstatedir}/beatdropd --fetch-apple >/dev/null 2>&1 || :
+    (
+        esp_dir=/run/.beatdrop-esp
+        umount_esp=0
+        cleanup() {
+            if [ "$umount_esp" = 1 ]; then
+                umount "$esp_dir" 2>/dev/null || :
+                rmdir "$esp_dir" 2>/dev/null || :
+            fi
+        }
+        trap cleanup EXIT
+        all_fw=""
+        if [ -r /usr/share/gravity-scripts/functions.sh ]; then
+            . /usr/share/gravity-scripts/functions.sh
+            if mount_sys_esp "$esp_dir" 2>/dev/null; then
+                umount_esp=1
+                if [ -f "$esp_dir/gravity/all_firmware.tar.gz" ]; then
+                    all_fw="$esp_dir/gravity/all_firmware.tar.gz"
+                fi
+            fi
+        fi
+        if [ -n "$all_fw" ]; then
+            %{_bindir}/gravity-beatdrop-extract --output-dir %{_sharedstatedir}/beatdropd --all-firmware "$all_fw" --fetch-apple >/dev/null 2>&1 || :
+        else
+            %{_bindir}/gravity-beatdrop-extract --output-dir %{_sharedstatedir}/beatdropd --fetch-apple >/dev/null 2>&1 || :
+        fi
+    )
 fi
 
 %preun

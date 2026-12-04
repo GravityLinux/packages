@@ -7,7 +7,7 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  207.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
+Release:  208.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -131,6 +131,7 @@ Patch210: gravity-t8132-mtp-skip.patch
 # Only with a device tree that marks the MTP helper apple,live-handoff-capable
 Patch211: gravity-t8132-mtp-handoff.patch
 Patch212: gravity-m4-mtp-live-handoff.patch
+Patch213: gravity-m4-radio-calibration.patch
 
 BuildRequires:  bc
 BuildRequires:  bison

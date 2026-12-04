@@ -66,10 +66,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "5f2c3a5f228dc56acee75ce5290026deb7327da3",
+    "ref": "1536e16fc28ac18788179bd5db976476ac482956",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (5f2c3a5): unified scripts + python3-gravity_firmware (retiring gravity-installer), Neo MTP initramfs retry, beatdropd 3-tier speaker tuning extractor with lsm2/spp3/atsp parity, Neo oca2/wcal calibration, all 11 board profiles, and GL9755 sdhci-pci dracut module."
+    "note": "Experimental branch (1536e16): unified scripts + python3-gravity_firmware, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin Wi-Fi/BT, j713/j715/j604 ISP + Tier-2/3 OTA fallback, ALS calibration, beatdropd 3-tier DSP extractor, Neo oca2/wcal, and GL9755 sdhci-pci dracut."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"
