@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        2.gravity.experimental%{?dist}
+Release:        3.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -50,8 +50,12 @@ distributed in this package.
 
 %install
 install -Dpm0755 target/rpm/%{name} %{buildroot}%{_bindir}/%{name}
+install -Dpm0755 deploy/beatdropd-ensure-config %{buildroot}%{_libexecdir}/beatdropd-ensure-config
+install -Dpm0644 deploy/beatdropd-setup.service %{buildroot}%{_unitdir}/beatdropd-setup.service
 install -Dpm0644 deploy/beatdropd.service %{buildroot}%{_unitdir}/beatdropd.service
 install -Dpm0644 deploy/beatdropd-pipewire.service %{buildroot}%{_userunitdir}/beatdropd-pipewire.service
+install -Dpm0644 deploy/85-beatdropd.preset %{buildroot}%{_presetdir}/85-beatdropd.preset
+install -Dpm0644 deploy/85-beatdropd-user.preset %{buildroot}%{_userpresetdir}/85-beatdropd-user.preset
 install -Dpm0644 deploy/99-beatdropd.conf %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/99-beatdropd.conf
 install -Dpm0644 deploy/beatdropd.sysusers %{buildroot}%{_sysusersdir}/beatdropd.conf
 install -Dpm0644 deploy/95-beatdropd.rules %{buildroot}%{_udevrulesdir}/95-beatdropd.rules
@@ -61,45 +65,19 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %sysusers_create_compat deploy/beatdropd.sysusers
 
 %post
-%systemd_post beatdropd.service
+%systemd_post beatdropd-setup.service beatdropd.service
 %systemd_user_post beatdropd-pipewire.service
 # On live Apple Silicon systems, compile the host's AID<n>.json config if missing.
 # Prefer Tier 1 (<ESP>/gravity/all_firmware.tar.gz) when available, falling back
 # to Tier 2 (local macOS volume) and Tier 3 (Apple OTA CDN).
-if [ -d /proc/device-tree ] && [ -x %{_bindir}/gravity-beatdrop-extract ]; then
-    (
-        esp_dir=/run/.beatdrop-esp
-        umount_esp=0
-        cleanup() {
-            if [ "$umount_esp" = 1 ]; then
-                umount "$esp_dir" 2>/dev/null || :
-                rmdir "$esp_dir" 2>/dev/null || :
-            fi
-        }
-        trap cleanup EXIT
-        all_fw=""
-        if [ -r /usr/share/gravity-scripts/functions.sh ]; then
-            . /usr/share/gravity-scripts/functions.sh
-            if mount_sys_esp "$esp_dir" 2>/dev/null; then
-                umount_esp=1
-                if [ -f "$esp_dir/gravity/all_firmware.tar.gz" ]; then
-                    all_fw="$esp_dir/gravity/all_firmware.tar.gz"
-                fi
-            fi
-        fi
-        if [ -n "$all_fw" ]; then
-            %{_bindir}/gravity-beatdrop-extract --output-dir %{_sharedstatedir}/beatdropd --all-firmware "$all_fw" --fetch-apple >/dev/null 2>&1 || :
-        else
-            %{_bindir}/gravity-beatdrop-extract --output-dir %{_sharedstatedir}/beatdropd --fetch-apple >/dev/null 2>&1 || :
-        fi
-    )
-fi
+%{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
 
 %preun
-%systemd_preun beatdropd.service
+%systemd_preun beatdropd-setup.service beatdropd.service
 %systemd_user_preun beatdropd-pipewire.service
 
 %postun
+%systemd_postun beatdropd-setup.service
 %systemd_postun_with_restart beatdropd.service
 %systemd_user_postun_with_restart beatdropd-pipewire.service
 
@@ -108,14 +86,22 @@ fi
 %license LICENSE.dependencies
 %doc README.md
 %{_bindir}/%{name}
+%{_libexecdir}/beatdropd-ensure-config
+%{_unitdir}/beatdropd-setup.service
 %{_unitdir}/beatdropd.service
 %{_userunitdir}/beatdropd-pipewire.service
+%{_presetdir}/85-beatdropd.preset
+%{_userpresetdir}/85-beatdropd-user.preset
 %{_datadir}/wireplumber/wireplumber.conf.d/99-beatdropd.conf
 %{_sysusersdir}/beatdropd.conf
 %{_udevrulesdir}/95-beatdropd.rules
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Fri Dec 04 2026 Gravity Linux maintainers - 0.1.0-3.gravity.experimental
+- Add 85-beatdropd{,-user}.preset so beatdropd services are enabled by default on fresh images
+- Add beatdropd-setup.service and /usr/libexec/beatdropd-ensure-config for first-boot offline ESP config extraction
+
 * Wed Dec 02 2026 Gravity Linux maintainers - 0.1.0-1.gravity.experimental
 - Initial experimental package of beatdropd with native PipeWire sink bridge
 - Replaces speakersafetyd and per-model speaker LV2 filter graphs across all Apple Silicon Macs

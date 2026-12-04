@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 526
+%global gravity_release 531
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,16 @@ fi\
 #
 #
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-531.gravity
+- Rebase onto integration/apple-silicon-7.3-20261204-531 (7ceeee4fe0a0):
+  - Gravity AGX GPU driver (CONFIG_DRM_GRAVITY) with G16G/G16S/G16C/G17P/G17G
+    support, ANE (CONFIG_DRM_ACCEL_APPLE_ANE), and AVE (CONFIG_VIDEO_APPLE_AVE)
+  - Unified AOP audio/speaker safety driver (CONFIG_SND_SOC_APPLE_SPEAKER_SAFETY),
+    LEAP TX pointer skew guard for MacBook Neo, and J713 amp_gain=15 under lease_only
+  - M4/M4 Pro/Max (T8132/T6040/T6041) & MacBook Neo (T8140) DT, cpuidle, GL9755
+    SDHCI, SMC reset (CONFIG_RESET_APPLE_SMC), watchdog, DART, PCIe/USB/ATC, DCP,
+    and ISP updates
+
 * Thu Nov 19 2026 Niklas Sheth <hi@niklassheth.com> - 7.3.0-526.gravity
 - Display-engine retirement: retire unused engines at once instead of after
   70 seconds, wait for a fixed port before judging its engine unused, and

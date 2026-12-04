@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "c7e7b86aed0c4c052851e5c3b2c02088c0602f02",
+    "ref": "7ceeee4fe0a038c771b74f70667960b85c176168",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-526.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and the Apple M4 platform support from the GravityLinux/linux integration branch (the bits/* topic branches merged in order)."
+    "note": "Release 7.3.0-531.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531."
   },
   "mesa": {
     "kind": "git",
@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "253902f1780b9419beed02fa3f294ad4c9cdbf90",
+    "ref": "871137790bb4b41f7ea52aa698dd443239c062be",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 253902f: DSP/safety parity, lockstep ringbuffer, smooth volume/mute ramps, J616/J700 live verification)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 8711377: DSP/safety parity, lockstep ringbuffer, smooth volume/mute ramps, systemd presets + first-boot ESP config extraction)."
   },
   "gravity-audio-j713": {
     "kind": "spec",

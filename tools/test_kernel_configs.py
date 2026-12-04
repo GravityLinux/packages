@@ -50,10 +50,12 @@ class KernelConfigTests(unittest.TestCase):
                         self.assertEqual(result.count("CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON="), 1)
                         self.assertIn("CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON=y\n", result)
                         self.assertNotIn("# CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON is not set", result)
-                        self.assertEqual("CONFIG_DRM_ASAHI=y\n" in result,
+                        self.assertEqual("CONFIG_DRM_GRAVITY=y\n" in result,
                                          variant.startswith("aarch64-16k"))
                         self.assertIn("CONFIG_ARM_APPLE_CPUIDLE=y\n", result)
                         self.assertEqual("CONFIG_SND_SOC_APPLE_SPEAKER_SAFETY=y\n" in result,
+                                         variant.startswith("aarch64-16k"))
+                        self.assertEqual("CONFIG_RESET_APPLE_SMC=y\n" in result,
                                          variant.startswith("aarch64-16k"))
                         self.assertEqual("CONFIG_MT7932E=m\n" in result,
                                          variant.startswith("aarch64-16k"))
