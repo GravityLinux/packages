@@ -41,8 +41,8 @@ AutoReqProv:    no
 # gravity-x86-mesa checks this against sources.json when it is pinned.
 Provides:       mesa-fex-guest(git-ref) = %{gravity_git_ref}
 
-# Build-machine tools (mesa_clc, vtn_bindgen2, asahi_clc), as in mesa.spec.
-BuildRequires:  meson >= 1.4.0
+# Build-machine tools (mesa_clc, vtn_bindgen2, asahi_clc, gravity_clc), as in mesa.spec.
+BuildRequires:  meson >= 1.5.0
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  binutils
@@ -61,7 +61,7 @@ BuildRequires:  pkgconfig(libclc)
 BuildRequires:  pkgconfig(LLVMSPIRVLib)
 BuildRequires:  pkgconfig(SPIRV-Tools)
 BuildRequires:  pkgconfig(wayland-scanner)
-BuildRequires:  pkgconfig(wayland-protocols) >= 1.41
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 BuildRequires:  rpm
 # Target libraries, x86_64 and i686.
 %global target_devel glibc-devel libstdc++-devel libatomic libdrm-devel expat-devel zlib-ng-compat-devel libzstd-devel wayland-devel libdisplay-info-devel libX11-devel libXext-devel libXdamage-devel libXfixes-devel libXxf86vm-devel libXrandr-devel libXrender-devel libXau-devel libxcb-devel libxshmfence-devel xcb-util-keysyms-devel libglvnd-devel systemd-devel spirv-tools-devel libffi-devel
@@ -104,19 +104,19 @@ export MESA_GIT_SHA1_OVERRIDE=%{gravity_git_ref}
 common=(
   --buildtype=plain --wrap-mode=nodownload -Db_ndebug=true
   --prefix=%{_prefix} --sysconfdir=%{_sysconfdir} --datadir=%{_datadir}
-  -Dplatforms=x11,wayland -Dgallium-drivers=asahi,zink -Dvulkan-drivers=asahi
+  -Dplatforms=x11,wayland -Dgallium-drivers=asahi,zink -Dvulkan-drivers=asahi,gravity
   -Dvulkan-layers= -Dvideo-codecs= -Dtools= -Dbuild-tests=false
   -Dopengl=true -Dgles1=enabled -Dgles2=enabled -Degl=enabled -Dgbm=enabled
   -Dglx=dri -Dglvnd=enabled
   -Dlmsensors=disabled -Dvalgrind=disabled -Dlibunwind=disabled
 )
 
-# 1. mesa_clc, vtn_bindgen2 and asahi_clc for the build machine.
+# 1. mesa_clc, vtn_bindgen2, asahi_clc and gravity_clc for the build machine.
 CFLAGS="%{build_cflags}" CXXFLAGS="%{build_cxxflags}" LDFLAGS="%{build_ldflags}" \
   meson setup tools "${common[@]}" --libdir=%{_lib} \
   -Dllvm=enabled -Dshared-llvm=enabled -Dmesa-clc=enabled -Dprecomp-compiler=enabled
-%ninja_build -C tools src/compiler/clc/mesa_clc src/compiler/spirv/vtn_bindgen2 src/asahi/clc/asahi_clc
-export PATH="$PWD/tools/src/compiler/clc:$PWD/tools/src/compiler/spirv:$PWD/tools/src/asahi/clc:$PATH"
+%ninja_build -C tools src/compiler/clc/mesa_clc src/compiler/spirv/vtn_bindgen2 src/asahi/clc/asahi_clc src/gravity/clc/gravity_clc
+export PATH="$PWD/tools/src/compiler/clc:$PWD/tools/src/compiler/spirv:$PWD/tools/src/asahi/clc:$PWD/tools/src/gravity/clc:$PATH"
 
 # 2. The libraries. Both search both trees' GBM directories, so one build
 # serves Fedora's layout and the Arch-style guestos layout (a library of the
@@ -157,7 +157,7 @@ for arch in x86_64 i686; do
   DESTDIR="$PWD/stage-$arch" %{__meson} install -C $arch --no-rebuild
   # No debuginfo packages for files in a private tree: drop debug sections.
   find stage-$arch -type f -name '*.so*' -exec strip --strip-debug {} +
-  for lib in stage-$arch/usr/lib*/libgallium-*.so stage-$arch/usr/lib*/libvulkan_asahi.so; do
+  for lib in stage-$arch/usr/lib*/libgallium-*.so stage-$arch/usr/lib*/libvulkan_asahi.so stage-$arch/usr/lib*/libvulkan_gravity.so; do
     grep -aq 'git-%{rev10}' "$lib" || { echo "$lib: no revision stamp" >&2; exit 1; }
   done
 done

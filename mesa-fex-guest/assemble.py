@@ -157,14 +157,15 @@ def take_mesa(root, manifest, stages, rev, libdirs):
 
 def fix_icds(root, manifest, libdirs):
     for arch in ARCHES:
-        rel = f'usr/share/vulkan/icd.d/asahi_icd.{arch}.json'
-        icd = json.loads((root / rel).read_text())
-        path = f'/{libdirs[arch]}/libvulkan_asahi.so'
-        if icd['ICD']['library_path'] != path:
-            icd['ICD']['library_path'] = path
-            (root / rel).write_text(json.dumps(icd, indent=4) + '\n')
-            manifest[rel]['sha256'] = sha256(root / rel)
-            manifest[rel]['edited'] = 'library_path for this layout'
+        for driver in ('asahi', 'gravity'):
+            rel = f'usr/share/vulkan/icd.d/{driver}_icd.{arch}.json'
+            icd = json.loads((root / rel).read_text())
+            path = f'/{libdirs[arch]}/libvulkan_{driver}.so'
+            if icd['ICD']['library_path'] != path:
+                icd['ICD']['library_path'] = path
+                (root / rel).write_text(json.dumps(icd, indent=4) + '\n')
+                manifest[rel]['sha256'] = sha256(root / rel)
+                manifest[rel]['edited'] = 'library_path for this layout'
 
 
 def rpm_query(name, arch, fmt):

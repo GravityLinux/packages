@@ -40,7 +40,7 @@ cmake --install translator-build
 common=(
   --buildtype=release --wrap-mode=nodownload -Db_ndebug=true -Db_lto=false
   --prefix=/usr/lib/aarch64-linux-gnu/GL/host --libdir=lib
-  -Dgallium-drivers=asahi,zink,"$software_driver" -Dvulkan-drivers=asahi
+  -Dgallium-drivers=asahi,zink,"$software_driver" -Dvulkan-drivers=asahi,gravity
   -Degl=enabled -Dgbm=enabled -Dgles1=enabled -Dgles2=enabled
   -Dglx=dri -Dglvnd=enabled -Dplatforms=x11,wayland
   -Dgallium-va=disabled -Dgallium-rusticl=false -Dbuild-tests=false -Dtools=
@@ -49,8 +49,8 @@ common=(
 # Shader tools use the pinned SDK's LLVM. llvmpipe uses the same shared library.
 meson setup tools mesa "${common[@]}" \
   -Dllvm=enabled -Dshared-llvm=enabled -Dmesa-clc=enabled -Dprecomp-compiler=enabled
-ninja -C tools -j3 src/compiler/clc/mesa_clc src/compiler/spirv/vtn_bindgen2 src/asahi/clc/asahi_clc
-export PATH=/build/tools/src/compiler/clc:/build/tools/src/compiler/spirv:/build/tools/src/asahi/clc:$PATH
+ninja -C tools -j3 src/compiler/clc/mesa_clc src/compiler/spirv/vtn_bindgen2 src/asahi/clc/asahi_clc src/gravity/clc/gravity_clc
+export PATH=/build/tools/src/compiler/clc:/build/tools/src/compiler/spirv:/build/tools/src/asahi/clc:/build/tools/src/gravity/clc:$PATH
 
 cp /usr/lib/sdk/llvm22/share/licenses/org.freedesktop.Sdk.Extension.llvm22/llvm/LICENSE.TXT LLVM-LICENSE.txt
 if [ "$software_driver" = llvmpipe ]; then

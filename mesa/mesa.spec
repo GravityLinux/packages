@@ -50,7 +50,7 @@
 %global with_freedreno 1
 %global with_panfrost  1
 %if 0%{?with_asahi}
-%global asahi_platform_vulkan %{?with_vulkan_hw:,asahi}%{!?with_vulkan_hw:%{nil}}
+%global asahi_platform_vulkan %{?with_vulkan_hw:,asahi,gravity}%{!?with_vulkan_hw:%{nil}}
 %endif
 %global extra_platform_vulkan %{?with_vulkan_hw:,broadcom,freedreno,panfrost,imagination}%{!?with_vulkan_hw:%{nil}}
 %endif
@@ -94,7 +94,7 @@ Name:           mesa
 Vendor:         Gravity Linux
 Summary:        Mesa graphics libraries
 Version:        26.3.0~devel
-Release:        112.gravity%{?dist}
+Release:        113.gravity%{?dist}
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
 
@@ -111,7 +111,7 @@ Source1:        Mesa-MLAA-License-Clarification-Email.txt
 
 # Match subprojects/venus-protocol.wrap in the pinned Mesa tree. Git snapshots
 # do not bundle this fallback; COPR binary builds must remain offline.
-%global venus_protocol_commit e94b12f301b9eb27ebead757128a18420b4f7994
+%global venus_protocol_commit v1.1.3
 Source2:        https://gitlab.freedesktop.org/virgl/venus-protocol/-/archive/%{venus_protocol_commit}/venus-protocol-%{venus_protocol_commit}.tar.gz
 
 # In CentOS/RHEL, Rust crates required to build NVK are vendored.
@@ -145,6 +145,9 @@ Source98:       gravity-flatpak-sdk.sha256
 Source99:       gravity-flatpak-export-sdk.py
 Source100:      gravity-flatpak-sdk.lock.json
 Source101:      gravity-flatpak-llvm-origin.json
+# Freedesktop SDK 25.08 ships wayland-protocols 1.48 while Mesa requires >= 1.49.
+# Bundle the wrap fallback so the offline Flatpak compiler sandbox stays offline.
+Source102:      https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.49/downloads/wayland-protocols-1.49.tar.xz
 
 %ifarch aarch64
 # The one prebuilt SDK libLLVM.so.22.1 has no GNU build ID. It is shipped
@@ -164,7 +167,7 @@ BuildRequires:  binutils
 %endif
 
 %if %{without flatpak_only}
-BuildRequires:  meson >= 1.4.0
+BuildRequires:  meson >= 1.5.0
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  libstdc++-static
@@ -184,7 +187,7 @@ BuildRequires:  pkgconfig(expat)
 BuildRequires:  pkgconfig(zlib) >= 1.2.3
 BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(wayland-scanner)
-BuildRequires:  pkgconfig(wayland-protocols) >= 1.41
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.49
 BuildRequires:  pkgconfig(wayland-client) >= 1.11
 BuildRequires:  pkgconfig(wayland-server) >= 1.11
 BuildRequires:  pkgconfig(wayland-egl-backend) >= 3
@@ -396,7 +399,7 @@ Development tools for translating SPIR-V shader code to DXIL for Direct3D 12
 %package vulkan-drivers
 Summary:        Mesa Vulkan drivers
 %if 0%{?with_virtio}
-Provides:       bundled(venus-protocol) = 1.1
+Provides:       bundled(venus-protocol) = 1.1.3
 %endif
 Requires:       vulkan%{_isa}
 Requires:       %{name}-filesystem%{?_isa} = %{?epoch:%{epoch}:}%{version}-%{release}
@@ -441,13 +444,15 @@ cp %{SOURCE90} flatpak/build.sh
 cp %{SOURCE99} flatpak/export-sdk.py
 cp %{SOURCE100} flatpak/sdk.lock.json
 cp %{SOURCE101} flatpak/llvm-origin.json
+grep -Fx 'directory = wayland-protocols-1.49' flatpak/mesa/subprojects/wayland-protocols.wrap
+tar -xf %{SOURCE102} -C flatpak/mesa/subprojects/
 %endif
 
 # Fail rather than silently using stale vendored protocol after a Mesa repin.
 grep -Fx 'revision = %{venus_protocol_commit}' subprojects/venus-protocol.wrap
-grep -Fx 'directory = venus-protocol-1.1' subprojects/venus-protocol.wrap
+grep -Fx 'directory = venus-protocol-1.1.3' subprojects/venus-protocol.wrap
 tar -xf %{SOURCE2} -C subprojects/
-mv subprojects/venus-protocol-%{venus_protocol_commit} subprojects/venus-protocol-1.1
+mv subprojects/venus-protocol-%{venus_protocol_commit} subprojects/venus-protocol-1.1.3
 
 # Extract Rust crates meson cache directory
 %if 0%{?vendor_nvk_crates}
@@ -569,7 +574,7 @@ rewrite_wrap_file rustc-hash
   -Dgallium-rusticl=true \
 %endif
   -Dvulkan-drivers=%{?vulkan_drivers} \
-  -Dvulkan-layers=device-select,anti-lag \
+  -Dvulkan-layers=device-select \
   -Dgles1=enabled \
   -Dgles2=enabled \
   -Dopengl=true \
@@ -841,8 +846,6 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %{_datadir}/drirc.d/00-lavapipe-defaults.conf
 %{_libdir}/libVkLayer_MESA_device_select.so
 %{_datadir}/vulkan/implicit_layer.d/VkLayer_MESA_device_select.json
-%{_libdir}/libVkLayer_MESA_anti_lag.so
-%{_datadir}/vulkan/implicit_layer.d/VkLayer_MESA_anti_lag.json
 %if 0%{?with_virtio}
 %{_libdir}/libvulkan_virtio.so
 %{_datadir}/vulkan/icd.d/virtio_icd.*.json
@@ -851,6 +854,7 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %if 0%{?with_vulkan_hw}
 %{_libdir}/libvulkan_radeon.so
 %{_datadir}/drirc.d/00-radv-defaults.conf
+%{_datadir}/drirc.d/01-radv-performance.conf
 %{_datadir}/vulkan/icd.d/radeon_icd.*.json
 %if 0%{?with_nvk}
 %{_libdir}/libvulkan_nouveau.so
@@ -875,6 +879,9 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %{_libdir}/libvulkan_asahi.so
 %{_datadir}/vulkan/icd.d/asahi_icd.*.json
 %{_datadir}/drirc.d/00-hk-defaults.conf
+%{_libdir}/libvulkan_gravity.so
+%{_datadir}/vulkan/icd.d/gravity_icd.*.json
+%{_datadir}/drirc.d/00-gravity-defaults.conf
 %endif
 %{_libdir}/libvulkan_broadcom.so
 %{_datadir}/vulkan/icd.d/broadcom_icd.*.json
@@ -894,6 +901,15 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %endif
 
 %changelog
+* Fri Dec 04 2026 Niklas Sheth <hi@niklassheth.com> - 26.3.0~devel-113.gravity
+- Pin Mesa to 4f3709009b6c with the standalone gravity Vulkan driver and
+  Apple9 compiler/RA codegen improvements.
+- Package libvulkan_gravity.so, gravity_icd.*.json, and 00-gravity-defaults.conf
+  in host Mesa and the Flatpak graphics extension.
+- Track upstream Mesa 26.3 build changes: venus-protocol v1.1.3,
+  wayland-protocols >= 1.49 (bundled for the Flatpak SDK 25.08 sandbox),
+  meson >= 1.5.0, 01-radv-performance.conf, and removal of the anti-lag layer.
+
 * Fri Nov 13 2026 Niklas Sheth <hi@niklassheth.com> - 26.3.0~devel-112.gravity
 - Restore software GL in Flatpak with llvmpipe and the pinned SDK's shared LLVM.
 - Declare the linked SPIRV-Tools and LLVM licenses for the graphics extension.
