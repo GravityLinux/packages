@@ -4893,9 +4893,9 @@ fi\
 #
 %changelog
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-532.gravity
-- Pin integration/apple-silicon-7.3-20261204-531 @ 38ed9c6b6da4:
-  - drm/gravity: fix dma_resv vs Vm::inner AB-BA deadlock on submit/retire
-  - media: apple: isp: enable factory LSC setfile preparation on T6040/T6041
+- Pin integration/apple-silicon-7.3-20261204-531 @ 9003eb7cdc4f:
+  - bits/210-gpu (b1c6f6e8b4b6): drm/gravity dma_resv vs Vm::inner AB-BA deadlock fix
+  - bits/190-isp (28d179fec806): enable factory LSC setfile preparation on T6040/T6041
     (fixes M4 Pro/Max ISP firmware crash that also wedged PipeWire)
 
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-531.gravity

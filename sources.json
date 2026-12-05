@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "38ed9c6b6da416d7d0cab7bf65f2078416dbdfbb",
+    "ref": "9003eb7cdc4f6249a7ac03f33a848a3bf74b2c4d",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-532.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (38ed9c6b6da4: drm/gravity AB-BA deadlock fix + T6040/T6041 ISP factory LSC setfile fix)."
+    "note": "Release 7.3.0-532.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (9003eb7cdc4f: merges bits/190-isp 28d179fec806 and bits/210-gpu b1c6f6e8b4b6)."
   },
   "mesa": {
     "kind": "git",
