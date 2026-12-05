@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        4.gravity.experimental%{?dist}
+Release:        5.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -98,6 +98,11 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-5.gravity.experimental
+- Pin beatdropd main 67eaff7 (separate PipeWire stream pause from explicit
+  desktop mute, raise idle hold to 3 s, add 3-period silent clock-settle
+  pre-roll and 10 ms raised-cosine fade-in/out ramps to eliminate speaker pops)
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-4.gravity.experimental
 - Pin beatdropd main 13e07d5 (MCA V/I sense 14.0 V / 3.75 A defaults, DMA skew
   tolerance, PCM discovery ranking, idle sense drop/prepare, dBV_rms -> Vpk fix,

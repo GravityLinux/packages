@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 532
+%global gravity_release 533
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,14 @@ fi\
 #
 #
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-533.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ a9d46570d558:
+  - bits/070-audio (34493f8d9945): soft-ramp SN012776/TAS2764 amps before SDZ
+    mute, keep PWR_CTRL in SHUTDOWN across SDZ wake until prepare, and restore
+    volatile 0xfdXX Apple init quirks (fixes speaker pop on idle/play transitions)
+  - bits/170-atc (7f19a96e187f): support fixed-usb3 mode on T6040 ATC PHY
+  - bits/000-devicetree: fix T6040 J773s USB/HDMI topology and J614s HDMI node
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-532.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ e937d51727c1:
   - bits/200-dcp (2012bd360cc6): restart retired DCP engines before DRM
