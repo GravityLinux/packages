@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        108.gravity.experimental%{?dist}
+Release:        109.gravity.experimental%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -187,6 +187,10 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-109.gravity.experimental
+- Pin experimental @ d4271ad: return 0 from info() when quiet is set so
+  update-m1n1 --quiet succeeds cleanly under set -e
+
 * Wed Dec 02 2026 Gravity Linux maintainers - 20260915-107.gravity.experimental
 - Build python3-gravity_firmware directly from gravity-scripts (retiring gravity-installer)
 - Add beatdropd speaker tuning extractor (gravity-beatdrop-extract), Neo MTP initramfs retry,

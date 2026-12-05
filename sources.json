@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "4111800fbd713fab57ab2b6328aca320ca7881e9",
+    "ref": "38ed9c6b6da416d7d0cab7bf65f2078416dbdfbb",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-531.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531."
+    "note": "Release 7.3.0-532.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (38ed9c6b6da4: drm/gravity AB-BA deadlock fix + T6040/T6041 ISP factory LSC setfile fix)."
   },
   "mesa": {
     "kind": "git",
@@ -66,10 +66,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "1536e16fc28ac18788179bd5db976476ac482956",
+    "ref": "d4271ade8563072aa517fef543ab18bf67d51645",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (1536e16): unified scripts + python3-gravity_firmware, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin Wi-Fi/BT, j713/j715/j604 ISP + Tier-2/3 OTA fallback, ALS calibration, beatdropd 3-tier DSP extractor, Neo oca2/wcal, and GL9755 sdhci-pci dracut."
+    "note": "Experimental branch (d4271ad): unified scripts + python3-gravity_firmware, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin Wi-Fi/BT, j713/j715/j604 ISP + Tier-2/3 OTA fallback, ALS calibration, beatdropd 3-tier DSP extractor, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"

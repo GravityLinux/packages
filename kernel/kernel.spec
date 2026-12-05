@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 531
+%global gravity_release 532
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,12 @@ fi\
 #
 #
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-532.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ 38ed9c6b6da4:
+  - drm/gravity: fix dma_resv vs Vm::inner AB-BA deadlock on submit/retire
+  - media: apple: isp: enable factory LSC setfile preparation on T6040/T6041
+    (fixes M4 Pro/Max ISP firmware crash that also wedged PipeWire)
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-531.gravity
 - Rebase onto integration/apple-silicon-7.3-20261204-531 (7ceeee4fe0a0):
   - Gravity AGX GPU driver (CONFIG_DRM_GRAVITY) with G16G/G16S/G16C/G17P/G17G
