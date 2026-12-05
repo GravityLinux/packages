@@ -1,7 +1,7 @@
 Name:           gravity-remix-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        111.gravity%{?dist}
+Release:        112.gravity%{?dist}
 Summary:        Fedora-specific Gravity first-boot utilities
 License:        MIT
 URL:            https://github.com/GravityLinux/packages
@@ -24,7 +24,6 @@ Obsoletes:      gravity-air-power < 20261104-3
 Install optional RPMs from the Gravity ESP directory on first boot. Swap is
 Fedora's default zram; setup-swap.sh remains as a manual swapfile tool.
 Derived from Fedora Asahi Remix first-boot integration.
-Allow suspend-to-idle only on machines whose kernel and board support it.
 
 %prep
 %autosetup
@@ -43,7 +42,7 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-s
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name} gravity-enable-zswap.conf
 install -Dpm0644 -t %{buildroot}%{_tmpfilesdir} 60-gravity-mglru-min-ttl.conf
 install -Dpm0644 -t %{buildroot}%{_sysctldir} 90-gravity-power.conf
-install -Dpm0755 -t %{buildroot}%{_systemdgeneratordir} gravity-sleep-generator gravity-ecore-generator
+install -Dpm0755 -t %{buildroot}%{_systemdgeneratordir} gravity-ecore-generator
 install -Dpm0755 -t %{buildroot}%{_systemdusergeneratordir} gravity-ecore-user-generator
 
 %post
@@ -84,6 +83,10 @@ if [ -S /run/udev/control ]; then
     fi
 fi
 # End of the restart guard refresh.
+# Pick up removal of gravity-sleep-generator without requiring a reboot.
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || :
+fi
 
 %preun
 %systemd_preun gravity-extras-firstboot.service
@@ -106,11 +109,14 @@ fi
 %{_datadir}/%{name}/
 %{_tmpfilesdir}/60-gravity-mglru-min-ttl.conf
 %{_sysctldir}/90-gravity-power.conf
-%{_systemdgeneratordir}/gravity-sleep-generator
 %{_systemdgeneratordir}/gravity-ecore-generator
 %{_systemdusergeneratordir}/gravity-ecore-user-generator
 
 %changelog
+* Sat Dec 05 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-112.gravity
+- Remove gravity-sleep-generator so suspend-to-idle is no longer masked on
+  non-J713 boards.
+
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-111.gravity
 - sysctl: set kernel.sched_util_clamp_min_rt_default = 0 so periodic RT audio
   threads do not boost heterogeneous P-core clusters to max OPP.
