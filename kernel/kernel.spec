@@ -4893,7 +4893,9 @@ fi\
 #
 %changelog
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-532.gravity
-- Pin integration/apple-silicon-7.3-20261204-531 @ 9003eb7cdc4f:
+- Pin integration/apple-silicon-7.3-20261204-531 @ e937d51727c1:
+  - bits/200-dcp (2012bd360cc6): restart retired DCP engines before DRM
+    unbind/shutdown (fixes M4 Max reboot power-off/Recovery crash)
   - bits/210-gpu (b1c6f6e8b4b6): drm/gravity dma_resv vs Vm::inner AB-BA deadlock fix
   - bits/190-isp (28d179fec806): enable factory LSC setfile preparation on T6040/T6041
     (fixes M4 Pro/Max ISP firmware crash that also wedged PipeWire)
