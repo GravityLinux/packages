@@ -446,6 +446,9 @@ cp %{SOURCE100} flatpak/sdk.lock.json
 cp %{SOURCE101} flatpak/llvm-origin.json
 grep -Fx 'directory = wayland-protocols-1.49' flatpak/mesa/subprojects/wayland-protocols.wrap
 tar -xf %{SOURCE102} -C flatpak/mesa/subprojects/
+# Freedesktop SDK 25.08 ships wayland-scanner 1.23, whose built-in DTD rejects
+# newer XML attributes in wayland-protocols 1.49's color-management-v1.xml under --strict.
+sed -i "/'--strict',/d" flatpak/mesa/subprojects/wayland-protocols-1.49/include/wayland-protocols/meson.build
 %endif
 
 # Fail rather than silently using stale vendored protocol after a Mesa repin.
