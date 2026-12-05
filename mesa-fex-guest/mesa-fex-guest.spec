@@ -25,7 +25,7 @@
 
 Name:           mesa-fex-guest
 Version:        %{gravity_source_version}
-Release:        %{gravity_source_release}.1%{?dist}
+Release:        %{gravity_source_release}.2%{?dist}
 %global ver %{gsub %version ~ -}
 Summary:        x86 Apple GPU Mesa trees for FEX on ARM64 Gravity systems
 # Mesa is MIT; the guestos tree also holds the Fedora packages listed in
@@ -105,7 +105,7 @@ common=(
   --buildtype=plain --wrap-mode=nodownload -Db_ndebug=true
   --prefix=%{_prefix} --sysconfdir=%{_sysconfdir} --datadir=%{_datadir}
   -Dplatforms=x11,wayland -Dgallium-drivers=asahi,zink -Dvulkan-drivers=asahi,gravity
-  -Dvulkan-layers= -Dvideo-codecs= -Dtools= -Dbuild-tests=false
+  -Dvulkan-layers=device-select -Dvideo-codecs= -Dtools= -Dbuild-tests=false
   -Dopengl=true -Dgles1=enabled -Dgles2=enabled -Degl=enabled -Dgbm=enabled
   -Dglx=dri -Dglvnd=enabled
   -Dlmsensors=disabled -Dvalgrind=disabled -Dlibunwind=disabled
@@ -169,6 +169,12 @@ python3 -I %{SOURCE1} stage-x86_64 stage-i686 %{gravity_git_ref} %{SOURCE2} %{bu
 %{treedir}/
 
 %changelog
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu>
+- Ship Fedora's x86_64/i686 vulkan-loader (libvulkan.so.1) and Mesa's
+  device-select Vulkan implicit layer in the guestos tree so Steam Linux
+  Runtime containers do not fall back to an older Vulkan loader that rejects
+  VK_EXT_layer_settings or miss the matching x86 device-select layer
+
 * Tue Nov 10 2026 Niklas Sheth <hi@niklassheth.com>
 - First package: the x86 Mesa trees that gravity-x86-mesa and
   fex-guestos-mesa carried as prebuilt payloads, now built here from the
