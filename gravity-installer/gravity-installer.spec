@@ -8,7 +8,7 @@
 Name:           gravity-installer
 Vendor:         Gravity Linux
 Version:        0.9.1
-Release:        105.gravity%{?dist}
+Release:        106.gravity%{?dist}
 Summary:        Gravity Linux firmware extraction tools
 License:        MIT
 URL:            https://github.com/GravityLinux/installer
@@ -58,6 +58,9 @@ rm %{pypi_name}/asn1.py
 %{_bindir}/gravity-fwextract
 
 %changelog
+* Sun Dec 06 2026 Niklas Sheth <hi@niklassheth.com> - 0.9.1-106.gravity
+- Include USI (-u) Bluetooth firmware in the J773g firmware profile alongside AMKOR (-a).
+
 * Wed Nov 11 2026 Niklas Sheth <hi@niklassheth.com> - 0.9.1-105.gravity
 - Package J713 Wi-Fi and Bluetooth firmware profiles from the installer.
 - Follow the installer revision that also preserves boot variables behind its logo.
