@@ -23,8 +23,8 @@ kernel-install aborts. Restore asahi-scripts' behaviour: include it.
      fi
 --- a/tests/test_identity.py
 +++ b/tests/test_identity.py
-@@ -36,15 +36,19 @@ class GravityIdentityTests(unittest.TestCase):
-         self.assertEqual("gravity-uuid", result.stdout)
+@@ -54,15 +54,19 @@ class GravityIdentityTests(unittest.TestCase):
+         self.assertEqual("", result.stderr)
  
      def test_dracut_hostonly_selection(self):
 -        for module in ("99gravity-firmware", "99gravity-dev-modules"):
