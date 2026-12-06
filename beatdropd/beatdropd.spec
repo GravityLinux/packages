@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        5.gravity.experimental%{?dist}
+Release:        6.gravity.experimental%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -20,7 +20,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       systemd-udev
-Requires:       python3-gravity_firmware >= 20260915-107.gravity
+Requires:       python3-gravity_firmware >= 20260915-110.gravity
 # Replace speakersafetyd cleanly on systems migrating to beatdropd.
 Conflicts:      speakersafetyd
 
@@ -98,6 +98,13 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-6.gravity.experimental
+- Pin beatdropd main c3a2c2a (modular bit-exact clean-room 10-stage DSP,
+  linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono
+  Norm/Tone parity, auto-reextraction of stale configs, and refreshed fleet
+  config schema & hashes)
+- Require python3-gravity_firmware >= 20260915-110.gravity for paired extractor
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-5.gravity.experimental
 - Pin beatdropd main 67eaff7 (separate PipeWire stream pause from explicit
   desktop mute, raise idle hold to 3 s, add 3-period silent clock-settle

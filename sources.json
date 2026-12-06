@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "a9d46570d558c03ddf1fe5a7b4dc10f235a437c8",
+    "ref": "1596c21e28d70a0a2dcea4856a66a02909b7682d",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-533.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (a9d46570d558: adds T6040 fixed-usb3 ATC PHY + j773s/j614s USB/HDMI DT fixes and tas2764/macaudio anti-pop SDZ soft-ramp & quirk restore)."
+    "note": "Release 7.3.0-534.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (1596c21e28d7: fixes Neo MT7932 2.4/5/6 GHz Wi-Fi PMF/IGTK TX BA, robust mgmt TX, HE sounding, connected scan, and s2idle; adds M4 Pro/Max & Neo s2idle, Type-C DP/USB3, keyboard backlight PWM, dpxbar suspend safety, and M5 Gen4 SPMI)."
   },
   "mesa": {
     "kind": "git",
@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "67eaff7e3b07e4c800f7811f9b4c5061d5dd5bb3",
+    "ref": "c3a2c2a604f5aab58bcd19d2b513e3b5eccf5f5b",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 67eaff7: separates PipeWire pause from explicit mute, 3 s idle hold, silent clock-settle pre-roll, and raised-cosine fade-in/out ramps to eliminate speaker pops)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main c3a2c2a: modular clean-room 10-stage DSP pipeline, linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono Norm/Tone parity, auto-reextraction of stale configs, and refreshed fleet config schema & hashes)."
   },
   "gravity-audio": {
     "kind": "spec",
@@ -66,10 +66,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "d4271ade8563072aa517fef543ab18bf67d51645",
+    "ref": "f14e380e42577db82e2dedfd797445904ea363f2",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (d4271ad): unified scripts + python3-gravity_firmware, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin Wi-Fi/BT, j713/j715/j604 ISP + Tier-2/3 OTA fallback, ALS calibration, beatdropd 3-tier DSP extractor, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
+    "note": "Experimental branch (f14e380): unified scripts + python3-gravity_firmware, paired beatdropd extractor fixes (exact XTC FIRs, MbComp sat/ovs, ControlFreak true_peak/de-esser/limiter_enabled, VirtBass fractional orders, per-slot tone AR, LSM2 masking/bands), 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin, j713/j715/j604 ISP + OTA fallback, ALS calibration, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"

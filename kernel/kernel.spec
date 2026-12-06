@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 533
+%global gravity_release 534
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,24 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-534.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ 1596c21e28d7:
+  - bits/082-neo-wifi (8ba2ea442cd2): fix MT7932 6 GHz/WPA3 PMF TX BA (IGTK
+    offload), SW-encrypted robust mgmt TX via global_wcid, unconfigured HE
+    beamformee/sounding caps, connected bgscan receive mode, RX format barrier,
+    beacon filtering, and s2idle parent PCIe retention
+  - bits/000-devicetree (2611f1279159): enable M4 Pro/Max keyboard backlight
+    PWM, wire T6041 J616c dcpext1..3 to all USB-C ports, retain critical s2idle
+    wake sources/power domains on T604x and T8140
+  - bits/170-atc, bits/200-dcp, bits/160-usb, bits/260-spmi-typec: T6040 CIO4
+    Type-C DP/USB3 (both orientations), DWC3 native PWRDNSCALE, DCP/dpxbar
+    unplug & resume safety fixes, M5 Gen4 SPMI controller support
+  - bits/010-soc, bits/020-dart, bits/050-nvme, bits/081-bluetooth,
+    bits/083-neo-bluetooth, bits/115-pmp, bits/270-thunderbolt, bits/280-ane:
+    CLGH crashlog header, MAX_DARTS_PER_DEVICE=8, and T604x/T8140 s2idle
+    retention across NVMe, Bluetooth, Thunderbolt, PMP, and ANE
+- Enable CONFIG_LEDS_PWM in gravity.config for Apple keyboard backlight
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-533.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ a9d46570d558:
   - bits/070-audio (34493f8d9945): soft-ramp SN012776/TAS2764 amps before SDZ
