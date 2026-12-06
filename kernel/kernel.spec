@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 534
+%global gravity_release 535
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,16 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-535.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ b771c88dbbd9 (PR #11 AOP audio):
+  - bits/250-aop (711f72a0aea4): T8132 AOP speakers/headphones/channel counts
+    and closed-loop V/I sense capture DAI
+  - bits/070-audio (9ba69226c735): wire AOP Speaker Sense and T8132 speaker
+    configs (J604/J713/J773g), strip M1-M3 MCA/DPCM/legacy safety paths, and
+    reset M1-M3 MCA/codec/DPCM patches to upstream v7.3
+  - bits/000-devicetree (afb6398b50f7): move T8132 boards (J713/J715/J604/J773g)
+    to AOP audio and wire J713 V/I sense
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-534.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ 1596c21e28d7:
   - bits/082-neo-wifi (8ba2ea442cd2): fix MT7932 6 GHz/WPA3 PMF TX BA (IGTK
