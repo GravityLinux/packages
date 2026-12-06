@@ -99,10 +99,10 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 
 %changelog
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-6.gravity.experimental
-- Pin beatdropd main c3a2c2a (modular bit-exact clean-room 10-stage DSP,
+- Pin beatdropd main 97570ea (modular bit-exact clean-room 10-stage DSP,
   linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono
-  Norm/Tone parity, auto-reextraction of stale configs, and refreshed fleet
-  config schema & hashes)
+  Norm/Tone parity, Norm/ToneMeister/ControlFreak/LSM Pdef residual fixes,
+  auto-reextraction of stale configs, and refreshed fleet config schema & hashes)
 - Require python3-gravity_firmware >= 20260915-110.gravity for paired extractor
 
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-5.gravity.experimental

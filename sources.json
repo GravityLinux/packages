@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "c3a2c2a604f5aab58bcd19d2b513e3b5eccf5f5b",
+    "ref": "97570ea52a704ba7162ab8af4bd16de96f7250d8",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main c3a2c2a: modular clean-room 10-stage DSP pipeline, linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono Norm/Tone parity, auto-reextraction of stale configs, and refreshed fleet config schema & hashes)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 97570ea: modular clean-room 10-stage DSP pipeline, linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono Norm/Tone parity, Norm/ToneMeister/ControlFreak/LSM Pdef residual fixes, auto-reextraction of stale configs, and refreshed fleet config schema & hashes)."
   },
   "gravity-audio": {
     "kind": "spec",
