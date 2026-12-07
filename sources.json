@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "72780d316ced6b670ad7353347584feeee9ec140",
+    "ref": "9c363b9cb2359660a3a30050f2ff40a32ef52b94",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-536.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (72780d316ced: wires T6040/T6041 nub_spmi0 primary PMU NVMEM for SMC shutdown_flag and RTC on top of 7.3.0-535)."
+    "note": "Release 7.3.0-537.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (9c363b9cb235: fixes MT7932 Wi-Fi BSS Color disabled/partial bits and MBSSID encoding in SET_BSS_INFO on top of 7.3.0-536)."
   },
   "mesa": {
     "kind": "git",

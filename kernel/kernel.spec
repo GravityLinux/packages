@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 536
+%global gravity_release 537
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,12 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-537.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ 9c363b9cb235:
+  - bits/082-neo-wifi (d86977ab04e8): encode BSS Color disabled/partial bits
+    and MBSSID in MT7932 SET_BSS_INFO so APs advertising BSS Color Disabled
+    do not arm RMAC color-0 filtering and drop downlink HE PPDUs on 5/6 GHz
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-536.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ 72780d316ced:
   - bits/000-devicetree (e5557cad7d18): wire nub_spmi0 primary PMU NVMEM
