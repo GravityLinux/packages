@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 535
+%global gravity_release 536
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,12 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-536.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ 72780d316ced:
+  - bits/000-devicetree (e5557cad7d18): wire nub_spmi0 primary PMU NVMEM
+    (Chapel USID 0xb on T6041, Abbey USID 0xe on T6040) for SMC shutdown_flag
+    and RTC across all T6040/T6041 boards
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-535.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ b771c88dbbd9 (PR #11 AOP audio):
   - bits/250-aop (711f72a0aea4): T8132 AOP speakers/headphones/channel counts
