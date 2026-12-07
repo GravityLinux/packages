@@ -1,6 +1,6 @@
 Name:           gravity-audio
 Version:        1
-Release:        10.gravity%{?dist}
+Release:        11.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
 # UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause); WirePlumber rules and
@@ -45,8 +45,8 @@ Obsoletes:      gravity-audio-j713 < %{version}-%{release}
 Obsoletes:      alsa-ucm-asahi = 10-100.gravity%{?dist}
 Obsoletes:      alsa-ucm-asahi = 10-101.gravity%{?dist}
 Obsoletes:      alsa-ucm-asahi = 10-102.gravity%{?dist}
-Obsoletes:      asahi-audio = 4.1-100.gravity%{?dist}
-Obsoletes:      asahi-audio = 4.1-101.gravity%{?dist}
+Obsoletes:      asahi-audio < 10
+Conflicts:      asahi-audio
 Obsoletes:      speakersafetyd = 2.0.1-100.gravity%{?dist}
 Conflicts:      gravity-alsa-ucm-asahi
 Conflicts:      gravity-asahi-audio
@@ -102,6 +102,10 @@ install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
 %{_datadir}/gravity-audio/
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1-11.gravity
+- Obsolete and conflict with Fedora asahi-audio (< 10) so plain dnf update
+  migrates cleanly to gravity-audio + beatdropd without --allowerasing.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1-10.gravity
 - Promote to stable Gravity repository.
 

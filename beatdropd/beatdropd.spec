@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        7.gravity%{?dist}
+Release:        8.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -22,6 +22,7 @@ Requires:       wireplumber
 Requires:       systemd-udev
 Requires:       python3-gravity_firmware >= 20260915-110.gravity
 # Replace speakersafetyd cleanly on systems migrating to beatdropd.
+Obsoletes:      speakersafetyd < 10
 Conflicts:      speakersafetyd
 
 %description
@@ -52,6 +53,7 @@ distributed in this package.
 install -Dpm0755 target/rpm/%{name} %{buildroot}%{_bindir}/%{name}
 install -Dpm0755 deploy/beatdropd-ensure-config %{buildroot}%{_libexecdir}/beatdropd-ensure-config
 install -Dpm0644 deploy/beatdropd-setup.service %{buildroot}%{_unitdir}/beatdropd-setup.service
+install -Dpm0644 deploy/beatdropd-setup-online.service %{buildroot}%{_unitdir}/beatdropd-setup-online.service
 install -Dpm0644 deploy/beatdropd.service %{buildroot}%{_unitdir}/beatdropd.service
 install -Dpm0644 deploy/beatdropd-pipewire.service %{buildroot}%{_userunitdir}/beatdropd-pipewire.service
 install -Dpm0644 deploy/85-beatdropd.preset %{buildroot}%{_presetdir}/85-beatdropd.preset
@@ -65,7 +67,7 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %sysusers_create_compat deploy/beatdropd.sysusers
 
 %post
-%systemd_post beatdropd-setup.service beatdropd.service
+%systemd_post beatdropd-setup.service beatdropd-setup-online.service beatdropd.service
 %systemd_user_post beatdropd-pipewire.service
 # On live Apple Silicon systems, compile the host's AID<n>.json config if missing.
 # Prefer Tier 1 (<ESP>/gravity/all_firmware.tar.gz) when available, falling back
@@ -73,11 +75,11 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
 
 %preun
-%systemd_preun beatdropd-setup.service beatdropd.service
+%systemd_preun beatdropd-setup.service beatdropd-setup-online.service beatdropd.service
 %systemd_user_preun beatdropd-pipewire.service
 
 %postun
-%systemd_postun beatdropd-setup.service
+%systemd_postun beatdropd-setup.service beatdropd-setup-online.service
 %systemd_postun_with_restart beatdropd.service
 %systemd_user_postun_with_restart beatdropd-pipewire.service
 
@@ -88,6 +90,7 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %{_bindir}/%{name}
 %{_libexecdir}/beatdropd-ensure-config
 %{_unitdir}/beatdropd-setup.service
+%{_unitdir}/beatdropd-setup-online.service
 %{_unitdir}/beatdropd.service
 %{_userunitdir}/beatdropd-pipewire.service
 %{_presetdir}/85-beatdropd.preset
@@ -98,6 +101,12 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-8.gravity
+- Obsolete speakersafetyd (< 10) so plain dnf update replaces it cleanly.
+- Pin beatdropd main 5ca30dd and package beatdropd-setup-online.service so
+  upgraded installs without ESP AudioTunings automatically fetch tunings
+  and start beatdropd once online.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-7.gravity
 - Promote to stable Gravity repository.
 
