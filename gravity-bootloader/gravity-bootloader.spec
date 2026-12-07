@@ -16,7 +16,7 @@ m1n1 is the bootloader developed by the Asahi Linux project to bridge the Apple
 Name:           gravity-bootloader
 Vendor:         Gravity Linux
 Version:        %(echo '%{srcversion}' | tr '-' '~')
-Release:        114.gravity%{?dist}
+Release:        117.gravity%{?dist}
 Summary:        Bootloader and experimentation playground for Apple Silicon
 
 # The fork's own sources are GPL-2.0-or-later (the SPTM emulator and sapt are
@@ -205,6 +205,16 @@ install -Dpm0644 m1n1.conf.example %{buildroot}%{_sysconfdir}/m1n1.conf
 %{_udevrulesdir}/80-m1n1.rules
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-117.gravity
+- Promote to stable Gravity repository.
+
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-116.gravity.experimental
+- Rebase m1n1-1.6.1-rust-deps.patch onto bootloader 5b9c348d (preserving sha1_smol dependency)
+
+* Wed Dec 02 2026 Gravity Linux maintainers - 1.6.1-115.gravity.experimental
+- Pin GravityLinux/bootloader PR_audio_calibration (5b13a57c on main 96e1e997)
+  adding /chosen Apple audio calibration and speaker identity forwarding for beatdropd
+
 * Tue Nov 10 2026 Niklas Sheth <hi@niklassheth.com> - 1.6.1-114.gravity
 - Use the MacBook Air GPU power curves and limit configured by macOS.
 

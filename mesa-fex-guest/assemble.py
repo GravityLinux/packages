@@ -37,12 +37,13 @@ ELFCLASS = {'x86_64': 2, 'i686': 1}
 # Mesa: runtime files only (no headers, pkg-config files or development links).
 MESA_SKIP = ('usr/include/', '/pkgconfig/')
 MESA_DEV_LINKS = ('libGLX_mesa.so', 'libEGL_mesa.so', 'libgbm.so')
-# Always in the guestos tree: all of glibc, and the C/C++ runtime and libglvnd
-# libraries that games link against. Other Fedora libraries only when
-# something in the tree needs them.
+# Always in the guestos tree: all of glibc, and the C/C++ runtime, libglvnd
+# and Vulkan loader libraries that games link against or dlopen. Other Fedora
+# libraries only when something in the tree needs them.
 ROOT_PACKAGES = ('glibc',)
 ROOT_LIBS = ('libgcc_s.so.1', 'libstdc++.so.6', 'libGL.so.1', 'libGLX.so.0', 'libEGL.so.1',
-             'libOpenGL.so.0', 'libGLESv2.so.2', 'libGLESv1_CM.so.1', 'libGLdispatch.so.0')
+             'libOpenGL.so.0', 'libGLESv2.so.2', 'libGLESv1_CM.so.1', 'libGLdispatch.so.0',
+             'libvulkan.so.1')
 # x86_64 programs: the /bin/sh FEX runs the Steam Linux Runtime entry point
 # with, the few utilities that script calls before it re-executes natively,
 # and ldconfig (steam-runtime-graphics-provider.json(5) requires one).
@@ -157,14 +158,15 @@ def take_mesa(root, manifest, stages, rev, libdirs):
 
 def fix_icds(root, manifest, libdirs):
     for arch in ARCHES:
-        rel = f'usr/share/vulkan/icd.d/asahi_icd.{arch}.json'
-        icd = json.loads((root / rel).read_text())
-        path = f'/{libdirs[arch]}/libvulkan_asahi.so'
-        if icd['ICD']['library_path'] != path:
-            icd['ICD']['library_path'] = path
-            (root / rel).write_text(json.dumps(icd, indent=4) + '\n')
-            manifest[rel]['sha256'] = sha256(root / rel)
-            manifest[rel]['edited'] = 'library_path for this layout'
+        for driver in ('asahi', 'gravity'):
+            rel = f'usr/share/vulkan/icd.d/{driver}_icd.{arch}.json'
+            icd = json.loads((root / rel).read_text())
+            path = f'/{libdirs[arch]}/libvulkan_{driver}.so'
+            if icd['ICD']['library_path'] != path:
+                icd['ICD']['library_path'] = path
+                (root / rel).write_text(json.dumps(icd, indent=4) + '\n')
+                manifest[rel]['sha256'] = sha256(root / rel)
+                manifest[rel]['edited'] = 'library_path for this layout'
 
 
 def rpm_query(name, arch, fmt):

@@ -1,0 +1,32 @@
+diff --git a/avd-cm3.ld b/avd-cm3.ld
+index 66e6ef1..2a4e35c 100644
+--- a/avd-cm3.ld
++++ b/avd-cm3.ld
+@@ -1,6 +1,6 @@
+ SECTIONS {
+     . = 0x00000000;
+-    .vectors : { *(.vectors) }
++    .vectors 0 : { KEEP(*(.vectors)) }
+     . = 0x00000400;
+     .config : { *(.config)   }
+     . = 0x00000500;
+@@ -8,5 +8,6 @@ SECTIONS {
+     .text ALIGN(0x100) : { *(.text*)   }
+     .data    : { *(.data*)   }
+     .rodata  : { *(.rodata*) }
+-    .pad ALIGN(8) (READONLY) : { . += 7; BYTE(0); }
++    .pad ALIGN(8) : { . += 7; BYTE(0); }
++    /DISCARD/ : { *(.ARM.exidx*) *(.ARM.extab*) }
+ }
+diff --git a/meson.build b/meson.build
+index 11c07ec..979eca1 100644
+--- a/meson.build
++++ b/meson.build
+@@ -35,6 +35,7 @@ avd_variants = [
+     { 'name': 'avd-fw-v2-t0', 'version': '2', 'tier': '0' },
+     { 'name': 'avd-fw-v3-t0', 'version': '3', 'tier': '0' },
+     { 'name': 'avd-fw-v3-t1', 'version': '3', 'tier': '1' },
++    { 'name': 'avd-fw-v3-t2', 'version': '3', 'tier': '2' },
+     { 'name': 'avd-fw-v4-t0', 'version': '4', 'tier': '0' },
+     { 'name': 'avd-fw-v5-t0', 'version': '5', 'tier': '0' },
+     { 'name': 'avd-fw-v5-t1', 'version': '5', 'tier': '1' },

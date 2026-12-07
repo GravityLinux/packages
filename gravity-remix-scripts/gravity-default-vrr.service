@@ -1,0 +1,11 @@
+[Unit]
+Description=Enable Adaptive Sync (VRR) by default on VRR-capable internal panels
+After=plasma-kwin_wayland.service
+ConditionPathExists=!%h/.config/.gravity-default-vrr-v1
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gravity-remix-scripts/set-default-vrr.sh
+
+[Install]
+WantedBy=plasma-login-wayland.target plasma-workspace.target

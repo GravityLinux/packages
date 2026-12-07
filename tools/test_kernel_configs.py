@@ -50,17 +50,24 @@ class KernelConfigTests(unittest.TestCase):
                         self.assertEqual(result.count("CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON="), 1)
                         self.assertIn("CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON=y\n", result)
                         self.assertNotIn("# CONFIG_SERIAL_APPLE_DOCKCHANNEL_EARLYCON is not set", result)
-                        self.assertEqual("CONFIG_DRM_ASAHI=y\n" in result,
+                        self.assertEqual("CONFIG_DRM_GRAVITY=y\n" in result,
                                          variant.startswith("aarch64-16k"))
                         self.assertIn("CONFIG_ARM_APPLE_CPUIDLE=y\n", result)
-                        self.assertEqual("CONFIG_SND_SOC_APPLE_T8132_SPEAKER=y\n" in result,
+                        self.assertEqual("CONFIG_SND_SOC_APPLE_SPEAKER_SAFETY=y\n" in result,
                                          variant.startswith("aarch64-16k"))
+                        self.assertEqual("CONFIG_RESET_APPLE_SMC=y\n" in result,
+                                         variant.startswith("aarch64-16k"))
+                        self.assertEqual("CONFIG_MT7932E=m\n" in result,
+                                         variant.startswith("aarch64-16k"))
+                        self.assertEqual("# CONFIG_MT7932E is not set\n" in result,
+                                         not variant.startswith("aarch64-16k"))
                         self.assertIn("CONFIG_OTHER=y\n", result)
                     else:
                         # Other architectures get only the gravity-other.config values.
                         self.assertEqual(result.replace("# CONFIG_USB_XHCI_PCI_ASMEDIA is not set\n", "")
                                          .replace("# CONFIG_BT_BRCMEXT is not set\n", "")
                                          .replace("# CONFIG_BT_HCIMT793B is not set\n", "")
+                                         .replace("# CONFIG_MT7932E is not set\n", "")
                                          .replace("# CONFIG_SPI_HID_APPLE_OF is not set\n", ""), initial)
                         self.assertIn("# CONFIG_USB_XHCI_PCI_ASMEDIA is not set\n", result)
 

@@ -53,7 +53,7 @@ there is no separate graphics payload build or upload. See
 1. Build kernel (kernel-16k and its module packages), mesa, mesa-fex-guest,
    uboot-tools, gravity-installer, gravity-logos, gravity-release,
    gravity-appstream-metadata, gravity-remix-scripts, gravity-x86,
-   gravity-audio-j713 and steam independently.
+   gravity-audio and steam independently.
 2. Build gravity-bootloader after gravity-logos; build gravity-x86-mesa after
    both Mesa builds and the reviewed RPM pin described below.
 3. Build gravity-scripts after gravity-bootloader, uboot-images-armv8 and

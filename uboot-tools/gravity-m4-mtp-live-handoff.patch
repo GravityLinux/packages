@@ -1,0 +1,109 @@
+From: Gravity Linux maintainers
+Subject: [PATCH] apple: generalize MTP live handoff and memory map to T604x and T8140
+
+Extend the T8132 MTP live-handoff path to all M4-family SoCs (T8132,
+T6040, T6041, T8140) and select the M4 memory map on T6040/T6041:
+
+- board.c: map T6040/T6041 with t8132_mem_map alongside T8132 and T8140.
+- rtkit_helper.c: match generic "apple,mtp" + "apple,live-handoff-capable"
+  for SRAM-backed live handoff and FDT "apple,rtkit-live-handoff" injection.
+- apple_mtp_kbd.c: guard T8132, T6040, T6041, and T8140 in bind() (before
+  IOMMU attach) so older DTs without "apple,live-handoff-capable" and an
+  aligned "sram" tail leave the MTP untouched for Linux cold boot, while
+  capable DTs enable the internal keyboard in U-Boot and GRUB.
+
+diff --git a/arch/arm/mach-apple/board.c b/arch/arm/mach-apple/board.c
+--- a/arch/arm/mach-apple/board.c
++++ b/arch/arm/mach-apple/board.c
+@@ -1165,7 +1165,9 @@
+ 		mem_map = t6022_mem_map;
+ 	else if (of_machine_is_compatible("apple,t8122"))
+ 		mem_map = t8122_mem_map;
+-	else if (of_machine_is_compatible("apple,t8132") ||
++	else if (of_machine_is_compatible("apple,t6040") ||
++		 of_machine_is_compatible("apple,t6041") ||
++		 of_machine_is_compatible("apple,t8132") ||
+ 		 of_machine_is_compatible("apple,t8140"))
+ 		mem_map = t8132_mem_map;
+ 	else if (of_machine_is_compatible("apple,t6030") ||
+diff --git a/arch/arm/mach-apple/rtkit_helper.c b/arch/arm/mach-apple/rtkit_helper.c
+--- a/arch/arm/mach-apple/rtkit_helper.c
++++ b/arch/arm/mach-apple/rtkit_helper.c
+@@ -107,10 +107,12 @@
+ 		return ret;
+ 
+ 	/*
+-	 * T8132 MTP cannot resume after quiesce. The matching OS helper
+-	 * adopts a live session when the DT provides its private SRAM tail.
++	 * M4-family MTP (T8132, T604x, T8140) cannot resume after quiesce.
++	 * The matching OS helper adopts a live session when the DT marks it
++	 * live-handoff-capable and provides its private SRAM tail.
+ 	 */
+-	if (device_is_compatible(dev, "apple,t8132-mtp")) {
++	if (device_is_compatible(dev, "apple,mtp") &&
++	    dev_read_bool(dev, "apple,live-handoff-capable")) {
+ 		fdt_size_t size;
+ 		fdt_addr_t addr = dev_read_addr_size_name(dev, "sram", &size);
+ 
+@@ -173,7 +175,7 @@
+ {
+ 	struct rtkit_helper_priv *priv;
+ 	struct udevice *dev, *kbd;
+-	ofnode node = ofnode_by_compatible(ofnode_null(), "apple,t8132-mtp");
++	ofnode node = ofnode_by_compatible(ofnode_null(), "apple,mtp");
+ 	ofnode hid = ofnode_by_compatible(ofnode_null(), "apple,dockchannel-hid");
+ 	int offset;
+ 
+@@ -186,7 +188,7 @@
+ 	priv = dev_get_priv(dev);
+ 	if (!priv->keep_running)
+ 		return 0;
+-	offset = fdt_node_offset_by_compatible(blob, -1, "apple,t8132-mtp");
++	offset = fdt_node_offset_by_compatible(blob, -1, "apple,mtp");
+ 	if (offset < 0)
+ 		return 0;
+ 	return fdt_setprop_empty(blob, offset, "apple,rtkit-live-handoff");
+diff --git a/drivers/input/apple_mtp_kbd.c b/drivers/input/apple_mtp_kbd.c
+--- a/drivers/input/apple_mtp_kbd.c
++++ b/drivers/input/apple_mtp_kbd.c
+@@ -256,7 +256,8 @@
+ 	input_add_tables(input, false);
+ 	strcpy(sdev->name, "mtpkbd");
+ 
+-	if (device_is_compatible(priv->helper, "apple,t8132-mtp")) {
++	if (device_is_compatible(priv->helper, "apple,mtp") &&
++	    dev_read_bool(priv->helper, "apple,live-handoff-capable")) {
+ 		ret = apple_mtp_kbd_enable(dev);
+ 		if (ret)
+ 			return ret;
+@@ -267,12 +268,16 @@
+ static int apple_mtp_kbd_bind(struct udevice *dev)
+ {
+ 	/*
+-	 * The T8132 MTP firmware does not survive a quiesce and the MTP cannot
+-	 * be reset, so once started here it must be adopted by the OS. Start it
+-	 * only when the OS device tree says its kernel does that; otherwise
+-	 * leave the MTP to the OS to boot from cold.
++	 * M4-family MTP firmware (T8132, T604x, T8140) does not survive a
++	 * quiesce and the MTP cannot be reset, so once started here it must be
++	 * adopted by the OS. Start it only when the OS device tree says its
++	 * kernel does that; otherwise leave the MTP to the OS to boot from
++	 * cold.
+ 	 */
+-	if (of_machine_is_compatible("apple,t8132")) {
++	if (of_machine_is_compatible("apple,t8132") ||
++	    of_machine_is_compatible("apple,t6040") ||
++	    of_machine_is_compatible("apple,t6041") ||
++	    of_machine_is_compatible("apple,t8140")) {
+ 		u32 phandle;
+ 		int index;
+ 		ofnode helper;
+@@ -283,7 +288,7 @@
+ 			return -ENODEV;
+ 		helper = ofnode_get_by_phandle(phandle);
+ 		if (!ofnode_valid(helper) ||
+-		    !ofnode_device_is_compatible(helper, "apple,t8132-mtp") ||
++		    !ofnode_device_is_compatible(helper, "apple,mtp") ||
+ 		    !ofnode_read_bool(helper, "apple,live-handoff-capable"))
+ 			return -ENODEV;
+ 		index = ofnode_stringlist_search(helper, "reg-names", "sram");

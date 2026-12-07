@@ -7,14 +7,14 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  205.gravity%{?candidate:.%{candidate}}%{?dist}
+Release:  209.gravity%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
 License:  GPL-2.0-or-later AND LicenseRef-Callaway-BSD AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL:      https://u-boot-project.org/
 ExcludeArch: s390x
-Source0:  https://ftp.denx.de/pub/u-boot/u-boot-%{version}%{?candidate:-%{candidate}}.tar.bz2
+Source0:  https://src.fedoraproject.org/repo/pkgs/uboot-tools/u-boot-%{version}%{?candidate:-%{candidate}}.tar.bz2/sha512/1292e1c15b75fde569efd1f983aa38e8db2e8b10b19de964886c4e80988922263bb862f5eb3b39f2051c5b28f43958f40b1f0e5c036de7fd862dc30b603cde5d/u-boot-%{version}%{?candidate:-%{candidate}}.tar.bz2
 Source1:  aarch64-boards
 Source2:  riscv64-boards
 Source3:  x86_64-boards
@@ -126,10 +126,12 @@ Patch205: gravity-4b738f4f51b.patch
 Patch206: gravity-ddecfb8eb6a.patch
 Patch207: gravity-6e594cafea8.patch
 Patch208: gravity-a2f6913694f.patch
-# 209 is taken by the Neo patch on experimental
+Patch209: gravity-neo-29272e482c6.patch
 Patch210: gravity-t8132-mtp-skip.patch
 # Only with a device tree that marks the MTP helper apple,live-handoff-capable
 Patch211: gravity-t8132-mtp-handoff.patch
+Patch212: gravity-m4-mtp-live-handoff.patch
+Patch213: gravity-m4-radio-calibration.patch
 
 BuildRequires:  bc
 BuildRequires:  bison
@@ -396,6 +398,17 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-209.gravity
+- Promote to stable Gravity repository.
+
+* Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-207.gravity.experimental
+- Generalize MTP live-handoff (apple,mtp + apple,live-handoff-capable) and M4
+  memory map to T6040/T6041 (M4 Pro/Max) and T8140 (MacBook Neo), dropping the
+  superseded Neo of_to_plat skip hunk that conflicted with Patch210.
+
+* Wed Dec 02 2026 Gravity Linux maintainers - 1:2026.07-205.gravity.experimental
+- Rebase experimental Neo U-Boot patch (29272e482c6) on top of main's 205.gravity MTP handoff
+
 * Thu Nov 19 2026 Gravity Linux maintainers - 1:2026.07-205.gravity
 - Internal keyboard on the M4 Air: keep the MTP running for a kernel whose
   device tree says it adopts the running session

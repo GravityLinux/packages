@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "c7e7b86aed0c4c052851e5c3b2c02088c0602f02",
+    "ref": "72780d316ced6b670ad7353347584feeee9ec140",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,15 +10,15 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-526.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and the Apple M4 platform support from the GravityLinux/linux integration branch (the bits/* topic branches merged in order)."
+    "note": "Release 7.3.0-536.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (72780d316ced: wires T6040/T6041 nub_spmi0 primary PMU NVMEM for SMC shutdown_flag and RTC on top of 7.3.0-535)."
   },
   "mesa": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/mesa.git",
-    "ref": "f66f380c648551249df5ba8538983279ca800985",
+    "ref": "4f3709009b6cfcc8e20c4ce03dd7575e1333d83a",
     "archive": "mesa-26.3.0-devel.tar.xz",
     "root": "mesa-26.3.0-devel",
-    "note": "Mesa 26.3.0-devel with Apple M4 GPU support (GL and Vulkan). The shader compiler waits for a scalar export before its inputs are reused, which fixes intermittently misplaced vertices."
+    "note": "Mesa 26.3.0-devel with the standalone gravity Vulkan driver (Apple M4/M4 Pro/M4 Max) alongside asahi GL/Vulkan, Apple9 compiler/RA codegen improvements, and lockless zink submit/fence atomics."
   },
   "mesa-fex-guest": {
     "kind": "git",
@@ -29,48 +29,47 @@
     "kind": "rpm",
     "copr_package": "mesa-fex-guest",
     "copr_chroot": "fedora-44-x86_64",
-    "rpm": "https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/devel/Packages/m/mesa-fex-guest-26.3.0~devel-110.gravity.1.fc44.x86_64.rpm",
-    "ref": "f66f380c648551249df5ba8538983279ca800985",
+    "rpm": "https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/devel/Packages/m/mesa-fex-guest-26.3.0~devel-113.gravity.1.fc44.x86_64.rpm",
+    "ref": "4f3709009b6cfcc8e20c4ce03dd7575e1333d83a",
     "note": "Repacks the x86 trees of the mesa-fex-guest RPM that COPR built from the current mesa pin (gravity-x86-mesa and fex-guestos-mesa). After that build succeeds, `make pin` records its URL here and its hash in downloads.lock.json."
   },
   "uboot-tools": {
     "kind": "spec",
-    "note": "Asahi/Fedora source plus nine checked-in Gravity patches through a2f6913694ff26908c16948af3f8372429782263; see UPSTREAM.md."
+    "upstream_url": "https://github.com/GravityLinux/u-boot.git",
+    "upstream_branch": "neo-bringup",
+    "upstream_ref": "29272e482c6c54409263478436678bbddd31e477",
+    "note": "Asahi/Fedora source plus Gravity patches through a2f6913694ff, experimental Neo delta through 29272e482c6c, and T8132 MTP live-handoff patches; see UPSTREAM.md."
   },
-  "gravity-audio-j713": {
+  "beatdropd": {
+    "kind": "git",
+    "url": "https://github.com/GravityLinux/beatdropd.git",
+    "ref": "97570ea52a704ba7162ab8af4bd16de96f7250d8",
+    "archive": "beatdropd-0.1.0.tar.gz",
+    "root": "beatdropd-0.1.0",
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 97570ea: modular clean-room 10-stage DSP pipeline, linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono Norm/Tone parity, Norm/ToneMeister/ControlFreak/LSM Pdef residual fixes, auto-reextraction of stale configs, and refreshed fleet config schema & hashes)."
+  },
+  "gravity-audio": {
     "kind": "spec",
-    "note": "J713 (MacBook Air 13\", M4) UCM profiles, WirePlumber DSP rules and speakersafetyd profile, added to Fedora's alsa-ucm-asahi 10, asahi-audio 4.1 and speakersafetyd 2.0.1 without changing them; see gravity-audio-j713/README.md."
+    "note": "Self-contained Apple M4-family (J713, J715, J604, J614, J616) headphone UCM profiles, AOP microphone UCM profiles, and 3-channel microphone beamforming WirePlumber rules (no asahi-audio dependency). Internal speakers are handled by beatdropd."
   },
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "f5f5d4520587b6b8e2d8eb4d866baae129f47765",
+    "ref": "5b9c348d259ff85ad03949224c8d7dc8d9278989",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "M4 bring-up on top of GravityLinux/bootloader main 79ff30c70f06: T8132 GPU calibration and core mask, MTP and AOP DAPF setup, system-level cache, CPU frequency init, ISP heap, NO_DISPLAY build, and m1n1.conf.example restored. Preserve DCP firmware-version and firmware-compat as 26.6.2; pair with the kernel's exact actual-version check."
+    "note": "GravityLinux/bootloader main (5b9c348d): M4/M4 Pro/Max + Neo display/GPU/ISP/CIO/GAPF handoff, MCC, T6040 support, PCIe/NVMe/SMP/SIQ fixes, and /chosen Apple audio calibration forwarding for beatdropd."
   },
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "12418e50125a72749a75917db578db55ea42704c",
+    "ref": "f14e380e42577db82e2dedfd797445904ea363f2",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Publish this locally pinned scripts commit to the Gravity repository."
-  },
-  "gravity-installer": {
-    "kind": "git",
-    "url": "https://github.com/GravityLinux/installer.git",
-    "ref": "0229f1285e4a925a9d6ed12a9e087c125ec57b1d",
-    "archive": "gravity-installer-0.9.1.tar.gz",
-    "omit_submodules": [
-      "artwork",
-      "bootloader"
-    ],
-    "root": "gravity-installer-0.9.1",
-    "note": "Qualified recovery extraction plus J713/J773g firmware profiles (both AMKOR and USI Bluetooth modules) and boot-logo variable parsing."
+    "note": "Experimental branch (f14e380): unified scripts + python3-gravity_firmware, paired beatdropd extractor fixes (exact XTC FIRs, MbComp sat/ovs, ControlFreak true_peak/de-esser/limiter_enabled, VirtBass fractional orders, per-slot tone AR, LSM2 masking/bands), 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin, j713/j715/j604 ISP + OTA fallback, ALS calibration, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"
@@ -106,5 +105,21 @@
   "steam": {
     "kind": "spec",
     "note": "Launcher only. Valve's ARM64 client and the ARM64 Proton build are not sources: fetch-client downloads them at each user's first start from the URLs and SHA-256 values it pins (steam/README.md, steam/PROTON-SOURCE.md)."
+  },
+  "avd-fw": {
+    "kind": "git",
+    "url": "https://github.com/sofus13/avd-fw.git",
+    "ref": "09e88568aebbb04c75a3ccb60e6e2ee41765da5e",
+    "archive": "avd-fw-0.2.tar.gz",
+    "root": "avd-fw-0.2",
+    "note": "Open-source MIT Cortex-M3 firmware for Apple Video Decoder (AVD) matching the kernel's bits/220-avd piodma protocol (0x1000 completion status)."
+  },
+  "asahi-va-driver": {
+    "kind": "git",
+    "url": "https://github.com/AsahiLinux/asahi-va-driver.git",
+    "ref": "60e1558f1585ebc9519843cb753e957a7cbb1373",
+    "archive": "asahi-va-driver-2.0.tar.gz",
+    "root": "asahi-va-driver-2.0",
+    "note": "VA-API backend (asahi_drv_video.so) bridging libva clients (Firefox, FFmpeg, mpv) to the V4L2 stateless Request API exposed by apple-avd."
   }
 }

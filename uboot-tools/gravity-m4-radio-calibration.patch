@@ -1,0 +1,42 @@
+From: Cody Ho <codyho@cs.stanford.edu>
+Date: Thu, 4 Dec 2026 02:34:00 -0800
+Subject: [PATCH] apple: allow per-radio ESP calibration on all M4 Broadcom boards
+
+apple_radio_calibration() already checks that the target PCI radio node
+exists, skips loading if the calibration property is already present in
+the device tree (e.g. forwarded from ADT by m1n1), and only loads a
+per-MAC file (`vendorfw/u-boot/brcm/brcm{bt,fmac}4388-<mac>-{bf,cal}.bin`)
+if present on the ESP.
+
+Remove the `apple,j773g`-only guard in ft_board_setup() so other M4
+desktops that archive factory BWCl calibration (such as j773s Mac mini
+M4 Pro and future Studio models) also load their per-radio calibration.
+
+Signed-off-by: Cody Ho <codyho@cs.stanford.edu>
+---
+ arch/arm/mach-apple/board.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm/mach-apple/board.c b/arch/arm/mach-apple/board.c
+index 44a5ef25..9f2c8b10 100644
+--- a/arch/arm/mach-apple/board.c
++++ b/arch/arm/mach-apple/board.c
+@@ -1401,12 +1401,10 @@ int ft_board_setup(void *blob, struct bd_info *bd)
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!fdt_node_check_compatible(blob, 0, "apple,j773g")) {
+-		apple_radio_calibration(blob, "pci14e4,5f72", "brcm,taurus-bf-cal-blob",
+-					"local-bd-address", "brcmbt4388", "bf", true);
+-		apple_radio_calibration(blob, "pci14e4,4434", "brcm,cal-blob",
+-					"local-mac-address", "brcmfmac4388", "cal", false);
+-	}
++	apple_radio_calibration(blob, "pci14e4,5f72", "brcm,taurus-bf-cal-blob",
++				"local-bd-address", "brcmbt4388", "bf", true);
++	apple_radio_calibration(blob, "pci14e4,4434", "brcm,cal-blob",
++				"local-mac-address", "brcmfmac4388", "cal", false);
+ 
+ 	/*
+ 	 * Modify the "stdout-path" property under "/chosen" to point
+-- 
+2.47.0

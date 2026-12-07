@@ -24,7 +24,7 @@ Gravity-specific RPMs do.
 | gravity-release | common, basic and KDE release identity/defaults | Asahi release packaging |
 | gravity-appstream-metadata | OS identity for software centers | Gravity |
 | gravity-logos | Bootloader and desktop logos | Gravity artwork |
-| gravity-audio-j713 | J713 UCM profiles, DSP rules and speakersafetyd profile for Fedora's audio packages | Gravity |
+| gravity-audio | Apple M4-family headphone UCM and AOP microphone DSP profiles (speakers handled by beatdropd) | Gravity |
 | gravity-x86 | gravity-x86: FEX x86 programs with 4K pages on P3S kernels (rootfs service, binfmt rules) | Gravity |
 | steam | steam and steam-gravity-proton-default: launcher for Valve's native ARM64 Steam client. Each user's first start downloads the client from Valve and the ARM64 Proton build from Gravity Linux; neither is packaged | Gravity |
 
@@ -36,11 +36,11 @@ tiny-dfr, GRUB, shim, linux-firmware, wireless-regdb,
 muvm and FEX are consumed from Fedora unless we need downstream changes.
 A dependency's presence does not establish M4 hardware support.
 
-Audio uses Fedora's alsa-ucm-asahi, asahi-audio and speakersafetyd unchanged.
-gravity-audio-j713 adds the J713 (MacBook Air 13", M4) UCM profiles, the
-WirePlumber rules that give it the J413 speaker and mic graphs, and its
-speakersafetyd profile, in directories those packages already read; see
-[gravity-audio-j713](gravity-audio-j713/README.md).
+Internal speaker protection and acoustic DSP are provided by `beatdropd`.
+`gravity-audio` provides self-contained headphone UCM profiles, AOP microphone
+UCM profiles, and 3-channel microphone beamforming WirePlumber rules for Apple
+M4-family Macs (J713, J715, J604, J614, J616); see
+[gravity-audio](gravity-audio/README.md).
 
 AVD firmware packaging is excluded from this release. Bluetooth is not a release
 requirement. Extracted Apple firmware and IPSWs must never enter this repository,
@@ -57,7 +57,7 @@ Run `make status` for unresolved inputs:
   before remote builds, and use `--source-dir` for local validation.
 - The x86 Mesa repack needs a pin after mesa-fex-guest 110 is built; publish
   native Mesa and both repacked x86 packages together.
-- Validate the J713 speakersafetyd profile on hardware (gravity-audio-j713/README.md).
+- Validate speaker/mic audio profiles on hardware (`beatdropd` + `gravity-audio/README.md`).
 - COPR is configured as `adevwithanidea/gravity`; its public signing key is
   pinned in `gravity-repos/RPM-GPG-KEY-gravity`.
 - Publish the pinned artwork revision: artwork is CC BY 4.0, the generator is
@@ -176,7 +176,7 @@ spec is `ExclusiveArch: x86_64`) and every other package in
 
 1. Independent: kernel, Mesa, mesa-fex-guest, uboot-tools, gravity-installer,
    gravity-logos, gravity-release, gravity-appstream-metadata,
-   gravity-remix-scripts, gravity-x86, gravity-audio-j713, steam.
+   gravity-remix-scripts, gravity-x86, gravity-audio, steam.
 2. gravity-bootloader after gravity-logos. gravity-x86-mesa after Mesa and
    mesa-fex-guest succeeded and `make pin` was committed.
 3. gravity-scripts after gravity-bootloader, uboot-images-armv8 and python3-gravity_firmware

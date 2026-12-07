@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        115.gravity%{?dist}
+Release:        120.gravity%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -45,10 +45,11 @@ Requires:       alsa-ucm-asahi
 # Keep platform scripts current, including the exact-match migration from
 # the old automatic disk-swap/zswap setup to Fedora's default zram policy.
 # Disk swap remains supported as an administrator choice.
-Requires:       gravity-fwupdate >= 20260915-103
-Requires:       dracut-gravity >= 20260915-103
-Requires:       update-m1n1 >= 20260915-103
-Requires:       gravity-remix-scripts >= 20260915-108
+Requires:       gravity-fwupdate >= 20260915-107
+Requires:       dracut-gravity >= 20260915-107
+Requires:       update-m1n1 >= 20260915-107
+Requires:       gravity-remix-scripts >= 20260915-111
+Requires:       avd-fw
 # kernel(p3s) is provided by kernel-16k from 7.3.0-514.gravity on: the one
 # Gravity kernel for every supported board (one config, all device trees).
 # Requiring the kernel-16k name would accept the 7.1.13 kernel, which has no
@@ -130,14 +131,11 @@ fi
 
 %package audio
 Summary:        Metapackage declaring audio support Asahi platform dependencies
-Requires:       asahi-audio >= 0.5-1
-# J773g speaker protection is implemented by the kernel driver.
-# J713 (MacBook Air 13", M4): gravity-audio-j713 adds its UCM profiles
-# (speakers, headphones, AOP mics), DSP rules and speakersafetyd profile to
-# Fedora's alsa-ucm-asahi, asahi-audio and speakersafetyd, and replaces the
-# Gravity forks of those three. speakersafetyd is started by udev only for
-# macaudio cards it has a profile for, so it stays inactive on the mini.
-Requires:       gravity-audio-j713
+# Unified internal speaker protection and acoustic DSP across Apple Silicon Macs.
+Requires:       beatdropd >= 0.1.0-1
+# Self-contained M4-family headphone UCM and AOP 3-channel microphone DSP
+# (no dependency on legacy asahi-audio or speakersafetyd).
+Requires:       gravity-audio >= 1-8
 Conflicts:      pulseaudio
 
 %description audio
@@ -227,6 +225,8 @@ exit 0
 Summary:        Metapackage shipping Mesa configuration for Asahi systems
 Requires:       mesa-filesystem
 Requires:       gravity-flatpak-graphics >= 26.3.0~devel-112.gravity
+Requires:       asahi-va-driver
+Requires:       libva
 
 %description mesa
 This package contains Asahi-specific Mesa driconf files.
@@ -271,6 +271,20 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0-120.gravity
+- Promote to stable Gravity repository.
+
+* Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0-119.gravity.experimental
+- audio: switch Requires from gravity-audio-j713 to renamed gravity-audio (>= 1-8).
+* Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 0-117.gravity.experimental
+- core: require avd-fw and gravity-remix-scripts >= 20260915-111 (power and
+  VRR defaults).
+- mesa: require asahi-va-driver and libva for hardware H.264/HEVC/VP9/AV1
+  video decoding via AVD.
+* Wed Dec 02 2026 Gravity Linux maintainers - 0-116.gravity.experimental
+- Require beatdropd and trimmed gravity-audio-j713 (>= 1-6) in -audio
+- Require gravity-fwupdate, dracut-gravity, and update-m1n1 >= 20260915-107
+
 * Fri Nov 13 2026 Niklas Sheth <hi@niklassheth.com> - 0-115.gravity
 - Require the Flatpak driver update that also supports software GL requests.
 
