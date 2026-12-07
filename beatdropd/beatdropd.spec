@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        8.gravity%{?dist}
+Release:        9.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -101,6 +101,13 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-9.gravity
+- Pin beatdropd main 2f9b216:
+  - 2ee460a: achieve 0-ULP bit-exact parity across all 10 DSP stages
+    (Norm, Tone1/2/3, LSM)
+  - 2f9b216: harden LSM/Tone/IPC/config fail-closed safety paths, validate
+    config_valid in beatdropd-ensure-config, and clear all dead code & clippy lints
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-8.gravity
 - Obsolete speakersafetyd (< 10) so plain dnf update replaces it cleanly.
 - Pin beatdropd main 5ca30dd and package beatdropd-setup-online.service so
