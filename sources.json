@@ -15,7 +15,7 @@
   "mesa": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/mesa.git",
-    "ref": "4f3709009b6cfcc8e20c4ce03dd7575e1333d83a",
+    "ref": "76601676d119a064a12a38054b7068ea5e544703",
     "archive": "mesa-26.3.0-devel.tar.xz",
     "root": "mesa-26.3.0-devel",
     "note": "Mesa 26.3.0-devel with the standalone gravity Vulkan driver (Apple M4/M4 Pro/M4 Max) alongside asahi GL/Vulkan, Apple9 compiler/RA codegen improvements, and lockless zink submit/fence atomics."
