@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 537
+%global gravity_release 538
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,12 @@ fi\
 #
 #
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-538.gravity
+- Pin integration/apple-silicon-7.3-20261204-531 @ a00279d75c44:
+  - bits/082-neo-wifi (c7a09e1bddaf): avoid failing MT7932 host on transient
+    WORLD (00) regdom disabled-channel callback or mgd_prepare_tx mutex race
+    during direct 5 GHz <-> 6 GHz band roams
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-537.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ 9c363b9cb235:
   - bits/082-neo-wifi (d86977ab04e8): encode BSS Color disabled/partial bits
