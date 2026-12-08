@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "1f0456152eb5c87018fbd26b6f1b7773d5dfb6ef",
+    "ref": "36145d7a16b408e92f1addbd849f60c8a3c8564f",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-539.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from regenerated integration/apple-silicon-7.3-20261207-539 (1f0456152eb5: M4-family DTS audit fixes, full feature parity across J715/J604/J623/J624/J773g/J773s/J614s/J616s/J614c/J616c/J700 including ISP, AVD, USB-C DP alt-mode, ATC1/ATC2 USB4, Speaker V/I sense, hwmon, s2idle across all M4 boards, T604x cpufreq boost, J604 HDMI/M4 Pro MTP fixes, and MT7932 Wi-Fi scan/roam fixes)."
+    "note": "Experimental Release 7.3.0-540.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref) from integration/experimental-apple-silicon-7.3-20261208-540 (36145d7a16b4: adds experimental/200-dcp-hdr generalized HDR10 scanout for M4/M4 Pro/M4 Max mini-LED panels and external HDMI/USB-C DP displays including Mac mini J773g/J773s on top of 7.3.0-539.gravity)."
   },
   "mesa": {
     "kind": "git",

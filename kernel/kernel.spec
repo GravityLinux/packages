@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 539
+%global gravity_release 540
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,14 @@ fi\
 #
 #
 %changelog
+* Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-540.gravity
+- Pin integration/experimental-apple-silicon-7.3-20261208-540 @ 36145d7a16b4:
+  - experimental/200-dcp-hdr (48a1670bfced): experimental HDR10 (ST.2084 PQ /
+    BT.2020) scanout on M4/M4 Pro/M4 Max internal mini-LED panels (J604,
+    J614s, J616s, J614c, J616c) and external HDMI/USB-C DP displays
+    (including Mac mini J773g/J773s and external ports on MacBooks/iMacs/Neo);
+    opt-out via appledrm.hdr=0
+
 * Mon Dec 07 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-539.gravity
 - Regenerate and pin integration/apple-silicon-7.3-20261207-539 @ 1f0456152eb5:
   - bits/000-devicetree (20ec9c3b6b22): fix T604x PMP ATC report indices, T8132
