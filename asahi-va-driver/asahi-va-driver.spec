@@ -1,7 +1,7 @@
 Name:           asahi-va-driver
 Vendor:         Gravity Linux
 Version:        2.0
-Release:        1.20261203git60e1558.gravity.experimental%{?dist}
+Release:        2.20261203git60e1558.gravity%{?dist}
 Summary:        VA-API backend driver for Apple Silicon V4L2 stateless video decoders
 
 License:        GPL-3.0-or-later
@@ -42,6 +42,9 @@ hardware H.264, HEVC, VP9, and AV1 video decoding on Apple Silicon.
 %{_libdir}/dri/asahi_drv_video.so
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 2.0-2.20261203git60e1558.gravity
+- Promote to stable Gravity repository.
+
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 2.0-1.20261203git60e1558.gravity.experimental
 - Initial package of AsahiLinux/asahi-va-driver (asahi_drv_video.so) for
   AVD VA-API hardware video decoding (H.264, HEVC, VP9, AV1).

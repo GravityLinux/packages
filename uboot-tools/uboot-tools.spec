@@ -7,7 +7,7 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  208.gravity.experimental%{?candidate:.%{candidate}}%{?dist}
+Release:  209.gravity%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -398,6 +398,9 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-209.gravity
+- Promote to stable Gravity repository.
+
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-207.gravity.experimental
 - Generalize MTP live-handoff (apple,mtp + apple,live-handoff-capable) and M4
   memory map to T6040/T6041 (M4 Pro/Max) and T8140 (MacBook Neo), dropping the

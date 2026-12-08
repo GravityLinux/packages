@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "72780d316ced6b670ad7353347584feeee9ec140",
+    "ref": "1f0456152eb5c87018fbd26b6f1b7773d5dfb6ef",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,12 +10,12 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-536.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261204-531 (72780d316ced: wires T6040/T6041 nub_spmi0 primary PMU NVMEM for SMC shutdown_flag and RTC on top of 7.3.0-535)."
+    "note": "Release 7.3.0-539.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from regenerated integration/apple-silicon-7.3-20261207-539 (1f0456152eb5: M4-family DTS audit fixes, full feature parity across J715/J604/J623/J624/J773g/J773s/J614s/J616s/J614c/J616c/J700 including ISP, AVD, USB-C DP alt-mode, ATC1/ATC2 USB4, Speaker V/I sense, hwmon, s2idle across all M4 boards, T604x cpufreq boost, J604 HDMI/M4 Pro MTP fixes, and MT7932 Wi-Fi scan/roam fixes)."
   },
   "mesa": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/mesa.git",
-    "ref": "4f3709009b6cfcc8e20c4ce03dd7575e1333d83a",
+    "ref": "76601676d119a064a12a38054b7068ea5e544703",
     "archive": "mesa-26.3.0-devel.tar.xz",
     "root": "mesa-26.3.0-devel",
     "note": "Mesa 26.3.0-devel with the standalone gravity Vulkan driver (Apple M4/M4 Pro/M4 Max) alongside asahi GL/Vulkan, Apple9 compiler/RA codegen improvements, and lockless zink submit/fence atomics."
@@ -29,8 +29,8 @@
     "kind": "rpm",
     "copr_package": "mesa-fex-guest",
     "copr_chroot": "fedora-44-x86_64",
-    "rpm": "https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/devel/Packages/m/mesa-fex-guest-26.3.0~devel-113.gravity.1.fc44.x86_64.rpm",
-    "ref": "4f3709009b6cfcc8e20c4ce03dd7575e1333d83a",
+    "rpm": "https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/devel/Packages/m/mesa-fex-guest-26.3.0~devel-114.gravity.1.fc44.x86_64.rpm",
+    "ref": "76601676d119a064a12a38054b7068ea5e544703",
     "note": "Repacks the x86 trees of the mesa-fex-guest RPM that COPR built from the current mesa pin (gravity-x86-mesa and fex-guestos-mesa). After that build succeeds, `make pin` records its URL here and its hash in downloads.lock.json."
   },
   "uboot-tools": {
@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "97570ea52a704ba7162ab8af4bd16de96f7250d8",
+    "ref": "2f9b2168d99d82b0984ef18d5e91a3df01a91d14",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 97570ea: modular clean-room 10-stage DSP pipeline, linear-phase 5-band LSM2 mechanical limiter with DFT SFM masking, mono Norm/Tone parity, Norm/ToneMeister/ControlFreak/LSM Pdef residual fixes, auto-reextraction of stale configs, and refreshed fleet config schema & hashes)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 2f9b216: 0-ULP bit-exact 10-stage DSP parity across Norm/Tone/LSM, wave-2 safety & fail-closed hardening for TS delay preservation, sub-block LSM ramps, physical ratio backstop, PCM/IPC/config bounds, and clippy/dead-code cleanup)."
   },
   "gravity-audio": {
     "kind": "spec",

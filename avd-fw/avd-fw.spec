@@ -4,7 +4,7 @@
 Name:           avd-fw
 Vendor:         Gravity Linux
 Version:        0.2
-Release:        1.20261128git09e8856.gravity.experimental%{?dist}
+Release:        2.20261128git09e8856.gravity%{?dist}
 Summary:        Open-source firmware for the Apple Video Decoder (AVD)
 
 License:        MIT
@@ -54,6 +54,9 @@ DESTDIR=%{buildroot} ninja -C build install
 %{_prefix}/lib/firmware/apple/avd-fw-v*.bin
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.2-2.20261128git09e8856.gravity
+- Promote to stable Gravity repository.
+
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 0.2-1.20261128git09e8856.gravity.experimental
 - Initial package of open-source AVD firmware (avd-next-fw 09e8856) matching
   the kernel's bits/220-avd driver (H.264, HEVC, VP9, AV1 on M1-M5 & Neo).

@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        119.gravity.experimental%{?dist}
+Release:        120.gravity%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -271,6 +271,9 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0-120.gravity
+- Promote to stable Gravity repository.
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu> - 0-119.gravity.experimental
 - audio: switch Requires from gravity-audio-j713 to renamed gravity-audio (>= 1-8).
 * Thu Dec 03 2026 Cody Ho <codyho@cs.stanford.edu> - 0-117.gravity.experimental

@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        110.gravity.experimental%{?dist}
+Release:        111.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -187,6 +187,9 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-111.gravity
+- Promote to stable Gravity repository.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-110.gravity.experimental
 - Pin experimental @ f14e380: extract per-slot tone enable_ar/AR, VirtBass
   fractional orders, ControlFreak true_peak/de-esser/limiter_enabled, exact

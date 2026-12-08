@@ -25,7 +25,7 @@
 
 Name:           mesa-fex-guest
 Version:        %{gravity_source_version}
-Release:        %{gravity_source_release}.2%{?dist}
+Release:        %{gravity_source_release}.1%{?dist}
 %global ver %{gsub %version ~ -}
 Summary:        x86 Apple GPU Mesa trees for FEX on ARM64 Gravity systems
 # Mesa is MIT; the guestos tree also holds the Fedora packages listed in
@@ -169,6 +169,10 @@ python3 -I %{SOURCE1} stage-x86_64 stage-i686 %{gravity_git_ref} %{SOURCE2} %{bu
 %{treedir}/
 
 %changelog
+* Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu>
+- Rebuild against Mesa 26.3.0~devel-114.gravity (76601676d119) with Zink
+  general_layout fix for GNOME/Mutter on Honeykrisp
+
 * Fri Dec 04 2026 Cody Ho <codyho@cs.stanford.edu>
 - Ship Fedora's x86_64/i686 vulkan-loader (libvulkan.so.1) and Mesa's
   device-select Vulkan implicit layer in the guestos tree so Steam Linux
