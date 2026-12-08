@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        111.gravity%{?dist}
+Release:        112.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -187,6 +187,11 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-112.gravity
+- Pin experimental @ 82fecde: load Apple public Root CAs (G1/G2/G3) on top of
+  the system CA store in gravity-beatdrop-extract so gdmf.apple.com Tier 3 OTA
+  fallback passes TLS verification on Linux/Fedora.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-111.gravity
 - Promote to stable Gravity repository.
 

@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "2f9b2168d99d82b0984ef18d5e91a3df01a91d14",
+    "ref": "b45df62bd39d6950852528ab3985cb87a79a0ce9",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main 2f9b216: 0-ULP bit-exact 10-stage DSP parity across Norm/Tone/LSM, wave-2 safety & fail-closed hardening for TS delay preservation, sub-block LSM ramps, physical ratio backstop, PCM/IPC/config bounds, and clippy/dead-code cleanup)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main b45df62: retry beatdropd-setup-online on transient boot-time DNS/Wi-Fi failures, on top of 0-ULP bit-exact 10-stage DSP parity and wave-2 fail-closed hardening)."
   },
   "gravity-audio": {
     "kind": "spec",
@@ -66,10 +66,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "f14e380e42577db82e2dedfd797445904ea363f2",
+    "ref": "82fecdeb59fac163645f06c1526221ae933d7454",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (f14e380): unified scripts + python3-gravity_firmware, paired beatdropd extractor fixes (exact XTC FIRs, MbComp sat/ovs, ControlFreak true_peak/de-esser/limiter_enabled, VirtBass fractional orders, per-slot tone AR, LSM2 masking/bands), 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin, j713/j715/j604 ISP + OTA fallback, ALS calibration, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
+    "note": "Experimental branch (82fecde): unified scripts + python3-gravity_firmware with Apple public Root CA (G1/G2/G3) TLS trust for gdmf.apple.com on Linux, paired beatdropd extractor fixes, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin, j713/j715/j604 ISP + OTA fallback, ALS calibration, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"

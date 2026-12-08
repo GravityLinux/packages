@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        9.gravity%{?dist}
+Release:        10.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -20,7 +20,8 @@ BuildRequires:  systemd-rpm-macros
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       systemd-udev
-Requires:       python3-gravity_firmware >= 20260915-110.gravity
+Requires:       python3-gravity_firmware >= 20260915-112.gravity
+Requires(post): python3-gravity_firmware >= 20260915-112.gravity
 # Replace speakersafetyd cleanly on systems migrating to beatdropd.
 Obsoletes:      speakersafetyd < 10
 Conflicts:      speakersafetyd
@@ -72,7 +73,7 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 # On live Apple Silicon systems, compile the host's AID<n>.json config if missing.
 # Prefer Tier 1 (<ESP>/gravity/all_firmware.tar.gz) when available, falling back
 # to Tier 2 (local macOS volume) and Tier 3 (Apple OTA CDN).
-%{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
+BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
 
 %preun
 %systemd_preun beatdropd-setup.service beatdropd-setup-online.service beatdropd.service
@@ -101,6 +102,14 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-10.gravity
+- Pin beatdropd main b45df62: switch beatdropd-setup-online.service to
+  Type=exec with Restart=on-failure (10s x 12) so slow Wi-Fi/DNS association
+  retries cleanly and restarts beatdropd once online.
+- Require python3-gravity_firmware >= 20260915-112.gravity (Apple Root CA TLS
+  fix for gdmf.apple.com) and pass BEATDROPD_RESTART_ON_EXTRACT=1 in %%post so
+  failed upgrades recover immediately on dnf update.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-9.gravity
 - Pin beatdropd main 2f9b216:
   - 2ee460a: achieve 0-ULP bit-exact parity across all 10 DSP stages
