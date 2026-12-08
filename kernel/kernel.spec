@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 538
+%global gravity_release 539
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,25 @@ fi\
 #
 #
 %changelog
+* Mon Dec 07 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-539.gravity
+- Regenerate and pin integration/apple-silicon-7.3-20261207-539 @ 1f0456152eb5:
+  - bits/000-devicetree (20ec9c3b6b22): fix T604x PMP ATC report indices, T8132
+    pmp_report apple,pmp link, J773g HDMI HPD/framebuffer power domains, J773s
+    DISPEXT0/PCIe/USB, J614s/J616s MTP reset GPIO (gp1c), J604 HDMI OF-graph
+    port; flesh out J623/J624 24" M4 iMac DTs; enable T8132 ISP (J715/J604/J62x)
+    and AVD, USB-C DP alt-mode (J614c/J614s/J616s/J773s/J604), USB4 ATC1/ATC2
+    routers, Speaker V/I sense, full smc_hwmon sensors, MTP live handoff, and
+    T6040 wdt/rtc1 s2idle wake alarm
+  - bits/010-soc (16c867bfa729): enable default CPU turbo boost on T6040/T6041
+  - bits/200-dcp (64cfd8ce17bc): skip apple,t8122-atcphy in DRM component match
+  - bits/070-audio (e56dbbe9bb5d): add J715, J773s, J623, and J624 AOP speaker
+    configs in macaudio
+  - bits/081-bluetooth / bits/160-usb / bits/270-thunderbolt: enable s2idle
+    retention across all T8132 boards and silence platform NHI link warnings
+  - bits/140-pci (b2674b7e0b80) / bits/040-arm64 (f00dea5fde40): tunnel rescan
+    for late PCIe devices, T8142 PCIe reset fixes, and quieter DMA warnings
+  - bits/082-neo-wifi (cda11418bc87): fix MT7932 scan deadlock and roam state
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-538.gravity
 - Pin integration/apple-silicon-7.3-20261204-531 @ a00279d75c44:
   - bits/082-neo-wifi (c7a09e1bddaf): avoid failing MT7932 host on transient
