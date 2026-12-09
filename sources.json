@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "6e5d22fb6157dfe0f5eea1826ce6b3baa0cc9b55",
+    "ref": "9774976ed1ac3f835ba6f4569a90c5ecd86d7c94",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-543.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261209-543 (6e5d22fb6157: J773s front USB-C fix, G16S M4 Pro 4-bank SGX MMIO mapping fix, and DCP dcp_host_wait_timeout/retained_display_off/panel_prepare_idle zero-on-success return fix for HDMI unplug/replug)."
+    "note": "Release 7.3.0-543.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261209-543 (9774976ed1ac: J773s front USB-C fix, [UNTESTED] J773s s2idle USB wakeup support, G16S M4 Pro 4-bank SGX MMIO mapping fix, and DCP dcp_host_wait_timeout/retained_display_off/panel_prepare_idle zero-on-success return fix for HDMI unplug/replug)."
   },
   "mesa": {
     "kind": "git",

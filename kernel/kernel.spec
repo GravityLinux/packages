@@ -4893,10 +4893,15 @@ fi\
 #
 %changelog
 * Wed Dec 09 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-543.gravity
-- Pin integration/apple-silicon-7.3-20261209-543 @ 6e5d22fb6157:
+- Pin integration/apple-silicon-7.3-20261209-543 @ 9774976ed1ac:
   - bits/000-devicetree (9dba3827b658): fix T6040 J773s front USB-C ports by
     removing unused OF graph ports on atcphy3 and dwc3_3 (fixes GL3590 hub
     -EPROBE_DEFER in dwc3_get_extcon)
+  - bits/000-devicetree (c0998f87f6c3): [UNTESTED] mark dwc3_0..3 as
+    wakeup-source on T6040 J773s (M4 Pro Mac mini)
+  - bits/160-usb (686e1002b8ea): [UNTESTED] wire s2idle USB wakeup in
+    dwc3-apple (device_init_wakeup + enable_irq_wake) and xhci-plat (keep
+    wakeup-enabled Apple DWC3 xHC running in U3 during s2idle)
   - bits/210-gpu (fc104c19c996): map all 4 G16 strided SGX MMIO banks
     unconditionally (fixing M4 Pro G16S post-InitData firmware fault on bank 2)
     and rename MmioKind::StridedClusters/"sgx-clusters" to StridedBanks/"sgx-banks"
