@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "b45df62bd39d6950852528ab3985cb87a79a0ce9",
+    "ref": "f99d9f6f5997a9102e0fbb5b9ce9eebb574bbd93",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main b45df62: retry beatdropd-setup-online on transient boot-time DNS/Wi-Fi failures, on top of 0-ULP bit-exact 10-stage DSP parity and wave-2 fail-closed hardening)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main f99d9f6: allow hardware apple,speaker-id on single-tuning boards like AID37/J713 where macOS ships only a unified strip, on top of DNS retry, 0-ULP 10-stage DSP parity, and wave-2 fail-closed hardening)."
   },
   "gravity-audio": {
     "kind": "spec",

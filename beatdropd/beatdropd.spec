@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        10.gravity%{?dist}
+Release:        11.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -102,6 +102,12 @@ BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config >/dev/null
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-11.gravity
+- Pin beatdropd main f99d9f6: allow hardware apple,speaker-id on single-tuning
+  boards (e.g. 13-inch M4 MacBook Air J713 / AID37) whose macOS tuning bundle
+  ships only a unified general strip, while keeping strict exact-match
+  fail-closed behavior on multi-vendor boards.
+
 * Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-10.gravity
 - Pin beatdropd main b45df62: switch beatdropd-setup-online.service to
   Type=exec with Restart=on-failure (10s x 12) so slow Wi-Fi/DNS association
