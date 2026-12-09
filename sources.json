@@ -43,10 +43,10 @@
   "beatdropd": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/beatdropd.git",
-    "ref": "f99d9f6f5997a9102e0fbb5b9ce9eebb574bbd93",
+    "ref": "f872eb0b1ba3c6ee429a5cbe2973b90be13d049f",
     "archive": "beatdropd-0.1.0.tar.gz",
     "root": "beatdropd-0.1.0",
-    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main f99d9f6: allow hardware apple,speaker-id on single-tuning boards like AID37/J713 where macOS ships only a unified strip, on top of DNS retry, 0-ULP 10-stage DSP parity, and wave-2 fail-closed hardening)."
+    "note": "Unified Apple Silicon speaker protection and acoustic DSP daemon with native PipeWire sink bridge (main f872eb0: delete stale/mismatched configs before regenerating, stage-verify before atomic install, and recover failed beatdropd.service on dnf update)."
   },
   "gravity-audio": {
     "kind": "spec",
@@ -66,10 +66,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "82fecdeb59fac163645f06c1526221ae933d7454",
+    "ref": "6e4b8776141a8b0da13a537cb8ae4147824564fa",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (82fecde): unified scripts + python3-gravity_firmware with Apple public Root CA (G1/G2/G3) TLS trust for gdmf.apple.com on Linux, paired beatdropd extractor fixes, 4388c2+4388c0 Wi-Fi aliases, j773g full sakhalin, j713/j715/j604 ISP + OTA fallback, ALS calibration, Neo oca2/wcal, GL9755 sdhci-pci dracut, and quiet info() exit-0 fix."
+    "note": "Experimental branch (6e4b877): fix Tier 3 Apple OTA extraction of *-aufx-flow-appl.plist (LSM2 prop 6632 on AID37/42/44) and late-bucket strips, remove macOS host /System/Library fallback, verify compiled SHA-256s with automatic delete-and-regenerate on mismatch, and keep beatdrop extraction non-fatal in gravity-fwupdate."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"

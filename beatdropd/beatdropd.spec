@@ -2,7 +2,7 @@
 
 Name:           beatdropd
 Version:        0.1.0
-Release:        11.gravity%{?dist}
+Release:        12.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon Macs
 
@@ -20,8 +20,8 @@ BuildRequires:  systemd-rpm-macros
 Requires:       pipewire
 Requires:       wireplumber
 Requires:       systemd-udev
-Requires:       python3-gravity_firmware >= 20260915-112.gravity
-Requires(post): python3-gravity_firmware >= 20260915-112.gravity
+Requires:       python3-gravity_firmware >= 20260915-113.gravity
+Requires(post): python3-gravity_firmware >= 20260915-113.gravity
 # Replace speakersafetyd cleanly on systems migrating to beatdropd.
 Obsoletes:      speakersafetyd < 10
 Conflicts:      speakersafetyd
@@ -73,7 +73,11 @@ install -dm0755 %{buildroot}%{_sharedstatedir}/beatdropd
 # On live Apple Silicon systems, compile the host's AID<n>.json config if missing.
 # Prefer Tier 1 (<ESP>/gravity/all_firmware.tar.gz) when available, falling back
 # to Tier 2 (local macOS volume) and Tier 3 (Apple OTA CDN).
-BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
+if command -v logger >/dev/null 2>&1; then
+    BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config 2>&1 | logger -t beatdropd-ensure-config || :
+else
+    BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config >/dev/null 2>&1 || :
+fi
 
 %preun
 %systemd_preun beatdropd-setup.service beatdropd-setup-online.service beatdropd.service
@@ -102,6 +106,14 @@ BEATDROPD_RESTART_ON_EXTRACT=1 %{_libexecdir}/beatdropd-ensure-config >/dev/null
 %dir %attr(0755,beatdropd,beatdropd) %{_sharedstatedir}/beatdropd
 
 %changelog
+* Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-12.gravity
+- Pin beatdropd main f872eb0: delete stale/mismatched configs before regenerating,
+  stage-verify before atomic install into /var/lib/beatdropd, and reset/restart
+  failed beatdropd.service on dnf update.
+- Require python3-gravity_firmware >= 20260915-113.gravity (including Requires(post))
+  for the *-aufx-flow-appl.plist Tier 3 OTA and hash-verification fixes.
+- Log %%post beatdropd-ensure-config output to syslog instead of /dev/null.
+
 * Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 0.1.0-11.gravity
 - Pin beatdropd main f99d9f6: allow hardware apple,speaker-id on single-tuning
   boards (e.g. 13-inch M4 MacBook Air J713 / AID37) whose macOS tuning bundle
