@@ -69,7 +69,7 @@
     "ref": "6e4b8776141a8b0da13a537cb8ae4147824564fa",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "Experimental branch (6e4b877): fix Tier 3 Apple OTA extraction of *-aufx-flow-appl.plist (LSM2 prop 6632 on AID37/42/44) and late-bucket strips, remove macOS host /System/Library fallback, verify compiled SHA-256s with automatic delete-and-regenerate on mismatch, and keep beatdrop extraction non-fatal in gravity-fwupdate."
+    "note": "main branch (6e4b877): fix Tier 3 Apple OTA extraction of *-aufx-flow-appl.plist (LSM2 prop 6632 on AID37/42/44) and late-bucket strips, remove macOS host /System/Library fallback, verify compiled SHA-256s with automatic delete-and-regenerate on mismatch, and keep beatdrop extraction non-fatal in gravity-fwupdate."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"
