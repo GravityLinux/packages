@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 539
+%global gravity_release 542
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,20 @@ fi\
 #
 #
 %changelog
+* Wed Dec 09 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-542.gravity
+- Pin integration/apple-silicon-7.3-20261209-542 @ c4457476daa4:
+  - bits/000-devicetree (6cc798428450): fix T6040 J773s dispext*_cpu PMGR
+    SError, pin HDMI statically to dcpext1 (fe-only) as temporary stopgap, and
+    include hwmon-mini.dtsi for writable Mac mini fan controls
+  - bits/210-gpu (19648924f59a): fix G16S (M4 Pro) HwData chip_id/core-count
+    offsets (resolving FAR 0xfffffc218035800c crash), live-DVFS bundle offsets,
+    PrimaryStatus/RegionC thermal & power fallbacks, table_b cluster count, and
+    binned SKU core_masks; include upstream G16G ASC-private cache batching and
+    scheduler queued-job timeout/teardown/submit_lock fixes
+  - bits/200-dcp (7fbbdba480fd) / bits/030-misc (f8e9c579693d) / bits/250-aop
+    (956a8d0b0682): Rust DCP IOMFB engine, AFK/second-host transport helpers,
+    and M5 27.3 ABI fixes
+
 * Mon Dec 07 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-539.gravity
 - Regenerate and pin integration/apple-silicon-7.3-20261207-539 @ 1f0456152eb5:
   - bits/000-devicetree (20ec9c3b6b22): fix T604x PMP ATC report indices, T8132
