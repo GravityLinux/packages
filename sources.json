@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "c4457476daa4ab192877cf526d7cee6abcf71838",
+    "ref": "6e5d22fb6157dfe0f5eea1826ce6b3baa0cc9b55",
     "archive": "gravity-m4.patch",
     "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
     "root": "linux-7.3",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
       "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
     },
-    "note": "Release 7.3.0-542.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261209-542 (c4457476daa4: Rust DCP IOMFB engine, J773s dispext SError/HDMI-on-dcpext1/mini fan hwmon fixes, G16S M4 Pro GPU HwData/DVFS/thermal/binned-SKU fixes, G16G ASC-private cache batching, and scheduler timeout/teardown fixes)."
+    "note": "Release 7.3.0-543.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo platform support from integration/apple-silicon-7.3-20261209-543 (6e5d22fb6157: J773s front USB-C fix, G16S M4 Pro 4-bank SGX MMIO mapping fix, and DCP dcp_host_wait_timeout/retained_display_off/panel_prepare_idle zero-on-success return fix for HDMI unplug/replug)."
   },
   "mesa": {
     "kind": "git",

@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 542
+%global gravity_release 543
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,18 @@ fi\
 #
 #
 %changelog
+* Wed Dec 09 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-543.gravity
+- Pin integration/apple-silicon-7.3-20261209-543 @ 6e5d22fb6157:
+  - bits/000-devicetree (9dba3827b658): fix T6040 J773s front USB-C ports by
+    removing unused OF graph ports on atcphy3 and dwc3_3 (fixes GL3590 hub
+    -EPROBE_DEFER in dwc3_get_extcon)
+  - bits/210-gpu (fc104c19c996): map all 4 G16 strided SGX MMIO banks
+    unconditionally (fixing M4 Pro G16S post-InitData firmware fault on bank 2)
+    and rename MmioKind::StridedClusters/"sgx-clusters" to StridedBanks/"sgx-banks"
+  - bits/200-dcp (c1b22505068e): return 0 on success from dcp_host_wait_timeout(),
+    retained_display_off(), and panel_prepare_idle() (fixing DCP retirement
+    marking engines DCP_IDLE_FAILED on disconnect/unplug and breaking HDMI replug)
+
 * Wed Dec 09 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-542.gravity
 - Pin integration/apple-silicon-7.3-20261209-542 @ c4457476daa4:
   - bits/000-devicetree (6cc798428450): fix T6040 J773s dispext*_cpu PMGR
