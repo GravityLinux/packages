@@ -55,13 +55,13 @@
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "5b9c348d259ff85ad03949224c8d7dc8d9278989",
+    "ref": "adab5e25160490e57115aab0d2b86dbc63d9edd3",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "GravityLinux/bootloader main (5b9c348d): M4/M4 Pro/Max + Neo display/GPU/ISP/CIO/GAPF handoff, MCC, T6040 support, PCIe/NVMe/SMP/SIQ fixes, and /chosen Apple audio calibration forwarding for beatdropd."
+    "note": "GravityLinux/bootloader main (adab5e25): J773s dcpext1 display support, non-blocking DockChannel UART writes with masked FIFO polling and uartproxy short-write retries, and gated DockChannel UART init (USE_DEBUG_USB or CSR_UNAUTHENTICATED_ROOT)."
   },
   "gravity-scripts": {
     "kind": "git",

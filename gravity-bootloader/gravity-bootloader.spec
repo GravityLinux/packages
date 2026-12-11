@@ -16,7 +16,7 @@ m1n1 is the bootloader developed by the Asahi Linux project to bridge the Apple
 Name:           gravity-bootloader
 Vendor:         Gravity Linux
 Version:        %(echo '%{srcversion}' | tr '-' '~')
-Release:        117.gravity%{?dist}
+Release:        118.gravity%{?dist}
 Summary:        Bootloader and experimentation playground for Apple Silicon
 
 # The fork's own sources are GPL-2.0-or-later (the SPTM emulator and sapt are
@@ -205,6 +205,11 @@ install -Dpm0644 m1n1.conf.example %{buildroot}%{_sysconfdir}/m1n1.conf
 %{_udevrulesdir}/80-m1n1.rules
 
 %changelog
+* Fri Dec 11 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-118.gravity
+- Pin GravityLinux/bootloader main (adab5e25): J773s dcpext1 display support,
+  non-blocking DockChannel UART writes and masked FIFO polling, uartproxy
+  short-write retries, and gated DockChannel UART init.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-117.gravity
 - Promote to stable Gravity repository.
 
