@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.0
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 543
+%global gravity_release 544
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3
@@ -4892,6 +4892,21 @@ fi\
 #
 #
 %changelog
+* Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com> - 7.3.0-544.gravity
+- Pin integration/apple-silicon-7.3-20261213-544 @ 1ebf7621b8b1:
+  - bits/000-devicetree (e4f7cc84802e): stage step_wise CPU cooling bands on
+    T8132 J71x (M4 MacBook Air) and enable T8142 s2idle/external displays
+  - bits/210-gpu (3c2e04f7a6cf): idle-VM backing-page shrinker, 64 MiB per-VM
+    render scratch cap, 16-buf G16G operand pools with tiled directories, O(M)
+    pinned_bos removal, native-mesh FList header/lease fix, restored UAPI
+    feature bit positions, and Apple10 (G17G) GPU updates
+  - bits/020-dart (198353879da2): flush-by-DVA on DART >= v2.3
+  - bits/070-audio (29c752ec1257): sequence macaudio shared-SDZ resume
+  - bits/200-dcp (526f7b596ecd): isolate crashed DCP CRTCs across suspend/resume
+    and wire M5 (T8142) external display support
+  - bits/010-soc, bits/085-centauri, bits/160-usb, bits/270-thunderbolt:
+    RTKit crashlog reporting and T8142/Centauri fixes
+
 * Wed Dec 09 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.0-543.gravity
 - Pin integration/apple-silicon-7.3-20261209-543 @ 9774976ed1ac:
   - bits/000-devicetree (9dba3827b658): fix T6040 J773s front USB-C ports by
