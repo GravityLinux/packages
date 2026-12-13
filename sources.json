@@ -55,13 +55,13 @@
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "adab5e25160490e57115aab0d2b86dbc63d9edd3",
+    "ref": "fb1d12f4cb3105052c784507516f923fa59b0afe",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "GravityLinux/bootloader main (adab5e25): J773s dcpext1 display support, non-blocking DockChannel UART writes with masked FIFO polling and uartproxy short-write retries, and gated DockChannel UART init (USE_DEBUG_USB or CSR_UNAUTHENTICATED_ROOT)."
+    "note": "GravityLinux/bootloader main (fb1d12f4): restore PCIe adapter tunables for USB4/Thunderbolt PCIe tunneling, J773s dcpext1 display support, non-blocking DockChannel UART writes with masked FIFO polling and uartproxy short-write retries, and gated DockChannel UART init."
   },
   "gravity-scripts": {
     "kind": "git",
