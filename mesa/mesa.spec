@@ -94,7 +94,7 @@ Name:           mesa
 Vendor:         Gravity Linux
 Summary:        Mesa graphics libraries
 Version:        26.3.0~devel
-Release:        114.gravity%{?dist}
+Release:        115.gravity%{?dist}
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://mesa3d.org
 
@@ -904,6 +904,11 @@ ln -s libGLX_mesa.so.0 %{buildroot}%{_libdir}/libGLX_system.so.0
 %endif
 
 %changelog
+* Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com> - 26.3.0~devel-115.gravity
+- Pin Mesa to 997e7ee78949 with Apple9 16-bit register allocator completion,
+  Vulkan ray tracing extensions, memory-budget accounting, line endpoint
+  coverage fix, and compiler/queue cleanup.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 26.3.0~devel-114.gravity
 - Pin Mesa to 76601676d119 with Zink general_layout fix for GNOME/Mutter on
   Honeykrisp (avoids mid-frame render-pass splits dropping stencil contents).

@@ -169,6 +169,9 @@ python3 -I %{SOURCE1} stage-x86_64 stage-i686 %{gravity_git_ref} %{SOURCE2} %{bu
 %{treedir}/
 
 %changelog
+* Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com>
+- Rebuild against Mesa 26.3.0~devel-115.gravity (997e7ee78949)
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu>
 - Rebuild against Mesa 26.3.0~devel-114.gravity (76601676d119) with Zink
   general_layout fix for GNOME/Mutter on Honeykrisp
