@@ -66,10 +66,18 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "6e4b8776141a8b0da13a537cb8ae4147824564fa",
+    "ref": "b34d5aed4d627e311142d194c9a8bd48bb8a7954",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "main branch (6e4b877): fix Tier 3 Apple OTA extraction of *-aufx-flow-appl.plist (LSM2 prop 6632 on AID37/42/44) and late-bucket strips, remove macOS host /System/Library fallback, verify compiled SHA-256s with automatic delete-and-regenerate on mismatch, and keep beatdrop extraction non-fatal in gravity-fwupdate."
+    "note": "main branch (b34d5ae): add Centauri N1 and M5 / M5 Pro (j813, j873s) firmware profiles, add gravity_firmware.lzraven (liblzraven.so.0 / macOS libcompression 0xD05) for macOS 27+ pbzm/LZRAVEN OTA decompression, and select macOS 27.3 OTAs automatically on M5/M6 SoCs and AID40/41/43/47/48."
+  },
+  "liblzraven": {
+    "kind": "git",
+    "url": "https://github.com/GravityLinux/liblzraven-rs.git",
+    "ref": "37eef0fa439e41f822bee97f359d652f5dbc4a7a",
+    "archive": "liblzraven-0.1.0.tar.gz",
+    "root": "liblzraven-0.1.0",
+    "note": "Clean-room Rust encoder/decoder shared library (liblzraven.so.0) and CLI for Apple LZRAVEN (0xD05) streams and pbzm OTA containers."
   },
   "gravity-platform-metapackage": {
     "kind": "spec"

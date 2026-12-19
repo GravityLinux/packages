@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        113.gravity%{?dist}
+Release:        114.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -55,6 +55,7 @@ Gravity Linux firmware updater.
 Summary:        Gravity Linux firmware extraction tools
 License:        MIT AND GPL-2.0-or-later
 Requires:       liblzfse.so.1%{libsymbolsuffix}
+Requires:       liblzraven.so.0%{libsymbolsuffix}
 Requires:       python3dist(asn1)
 Requires:       tar
 Conflicts:      python3-asahi_firmware
@@ -187,6 +188,12 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Fri Dec 18 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-114.gravity
+- Pin main @ b34d5ae: add Centauri N1 and M5 / M5 Pro (j813, j873s) profiles,
+  add gravity_firmware.lzraven for macOS 27+ pbzm/LZRAVEN OTA decompression,
+  and select macOS 27.3 OTAs automatically on M5/M6 boards.
+- Require liblzraven.so.0()(64bit) in python3-gravity_firmware.
+
 * Tue Dec 08 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-113.gravity
 - Pin main @ 6e4b877: fetch *-appl.plist (including *-aufx-flow-appl.plist
   for LSM2 prop 6632 on AID37/42/44) and late-bucket vendor strips in Tier 3 OTA,
