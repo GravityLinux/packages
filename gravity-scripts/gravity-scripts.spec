@@ -14,10 +14,10 @@ Summary:        Miscellaneous admin scripts for Gravity Linux
 License:        MIT AND GPL-2.0-or-later
 URL:            https://github.com/GravityLinux/scripts
 Source0:        %{name}-%{version}.tar.gz
-Source:         update-m1n1.sysconfig
-Source2:        15-update-m1n1.install
+Source:         update-graviton.sysconfig
+Source2:        15-update-graviton.install
 
-Patch02:        0002-fedora-update-m1n1-handle-dangling-boot-dtb-symlinks.patch
+Patch02:        0002-fedora-update-graviton-handle-dangling-boot-dtb-symlinks.patch
 Patch03:        0003-dracut-gravity-firmware-include-when-building-images.patch
 Patch04:        0004-gravity-diagnose-p3s-t8132-package-names.patch
 
@@ -83,20 +83,22 @@ Requires:       linux-firmware
 This package ensures /lib/firmware/vendor exists so that firmware can be handed
 over properly from the initramfs.
 
-%package -n     update-m1n1
-Summary:        Keep m1n1 up to date
+%package -n     update-graviton
+Summary:        Keep Graviton up to date
 
+Provides:       update-m1n1 = %{version}-%{release}
+Obsoletes:      update-m1n1 < %{version}-%{release}
 Requires:       %{name} = %{version}-%{release}
 Requires:       bash
 Requires:       gzip
 Requires:       gravity-bootloader
 Requires:       uboot-images-armv8
 # grubby's /usr/lib/kernel/install.d/10-devicetree.install creates the
-# /boot/dtb symlink update-m1n1 uses to construct the 2nd stage m1n1 image
+# /boot/dtb symlink update-graviton uses to construct the 2nd stage Graviton image
 Requires:       grubby
 
-%description -n update-m1n1
-Keep m1n1 up to date on Apple Silicon systems.
+%description -n update-graviton
+Keep Graviton up to date on Apple Silicon systems.
 
 %package -n     gravity-battery
 Summary:        Gravity Linux battery charge control scripts
@@ -130,7 +132,7 @@ rm %{pypi_name}/asn1.py
 %pyproject_save_files %{pypi_name}
 
 install -Ddpm0755 %{buildroot}%{_prefix}/lib/firmware/vendor
-install -Dpm0644 %SOURCE1 %{buildroot}%{_sysconfdir}/sysconfig/update-m1n1
+install -Dpm0644 %SOURCE1 %{buildroot}%{_sysconfdir}/sysconfig/update-graviton
 # Install kernel-install script
 install -Dpm0755 -t %{buildroot}%{_kernel_install_dir} %{SOURCE2}
 
@@ -146,8 +148,8 @@ make check PYTHON=%{python3}
 grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 
 # We can't use _libdir here because it gets incorrectly expanded to /usr/lib
-%transfiletriggerin -n update-m1n1 -- /usr/lib/m1n1 /usr/lib64/m1n1 /usr/share/uboot/apple_m1 /etc/m1n1.conf
-%{_sbindir}/update-m1n1 || :
+%transfiletriggerin -n update-graviton -- /usr/lib/graviton /usr/lib64/graviton /usr/lib/m1n1 /usr/lib64/m1n1 /usr/share/uboot/apple_m1 /etc/graviton.conf /etc/m1n1.conf
+%{_sbindir}/update-graviton || :
 
 %files
 %license LICENSE
@@ -175,10 +177,11 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %license LICENSE
 %dir %{_prefix}/lib/firmware/vendor
 
-%files -n update-m1n1
+%files -n update-graviton
 %license LICENSE
-%config(noreplace) %{_sysconfdir}/sysconfig/update-m1n1
-%{_kernel_install_dir}/15-update-m1n1.install
+%config(noreplace) %{_sysconfdir}/sysconfig/update-graviton
+%{_kernel_install_dir}/15-update-graviton.install
+%{_sbindir}/update-graviton
 %{_sbindir}/update-m1n1
 
 %files -n gravity-battery
