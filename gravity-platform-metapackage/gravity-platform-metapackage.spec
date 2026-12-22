@@ -47,7 +47,7 @@ Requires:       alsa-ucm-asahi
 # Disk swap remains supported as an administrator choice.
 Requires:       gravity-fwupdate >= 20260915-107
 Requires:       dracut-gravity >= 20260915-107
-Requires:       update-m1n1 >= 20260915-107
+Requires:       update-graviton >= 20260915-107
 Requires:       gravity-remix-scripts >= 20260915-111
 Requires:       avd-fw
 # kernel(p3s) is provided by kernel-16k from 7.3.0-514.gravity on: the one
@@ -65,7 +65,7 @@ Obsoletes:      kernel-p3s-common < 7.3.0-514
 Obsoletes:      kernel-gravity-common <= 7.3.0-514.gravity%{?dist}
 Provides:       kernel-p3s-common
 Provides:       kernel-gravity-common
-Requires:       update-m1n1
+Requires:       update-graviton
 Requires:       tiny-dfr
 # Keep installed sibling subpackages at this release. Installs from the
 # 20260920 image have -core, -desktop, -fex, -mesa and -plasma but not the base
