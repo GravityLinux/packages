@@ -1,7 +1,7 @@
 From d24ee482717237afbf6cbbbabbd0dd4eea772f8a Mon Sep 17 00:00:00 2001
 From: Janne Grunau <j@jannau.net>
 Date: Tue, 19 Aug 2025 23:10:23 +0200
-Subject: [PATCH 2/2] fedora: update-m1n1: handle dangling /boot/dtb symlinks
+Subject: [PATCH 2/2] fedora: update-graviton: handle dangling /boot/dtb symlinks
 
 At kernel-install time the target of the /boot/dtb symlink might not
 exists yet for newly installed targets. Use
@@ -9,14 +9,13 @@ exists yet for newly installed targets. Use
 
 Signed-off-by: Janne Grunau <j@jannau.net>
 ---
- update-m1n1 | 8 ++++++++
+ update-graviton | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/update-m1n1 b/update-m1n1
-index dcd79fa..87de029 100755
---- a/update-m1n1
-+++ b/update-m1n1
-@@ -24,6 +24,14 @@ if [ -z "$DTBS" ]; then
+diff --git a/update-graviton b/update-graviton
+--- a/update-graviton
++++ b/update-graviton
+@@ -41,6 +41,14 @@ if [ -z "$DTBS" ]; then
      exit 1
  fi
  
