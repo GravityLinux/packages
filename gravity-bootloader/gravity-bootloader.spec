@@ -1,15 +1,14 @@
 %global debug_package %{nil}
-# Preserve the upstream binary/config names used by the boot chain.
-%global upstream_name m1n1
+%global upstream_name graviton
 %global buildflags RELEASE=1 LOGO=gravity
 
-# We need to vendor fatfs because m1n1 stage1 relies on unreleased changes
+# We need to vendor fatfs because Graviton stage1 relies on unreleased changes
 # (notably, the lfn feature): https://github.com/rafalh/rust-fatfs/issues/81
 %global fatfs_commit 4eccb50d011146fbed20e133d33b22f3c27292e7
 
 %global _description %{expand:
-m1n1 is the bootloader developed by the Asahi Linux project to bridge the Apple
-(XNU) boot ecosystem to the Linux boot ecosystem.}
+Graviton is the Gravity Linux bootloader (forked from m1n1) that bridges the
+Apple (XNU) boot ecosystem to the Linux boot ecosystem.}
 
 %global srcversion 1.6.1
 
@@ -53,8 +52,8 @@ BuildRequires:  systemd-rpm-macros
 BuildRequires:  cargo-rpm-macros >= 24
 BuildRequires:  rust-std-static-aarch64-unknown-none-softfloat
 
-# m1n1 is a bootloader and runs on aarch64 metal, but we declare the package as
-# noarch to support remote debugging/development usecases via m1n1-tools
+# Graviton is a bootloader and runs on aarch64 metal, but we declare the package as
+# noarch to support remote debugging/development usecases via gravity-bootloader-tools
 BuildArch:      noarch
 # The aarch64-unknown-none-softfloat rust target is only available on aarch64
 ExclusiveArch:  aarch64 noarch
@@ -64,7 +63,7 @@ Obsoletes:      m1n1 < %{version}-%{release}
 Provides:       bootloader = %{version}-%{release}
 Obsoletes:      bootloader < %{version}-%{release}
 
-# These are bundled, modified and statically linked into m1n1
+# These are bundled, modified and statically linked into Graviton
 Provides:       bundled(arm-trusted-firmware)
 Provides:       bundled(dwc3)
 Provides:       bundled(dlmalloc)
@@ -88,12 +87,12 @@ Summary:        %{summary}
 License:        GPL-2.0-or-later AND GPL-2.0-only AND MIT AND CC0-1.0 AND OFL-1.1-RFN AND Zlib AND (BSD-2-Clause OR GPL-2.0-or-later) AND (BSD-3-Clause OR GPL-2.0-or-later) AND (Apache-2.0 OR MIT) AND MIT AND (MIT OR Apache-2.0) AND CC-BY-4.0
 # LICENSE.dependencies contains a full license breakdown of the rust dependencies
 
-# This is vendored and statically linked into m1n1 when building for stage 1
+# This is vendored and statically linked into Graviton when building for stage 1
 Provides:       bundled(crate(fatfs))= 0.4.0
 
 %description    stage1 %_description
 
-This package contains the stage1 build of m1n1 that is used by the Gravity Linux
+This package contains the stage1 build of Graviton that is used by the Gravity Linux
 installer.
 
 %package        tools
@@ -101,7 +100,7 @@ Provides:       m1n1-tools = %{version}-%{release}
 Obsoletes:      m1n1-tools < %{version}-%{release}
 Provides:       bootloader-tools = %{version}-%{release}
 Obsoletes:      bootloader-tools < %{version}-%{release}
-Summary:        Developer tools for m1n1
+Summary:        Developer tools for Graviton
 License:        GPL-2.0-or-later AND MIT
 Requires:       %{name} = %{version}-%{release}
 Requires:       python3
@@ -111,7 +110,7 @@ Requires:       systemd-udev
 
 %description    tools %_description
 
-This package contains various developer tools for m1n1.
+This package contains various developer tools for Graviton.
 
 %prep
 %autosetup -N -n %{name}-%{srcversion}
@@ -168,31 +167,47 @@ popd
 
 %install
 install -Dpm0644 -t %{buildroot}%{_libdir}/%{upstream_name} \
-  build/%{upstream_name}.{bin,macho} build/%{upstream_name}-asahi.bin
-# install backwards compatibility symlink since update-m1n1 hardcodes
-# `/usr/lib64/m1n1/m1n1.bin` as m1n1 binary
-# check if the dir exists since %{_libdir} expands to "/usr/lib64" for
-# aarch64 builds in mock
+  build/%{upstream_name}.{bin,macho} build/%{upstream_name}-nologo.bin
+# Install backwards compatibility symlinks for /usr/lib64/graviton and legacy
+# /usr/lib64/m1n1/m1n1.bin paths referenced by older sysconfig files.
 if [ ! -d %{buildroot}%{_exec_prefix}/lib64/%{upstream_name} ]; then
   mkdir -p %{buildroot}%{_exec_prefix}/lib64/%{upstream_name}
   ln -s %{_libdir}/%{upstream_name}/%{upstream_name}.bin \
-    %{buildroot}%{_exec_prefix}/lib64/m1n1/%{upstream_name}.bin
+    %{buildroot}%{_exec_prefix}/lib64/%{upstream_name}/%{upstream_name}.bin
 fi
+mkdir -p %{buildroot}%{_exec_prefix}/lib64/m1n1
+ln -s %{_libdir}/%{upstream_name}/%{upstream_name}.bin \
+  %{buildroot}%{_exec_prefix}/lib64/m1n1/m1n1.bin
 install -Dpm0644 -t %{buildroot}%{_libdir}/%{upstream_name}-stage1 \
-  build-stage1/%{upstream_name}.{bin,macho} build-stage1/%{upstream_name}-asahi.bin
+  build-stage1/%{upstream_name}.{bin,macho} build-stage1/%{upstream_name}-nologo.bin
 install -Ddpm0755 %{buildroot}%{_libexecdir}/%{upstream_name}
 cp -pr proxyclient tools %{buildroot}%{_libexecdir}/%{upstream_name}/
-install -Dpm0644 -t %{buildroot}%{_udevrulesdir} udev/80-m1n1.rules
-install -Dpm0644 m1n1.conf.example %{buildroot}%{_sysconfdir}/m1n1.conf
+install -Dpm0644 -t %{buildroot}%{_udevrulesdir} udev/80-graviton.rules
+install -Dpm0644 graviton.conf.example %{buildroot}%{_sysconfdir}/graviton.conf
+
+%pretrans -p <lua>
+-- Migrate an existing regular /etc/m1n1.conf before RPM unpacks /etc/graviton.conf
+-- so user customizations are preserved and /etc/m1n1.conf becomes a compat symlink.
+local st = posix.stat("/etc/m1n1.conf")
+if st and st.type == "regular" and not posix.stat("/etc/graviton.conf") then
+    os.rename("/etc/m1n1.conf", "/etc/graviton.conf")
+end
+
+%post
+if [ ! -e %{_sysconfdir}/m1n1.conf ] && [ ! -L %{_sysconfdir}/m1n1.conf ]; then
+    ln -s graviton.conf %{_sysconfdir}/m1n1.conf
+fi
 
 %files
 %license LICENSE.GPL2 LICENSE.MIT 3rdparty_licenses/LICENSE.* build/LICENSE.dependencies
 %license gravity-artwork-notices
 %doc README.md
-%doc m1n1.conf.example
+%doc graviton.conf.example
 %{_libdir}/%{upstream_name}/
 %{_exec_prefix}/lib64/%{upstream_name}
-%config(noreplace) %{_sysconfdir}/m1n1.conf
+%{_exec_prefix}/lib64/m1n1
+%config(noreplace) %{_sysconfdir}/graviton.conf
+%ghost %{_sysconfdir}/m1n1.conf
 
 %files stage1
 %license LICENSE.GPL2 LICENSE.MIT 3rdparty_licenses/LICENSE.* rust/vendor/rust-fatfs/LICENSE.txt build-stage1/LICENSE.dependencies
@@ -202,7 +217,7 @@ install -Dpm0644 m1n1.conf.example %{buildroot}%{_sysconfdir}/m1n1.conf
 
 %files tools
 %{_libexecdir}/%{upstream_name}/
-%{_udevrulesdir}/80-m1n1.rules
+%{_udevrulesdir}/80-graviton.rules
 
 %changelog
 * Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com> - 1.6.1-119.gravity
