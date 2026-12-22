@@ -1785,15 +1785,15 @@ Summary: %{variant_summary}\
 Provides: %{name}-%{?1:%{1}-}core-uname-r = %{KVERREL}%{uname_suffix %{?1}}\
 Provides: installonlypkg(kernel)\
 %if "%{?1}" == "16k" || "%{?1}" == "16k-debug"\
-# The boot chain this kernel was tested with: m1n1 with the T8132 cpufreq,\
+# The boot chain this kernel was tested with: Graviton with the T8132 cpufreq,\
 # AOP DAPF and ISP heap setup, and U-Boot that leaves the T8132 MTP to the\
 # kernel. kernel-install plugins: grubby's 10-devicetree.install points\
-# /boot/dtb at the new kernel; update-m1n1's 15-update-m1n1.install rebuilds\
+# /boot/dtb at the new kernel; update-graviton's 15-update-graviton.install rebuilds\
 # boot.bin with its device trees.\
 Requires: gravity-bootloader >= 1.6.1-112\
 Requires: uboot-images-armv8 >= 1:2026.07-204\
 Requires: grubby\
-Requires: update-m1n1\
+Requires: update-graviton\
 # From 525 the J713 speaker volume ceilings are gone; gravity-audio-j713\
 # before 1-5 was written for them. Machines without the add-on are unaffected.\
 Conflicts: gravity-audio-j713 < 1-5\
