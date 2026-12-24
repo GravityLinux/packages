@@ -2,15 +2,15 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "1ebf7621b8b1de5fe4494f13ef849e18679cbf36",
+    "ref": "9ba2164915869911ebb353790532c44a8629eaab",
     "archive": "gravity-m4.patch",
-    "base_ref": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
-    "root": "linux-7.3",
+    "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
+    "root": "linux-7.3.9",
     "base_srpm": {
-      "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.3/200.fc44/src/kernel-7.3.3-200.fc44.src.rpm",
-      "sha256": "7eb03986901b0fc95cbfd92ba2239d5f7fdd6fee010f36eab22bf982ad5adeba"
+      "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
+      "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.0-544.gravity: Fedora's kernel-7.3.3-200.fc44 packaging and configuration on the Linux 7.3 tarball, plus gravity-m4.patch (v7.3..ref): P3S and Apple M4/M4 Pro/M4 Max/Neo/M5 platform support from integration/apple-silicon-7.3-20261213-544 (1ebf7621b8b1: M4 MacBook Air step_wise CPU thermal tuning, idle-VM GPU shrinker, 64 MiB render scratch cap, 16-buf G16G operand pools/tiled dirs, O(M) pinned_bos removal, UAPI feature bit fixes, DART >= v2.3 flush-by-DVA, macaudio shared-SDZ resume sequencing, DCP crashed-CRTC suspend isolation, and M5/T8142 GPU/display/USB/Thunderbolt/Centauri updates)."
+    "note": "Release 7.3.9-546.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20261223-546 (9ba216491586): CTXR-D restricted-exec-pool and direct-VHE secondary boot for nosptm Mach-O mode, standalone CIO4 PHY + USB/Type-C/Thunderbolt s2idle and T8142 bringup, SEP RPMSG + Mesa Touch ID, Neo Wi-Fi 6 GHz/WPA3 fixes, AOP ALS/headphone updates, GPU G17G InitData/SKSM fixes, and T8140 AVE1 DT."
   },
   "mesa": {
     "kind": "git",
@@ -37,8 +37,8 @@
     "kind": "spec",
     "upstream_url": "https://github.com/GravityLinux/u-boot.git",
     "upstream_branch": "neo-bringup",
-    "upstream_ref": "29272e482c6c54409263478436678bbddd31e477",
-    "note": "Asahi/Fedora source plus Gravity patches through a2f6913694ff, experimental Neo delta through 29272e482c6c, and T8132 MTP live-handoff patches; see UPSTREAM.md."
+    "upstream_ref": "727205387a0da64a0bf8109d5e4f46a175926e5a",
+    "note": "Asahi/Fedora source plus Gravity patches through 727205387a0d (including T8132/M4 MTP live-handoff, M5/SARTv4, and CTXR-D restricted-exec-pool support); see UPSTREAM.md."
   },
   "beatdropd": {
     "kind": "git",
@@ -55,21 +55,21 @@
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "fb1d12f4cb3105052c784507516f923fa59b0afe",
+    "ref": "458b60d688d0d71cf13e71a7a2884515ced952e7",
     "archive": "gravity-bootloader-1.6.1.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
     "root": "gravity-bootloader-1.6.1",
-    "note": "GravityLinux/bootloader main (fb1d12f4): restore PCIe adapter tunables for USB4/Thunderbolt PCIe tunneling, J773s dcpext1 display support, non-blocking DockChannel UART writes with masked FIFO polling and uartproxy short-write retries, and gated DockChannel UART init."
+    "note": "GravityLinux/bootloader main (458b60d6): Graviton rebrand (dual payload magics, graviton_logo_256128), nosptm Mach-O boot with dynamic raw-boot detection, 96M/128M gzip-compressed stage1 images, CTXR-D payload/chainload/restricted-exec-pool support, and apple,fixed-dp PHY retention."
   },
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "b34d5aed4d627e311142d194c9a8bd48bb8a7954",
+    "ref": "6263e4a3ba32e341e64256d3ad3523743fcd2066",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "main branch (b34d5ae): add Centauri N1 and M5 / M5 Pro (j813, j873s) firmware profiles, add gravity_firmware.lzraven (liblzraven.so.0 / macOS libcompression 0xD05) for macOS 27+ pbzm/LZRAVEN OTA decompression, and select macOS 27.3 OTAs automatically on M5/M6 SoCs and AID40/41/43/47/48."
+    "note": "main branch (6263e4a): Graviton rebrand (update-graviton with update-m1n1 compatibility, gravity-diagnose Graviton checks), Centauri N1 and M5/M5 Pro firmware profiles, and macOS 27+ pbzm/LZRAVEN OTA decompression."
   },
   "liblzraven": {
     "kind": "git",

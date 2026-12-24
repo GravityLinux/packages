@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        120.gravity%{?dist}
+Release:        121.gravity%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -271,6 +271,9 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 0-121.gravity
+- Require update-graviton for Graviton rebrand.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 0-120.gravity
 - Promote to stable Gravity repository.
 

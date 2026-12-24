@@ -15,7 +15,7 @@ Apple (XNU) boot ecosystem to the Linux boot ecosystem.}
 Name:           gravity-bootloader
 Vendor:         Gravity Linux
 Version:        %(echo '%{srcversion}' | tr '-' '~')
-Release:        119.gravity%{?dist}
+Release:        120.gravity%{?dist}
 Summary:        Bootloader and experimentation playground for Apple Silicon
 
 # The fork's own sources are GPL-2.0-or-later (the SPTM emulator and sapt are
@@ -223,6 +223,11 @@ fi
 %{_udevrulesdir}/80-graviton.rules
 
 %changelog
+* Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-120.gravity
+- Pin GravityLinux/bootloader main (458b60d6): Graviton rebrand, nosptm Mach-O
+  CTXR-D payload/chainload/restricted-exec-pool support, 96M/128M compressed
+  stage1 images, and apple,fixed-dp PHY retention.
+
 * Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com> - 1.6.1-119.gravity
 - Pin GravityLinux/bootloader main (fb1d12f4): restore PCIe adapter tunables
   for USB4/Thunderbolt PCIe tunneling.

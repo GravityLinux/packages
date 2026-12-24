@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        114.gravity%{?dist}
+Release:        115.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -191,6 +191,10 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-115.gravity
+- Pin GravityLinux/scripts main (6263e4a): Graviton rebrand (update-graviton
+  with update-m1n1 compatibility and gravity-diagnose Graviton checks).
+
 * Fri Dec 18 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-114.gravity
 - Pin main @ b34d5ae: add Centauri N1 and M5 / M5 Pro (j813, j873s) profiles,
   add gravity_firmware.lzraven for macOS 27+ pbzm/LZRAVEN OTA decompression,

@@ -169,21 +169,21 @@ Summary: The Linux kernel
 #  unreleased kernel development snapshot.
 %global released_kernel 1
 # define buildid .local
-%define specrpmversion 7.3.0
-%define specversion 7.3.0
+%define specrpmversion 7.3.9
+%define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 544
+%global gravity_release 546
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
-%define tarfile_release 7.3
+%define tarfile_release 7.3.9
 # This is needed to do merge window version magic
 %define patchlevel 3
 # This allows pkg_release to have configurable %%{?dist} tag
 %define specrelease %{gravity_release}.gravity%{?buildid}%{?dist}
 # This defines the kabi tarball version (the unused kABI tarballs come from the
-# Fedora 7.3.3-200 baseline SRPM)
-%define kabiversion 7.3.3
+# Fedora 7.3.9-200 baseline SRPM)
+%define kabiversion 7.3.9
 
 # If this variable is set to 1, a bpf selftests build failure will cause a
 # fatal kernel package build error
@@ -4892,6 +4892,20 @@ fi\
 #
 #
 %changelog
+* Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-546.gravity
+- Rebase onto Linux 7.3.9 (Fedora kernel-7.3.9-200.fc44 baseline) and pin
+  integration/apple-silicon-7.3.9-20261223-546 @ 9ba216491586:
+  - bits/7.3.9/042-ctxr: restricted-exec-pool, .init return, vDSO copy, EFI
+    stub fallback, and direct-VHE secondary boot for nosptm Mach-O CTXR-D.
+  - bits/7.3.9/160-usb, 170-atc, 260-spmi-typec, 270-thunderbolt: standalone
+    CIO4 PHY, USB/Type-C/Thunderbolt s2idle retention, and T8142 bringup.
+  - bits/7.3.9/290-sep: Apple SEP RPMSG driver and Mesa Touch ID support.
+  - bits/7.3.9/000-devicetree, 010-soc, 070-audio, 082-neo-wifi, 200-dcp,
+    210-gpu, 250-aop: T8140 AVE1/ALS DT, Neo Wi-Fi 6 GHz/WPA3, GPU G17G
+    InitData/SKSM, cs42l84 suspend, and AOP headphone/ALS fixes.
+- Update Kconfig overlays for PHY_APPLE_CIO4, RPMSG_APPLE_SEP, and QCOM_PDC.
+- Require update-graviton for Graviton rebrand.
+
 * Sun Dec 13 2026 Niklas Sheth <hi@niklassheth.com> - 7.3.0-544.gravity
 - Pin integration/apple-silicon-7.3-20261213-544 @ 1ebf7621b8b1:
   - bits/000-devicetree (e4f7cc84802e): stage step_wise CPU cooling bands on
