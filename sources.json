@@ -55,13 +55,13 @@
   "gravity-bootloader": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/bootloader.git",
-    "ref": "458b60d688d0d71cf13e71a7a2884515ced952e7",
-    "archive": "gravity-bootloader-1.6.1.tar.gz",
+    "ref": "8ab345fcfbba23a64acda047004285ce296ac3ee",
+    "archive": "gravity-bootloader-2.0.tar.gz",
     "omit_submodules": [
       "artwork"
     ],
-    "root": "gravity-bootloader-1.6.1",
-    "note": "GravityLinux/bootloader main (458b60d6): Graviton rebrand (dual payload magics, graviton_logo_256128), nosptm Mach-O boot with dynamic raw-boot detection, 96M/128M gzip-compressed stage1 images, CTXR-D payload/chainload/restricted-exec-pool support, and apple,fixed-dp PHY retention."
+    "root": "gravity-bootloader-2.0",
+    "note": "GravityLinux/bootloader main (8ab345fc, Graviton 2.0): Graviton rebrand (dual payload magics, graviton_logo_256128), nosptm Mach-O boot with dynamic raw-boot sysreg probing (AGTCNTRDIR/CTXR_D/L2C_ERR_STS), CTXR-D containment verification, 96M/128M gzip-compressed stage1 images, CTXR-D payload/chainload/restricted-exec-pool support, and apple,fixed-dp PHY retention."
   },
   "gravity-scripts": {
     "kind": "git",

@@ -10,12 +10,12 @@
 Graviton is the Gravity Linux bootloader (forked from m1n1) that bridges the
 Apple (XNU) boot ecosystem to the Linux boot ecosystem.}
 
-%global srcversion 1.6.1
+%global srcversion 2.0
 
 Name:           gravity-bootloader
 Vendor:         Gravity Linux
 Version:        %(echo '%{srcversion}' | tr '-' '~')
-Release:        120.gravity%{?dist}
+Release:        1.gravity%{?dist}
 Summary:        Bootloader and experimentation playground for Apple Silicon
 
 # The fork's own sources are GPL-2.0-or-later (the SPTM emulator and sapt are
@@ -223,6 +223,13 @@ fi
 %{_udevrulesdir}/80-graviton.rules
 
 %changelog
+* Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 2.0-1.gravity
+- Bump Graviton to 2.0 and pin GravityLinux/bootloader main (8ab345fc):
+  - Fix raw-boot M4 sysreg detection by probing AGTCNTRDIR, CTXR_D, and
+    L2C_ERR_STS instead of only SPRR_CONFIG_EL1.
+  - Require [_base, _end) containment inside CTXR-D so raw-booted Neo
+    never mistakes the 800 KiB ADT CTXR-D range for a locked EL2 window.
+
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 1.6.1-120.gravity
 - Pin GravityLinux/bootloader main (458b60d6): Graviton rebrand, nosptm Mach-O
   CTXR-D payload/chainload/restricted-exec-pool support, 96M/128M compressed
