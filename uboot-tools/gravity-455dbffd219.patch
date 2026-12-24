@@ -1,0 +1,121 @@
+From 455dbffd219ab78dc4f52a5ccb06442951775c86 Mon Sep 17 00:00:00 2001
+From: Cody Ho <codyho@cs.stanford.edu>
+Date: Wed, 23 Dec 2026 19:08:10 -0800
+Subject: [PATCH] efi_loader: fix runtime relocation when GD_FLG_SKIP_RELOC is
+ set
+
+When CONFIG_POSITION_INDEPENDENT is enabled and U-Boot executes in-place
+with GD_FLG_SKIP_RELOC, start.S:pie_fixup only applies .rela.dyn and
+leaves .efi_runtime_rel untouched while initr_reloc_global_data() skips
+efi_runtime_relocate(). This leaves pointers inside .data.efi_runtime at
+their link-time offsets and causes an immediate fault on the first UEFI
+memory map update.
+
+Relocate .efi_runtime_rel against __image_copy_start when executing
+in-place, use __image_copy_start as the runtime base during
+SetVirtualAddressMap(), match only the EFI_RUNTIME_SERVICES_CODE
+descriptor covering __efi_runtime_start, and mark the ram_top U-Boot
+stack/heap region as EFI_BOOT_SERVICES_DATA when GD_FLG_SKIP_RELOC is
+set.
+
+Assisted-By: LLM
+Signed-off-by: Cody Ho <codyho@cs.stanford.edu>
+---
+ common/board_r.c             |  2 ++
+ lib/efi_loader/efi_memory.c  |  4 +++-
+ lib/efi_loader/efi_runtime.c | 24 ++++++++++++++++++------
+ 3 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/common/board_r.c b/common/board_r.c
+index a397e209..b02b030e 100644
+--- a/common/board_r.c
++++ b/common/board_r.c
+@@ -169,6 +169,8 @@ static int initr_reloc_global_data(void)
+ 
+ 	if (!(gd->flags & GD_FLG_SKIP_RELOC))
+ 		efi_runtime_relocate(gd->relocaddr, NULL);
++	else if (IS_ENABLED(CONFIG_POSITION_INDEPENDENT))
++		efi_runtime_relocate((ulong)__image_copy_start, NULL);
+ 
+ #endif
+ 	/*
+diff --git a/lib/efi_loader/efi_memory.c b/lib/efi_loader/efi_memory.c
+index 2feb29f0..91298675 100644
+--- a/lib/efi_loader/efi_memory.c
++++ b/lib/efi_loader/efi_memory.c
+@@ -867,13 +867,15 @@ static void add_u_boot_and_runtime(void)
+ 	unsigned long runtime_mask = EFI_PAGE_MASK;
+ 	unsigned long uboot_start, uboot_pages;
+ 	unsigned long uboot_stack_size = CONFIG_STACK_SIZE;
++	enum efi_memory_type uboot_type = (gd->flags & GD_FLG_SKIP_RELOC) ?
++		EFI_BOOT_SERVICES_DATA : EFI_BOOT_SERVICES_CODE;
+ 
+ 	/* Add U-Boot */
+ 	uboot_start = ((uintptr_t)map_sysmem(gd->start_addr_sp, 0) -
+ 		       uboot_stack_size) & ~EFI_PAGE_MASK;
+ 	uboot_pages = ((uintptr_t)map_sysmem(gd->ram_top - 1, 0) -
+ 		       uboot_start + EFI_PAGE_MASK) >> EFI_PAGE_SHIFT;
+-	efi_update_memory_map(uboot_start, uboot_pages, EFI_BOOT_SERVICES_CODE,
++	efi_update_memory_map(uboot_start, uboot_pages, uboot_type,
+ 			      false, false);
+ #if defined(__aarch64__)
+ 	/*
+diff --git a/lib/efi_loader/efi_runtime.c b/lib/efi_loader/efi_runtime.c
+index 73d40974..78f875db 100644
+--- a/lib/efi_loader/efi_runtime.c
++++ b/lib/efi_loader/efi_runtime.c
+@@ -701,13 +701,21 @@ out:
+ 	return ret;
+ }
+ 
+-static __efi_runtime void efi_relocate_runtime_table(ulong offset)
++static ulong efi_runtime_base(void)
++{
++	if (gd->flags & GD_FLG_SKIP_RELOC)
++		return (ulong)__image_copy_start;
++	return gd->relocaddr;
++}
++
++static __efi_runtime void efi_relocate_runtime_table(ulong offset,
++						     ulong runtime_base)
+ {
+ 	ulong patchoff;
+ 	void **pos;
+ 
+ 	/* Relocate the runtime services pointers */
+-	patchoff = offset - gd->relocaddr;
++	patchoff = offset - runtime_base;
+ 	for (pos = (void **)&efi_runtime_services.get_time;
+ 	     pos <= (void **)&efi_runtime_services.query_variable_info; ++pos) {
+ 		if (*pos)
+@@ -753,7 +761,7 @@ void efi_runtime_relocate(ulong offset, struct efi_mem_desc *map)
+ 		ulong *p;
+ 		ulong newaddr;
+ 
+-		p = (void*)((ulong)rel->offset - base) + gd->relocaddr;
++		p = (void *)((ulong)rel->offset - base) + efi_runtime_base();
+ 
+ 		/*
+ 		 * The runtime services table is updated in
+@@ -927,11 +935,15 @@ static efi_status_t EFIAPI efi_set_virtual_address_map(
+ 		struct efi_mem_desc *map;
+ 
+ 		map = (void*)virtmap + (descriptor_size * i);
+-		if (map->type == EFI_RUNTIME_SERVICES_CODE) {
++		if (map->type == EFI_RUNTIME_SERVICES_CODE &&
++		    map->physical_start <= (uintptr_t)__efi_runtime_start &&
++		    (uintptr_t)__efi_runtime_start <
++		    map->physical_start + (map->num_pages << EFI_PAGE_SHIFT)) {
++			ulong runtime_base = efi_runtime_base();
+ 			ulong new_offset = map->virtual_start -
+-					   map->physical_start + gd->relocaddr;
++					   map->physical_start + runtime_base;
+ 
+-			efi_relocate_runtime_table(new_offset);
++			efi_relocate_runtime_table(new_offset, runtime_base);
+ 			efi_runtime_relocate(new_offset, map);
+ 			ret = EFI_SUCCESS;
+ 			goto out;
+-- 
+2.54.0 (Apple Git-157)
+

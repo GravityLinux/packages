@@ -1,0 +1,174 @@
+From d456604587344a347b42da6cab2b2a4b01a30161 Mon Sep 17 00:00:00 2001
+From: Cody Ho <codyho@cs.stanford.edu>
+Date: Wed, 23 Dec 2026 19:09:42 -0800
+Subject: [PATCH] efi_loader: preserve runtime services and exec pool across DT
+ carve-out
+
+Stage 2 reserves the CTXR-D prefix (which contains U-Boot when executing
+in-place) via fdt_add_mem_rsv() and publishes the spare CTXR-D range as
+/reserved-memory/restricted-exec-pool. Without guarding against this,
+efi_carve_out_dt_rsv() overwrites both the pool's EFI_BOOT_SERVICES_DATA
+descriptors and U-Boot's .efi_runtime EFI_RUNTIME_SERVICES_CODE
+descriptor with EFI_RESERVED_MEMORY_TYPE, breaking linear mapping of the
+pool and SetVirtualAddressMap() in Linux.
+
+Skip restricted-exec-pool nodes and overlapping mem_rsv entries during
+efi_carve_out_dt_rsv(), and factor out efi_restore_runtime_services() to
+keep U-Boot's .efi_runtime descriptor marked EFI_RUNTIME_SERVICES_CODE.
+
+Assisted-By: LLM
+Signed-off-by: Cody Ho <codyho@cs.stanford.edu>
+---
+ include/efi_loader.h          |  3 ++
+ lib/efi_loader/efi_dt_fixup.c | 14 +++++++++
+ lib/efi_loader/efi_memory.c   | 58 ++++++++++++++++++++++++-----------
+ 3 files changed, 57 insertions(+), 18 deletions(-)
+
+diff --git a/include/efi_loader.h b/include/efi_loader.h
+index 3a4d5026..4f117c9d 100644
+--- a/include/efi_loader.h
++++ b/include/efi_loader.h
+@@ -942,6 +942,9 @@ int efi_disk_probe(void *ctx, struct event *event);
+ int efi_disk_remove(void *ctx, struct event *event);
+ /* Called by board init to initialize the EFI memory map */
+ int efi_memory_init(void);
++/* CTXR-D / restricted-exec-pool helpers */
++bool efi_exec_pool_overlaps(u64 start, u64 size);
++void efi_restore_runtime_services(void);
+ /* Adds new or overrides configuration table entry to the system table */
+ efi_status_t efi_install_configuration_table(const efi_guid_t *guid, void *table);
+ /* Sets up a loaded image */
+diff --git a/lib/efi_loader/efi_dt_fixup.c b/lib/efi_loader/efi_dt_fixup.c
+index 333711b9..a0e5f55f 100644
+--- a/lib/efi_loader/efi_dt_fixup.c
++++ b/lib/efi_loader/efi_dt_fixup.c
+@@ -100,6 +100,8 @@ void efi_carve_out_dt_rsv(void *fdt)
+ 	for (i = 0; i < nr_rsv; i++) {
+ 		if (fdt_get_mem_rsv(fdt, i, &addr, &size) != 0)
+ 			continue;
++		if (efi_exec_pool_overlaps(addr, size))
++			continue;
+ 		efi_reserve_memory(addr, size, true);
+ 	}
+ 
+@@ -111,6 +113,12 @@ void efi_carve_out_dt_rsv(void *fdt)
+ 			fdt_addr_t fdt_addr;
+ 			fdt_size_t fdt_size;
+ 
++			if (fdt_node_check_compatible(fdt, subnode,
++						      "restricted-exec-pool") == 0) {
++				subnode = fdt_next_subnode(fdt, subnode);
++				continue;
++			}
++
+ 			/* check if this subnode has a reg property */
+ 			fdt_addr = fdtdec_get_addr_size_auto_parent(
+ 						fdt, nodeoffset, subnode,
+@@ -129,6 +137,12 @@ void efi_carve_out_dt_rsv(void *fdt)
+ 			subnode = fdt_next_subnode(fdt, subnode);
+ 		}
+ 	}
++
++	/*
++	 * Preserve U-Boot runtime services inside an in-place CTXR-D window
++	 * when the DT mem_rsv covers the CTXR-D prefix.
++	 */
++	efi_restore_runtime_services();
+ }
+ 
+ /**
+diff --git a/lib/efi_loader/efi_memory.c b/lib/efi_loader/efi_memory.c
+index 51991897..9adcb4e2 100644
+--- a/lib/efi_loader/efi_memory.c
++++ b/lib/efi_loader/efi_memory.c
+@@ -98,6 +98,22 @@ static bool efi_exec_pool_contains(u64 addr, u64 pages)
+ 	return pages <= ((pool_size - offset) >> EFI_PAGE_SHIFT);
+ }
+ 
++bool efi_exec_pool_overlaps(u64 start, u64 size)
++{
++	u64 pool_end;
++	u64 end;
++
++	if (!efi_exec_pool_bitmap || !size)
++		return false;
++
++	pool_end = efi_exec_pool_base + (efi_exec_pool_pages << EFI_PAGE_SHIFT);
++	end = start + size;
++	if (end < start)
++		end = ~0ULL;
++
++	return end > efi_exec_pool_base && start < pool_end;
++}
++
+ static void efi_exec_pool_init(void)
+ {
+ 	const void *fdt = gd->fdt_blob;
+@@ -1148,33 +1164,16 @@ __weak void efi_add_known_memory(void)
+ {
+ }
+ 
+-/**
+- * add_u_boot_and_runtime() - add U-Boot code to memory map
+- *
+- * Add memory regions for U-Boot's memory and for the runtime services code.
+- */
+-static void add_u_boot_and_runtime(void)
++void efi_restore_runtime_services(void)
+ {
+ 	unsigned long runtime_start, runtime_end, runtime_pages;
+ 	unsigned long runtime_mask = EFI_PAGE_MASK;
+-	unsigned long uboot_start, uboot_pages;
+-	unsigned long uboot_stack_size = CONFIG_STACK_SIZE;
+-	enum efi_memory_type uboot_type = (gd->flags & GD_FLG_SKIP_RELOC) ?
+-		EFI_BOOT_SERVICES_DATA : EFI_BOOT_SERVICES_CODE;
+ 
+-	/* Add U-Boot */
+-	uboot_start = ((uintptr_t)map_sysmem(gd->start_addr_sp, 0) -
+-		       uboot_stack_size) & ~EFI_PAGE_MASK;
+-	uboot_pages = ((uintptr_t)map_sysmem(gd->ram_top - 1, 0) -
+-		       uboot_start + EFI_PAGE_MASK) >> EFI_PAGE_SHIFT;
+-	efi_update_memory_map(uboot_start, uboot_pages, uboot_type,
+-			      false, false);
+ #if defined(__aarch64__)
+ 	/*
+ 	 * Runtime Services must be 64KiB aligned according to the
+ 	 * "AArch64 Platforms" section in the UEFI spec (2.7+).
+ 	 */
+-
+ 	runtime_mask = SZ_64K - 1;
+ #endif
+ 
+@@ -1190,6 +1189,29 @@ static void add_u_boot_and_runtime(void)
+ 			      EFI_RUNTIME_SERVICES_CODE, false, false);
+ }
+ 
++/**
++ * add_u_boot_and_runtime() - add U-Boot code to memory map
++ *
++ * Add memory regions for U-Boot's memory and for the runtime services code.
++ */
++static void add_u_boot_and_runtime(void)
++{
++	unsigned long uboot_start, uboot_pages;
++	unsigned long uboot_stack_size = CONFIG_STACK_SIZE;
++	enum efi_memory_type uboot_type = (gd->flags & GD_FLG_SKIP_RELOC) ?
++		EFI_BOOT_SERVICES_DATA : EFI_BOOT_SERVICES_CODE;
++
++	/* Add U-Boot */
++	uboot_start = ((uintptr_t)map_sysmem(gd->start_addr_sp, 0) -
++		       uboot_stack_size) & ~EFI_PAGE_MASK;
++	uboot_pages = ((uintptr_t)map_sysmem(gd->ram_top - 1, 0) -
++		       uboot_start + EFI_PAGE_MASK) >> EFI_PAGE_SHIFT;
++	efi_update_memory_map(uboot_start, uboot_pages, uboot_type,
++			      false, false);
++
++	efi_restore_runtime_services();
++}
++
+ int efi_memory_init(void)
+ {
+ 	efi_add_known_memory();
+-- 
+2.54.0 (Apple Git-157)
+
