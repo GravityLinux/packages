@@ -36,7 +36,9 @@ Source:         https://github.com/rafalh/rust-fatfs/archive/%{fatfs_commit}/rus
 Patch:          m1n1-1.6.1-rust-deps.patch
 
 BuildRequires:  gcc
+BuildRequires:  gzip
 BuildRequires:  make
+BuildRequires:  python3
 
 # For the bootloader logos and the framebuffer console
 BuildRequires:  adobe-source-code-pro-fonts
@@ -167,7 +169,7 @@ popd
 
 %install
 install -Dpm0644 -t %{buildroot}%{_libdir}/%{upstream_name} \
-  build/%{upstream_name}.{bin,macho} build/%{upstream_name}-nologo.bin
+  build/%{upstream_name}.bin build/%{upstream_name}-nologo.bin
 # Install backwards compatibility symlinks for /usr/lib64/graviton and legacy
 # /usr/lib64/m1n1/m1n1.bin paths referenced by older sysconfig files.
 if [ ! -d %{buildroot}%{_exec_prefix}/lib64/%{upstream_name} ]; then
@@ -179,7 +181,8 @@ mkdir -p %{buildroot}%{_exec_prefix}/lib64/m1n1
 ln -s %{_libdir}/%{upstream_name}/%{upstream_name}.bin \
   %{buildroot}%{_exec_prefix}/lib64/m1n1/m1n1.bin
 install -Dpm0644 -t %{buildroot}%{_libdir}/%{upstream_name}-stage1 \
-  build-stage1/%{upstream_name}.{bin,macho} build-stage1/%{upstream_name}-nologo.bin
+  build-stage1/%{upstream_name}.bin build-stage1/%{upstream_name}-nologo.bin \
+  build-stage1/%{upstream_name}-96.macho.gz build-stage1/%{upstream_name}-128.macho.gz
 install -Ddpm0755 %{buildroot}%{_libexecdir}/%{upstream_name}
 cp -pr proxyclient tools %{buildroot}%{_libexecdir}/%{upstream_name}/
 install -Dpm0644 -t %{buildroot}%{_udevrulesdir} udev/80-graviton.rules
