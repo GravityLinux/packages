@@ -1,0 +1,64 @@
+From 9bf05b96a0f5e74d5e6d265c4ff1db0849709349 Mon Sep 17 00:00:00 2001
+From: Cody Ho <codyho@cs.stanford.edu>
+Date: Wed, 23 Dec 2026 19:08:46 -0800
+Subject: [PATCH] arm: apple: execute U-Boot in-place when restricted-exec-pool
+ is present
+
+When booted in EL2 with hardware execution-range enforcement (Apple
+CTXR-D in nosptm Mach-O mode), Stage 2 places U-Boot inside the CTXR-D
+window and publishes /reserved-memory/restricted-exec-pool in the FDT.
+Relocating U-Boot to top of RAM moves executable code outside CTXR-D and
+immediately faults.
+
+Implement arch_setup_dest_addr() to detect EL2 + restricted-exec-pool
+and set GD_FLG_SKIP_RELOC so U-Boot executes in-place inside CTXR-D
+while keeping stack, malloc(), page tables, and FDT copy at ram_top.
+Raw boot (without restricted-exec-pool) is unaffected.
+
+Assisted-By: LLM
+Signed-off-by: Cody Ho <codyho@cs.stanford.edu>
+---
+ arch/arm/mach-apple/board.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/arch/arm/mach-apple/board.c b/arch/arm/mach-apple/board.c
+index 8b841704..8656edcb 100644
+--- a/arch/arm/mach-apple/board.c
++++ b/arch/arm/mach-apple/board.c
+@@ -1211,6 +1211,33 @@ void build_mem_map(void)
+ 	mem_map[i - 1].size = size;
+ }
+ 
++int arch_setup_dest_addr(void)
++{
++	const void *fdt = gd->fdt_blob;
++	int rsv, node;
++
++	if (current_el() != 2 || !fdt)
++		return 0;
++
++	rsv = fdt_path_offset(fdt, "/reserved-memory");
++	if (rsv < 0)
++		return 0;
++
++	fdt_for_each_subnode(node, fdt, rsv) {
++		if (fdt_node_check_compatible(fdt, node,
++					      "restricted-exec-pool") == 0) {
++			/*
++			 * Execute in-place inside CTXR-D while keeping stack,
++			 * malloc(), page tables, and FDT copy at ram_top.
++			 */
++			gd->flags |= GD_FLG_SKIP_RELOC;
++			break;
++		}
++	}
++
++	return 0;
++}
++
+ void enable_caches(void)
+ {
+ 	build_mem_map();
+-- 
+2.54.0 (Apple Git-157)
+
