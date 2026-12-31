@@ -4893,16 +4893,17 @@ fi\
 #
 %changelog
 * Thu Dec 31 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-547.gravity
-- Pin integration/apple-silicon-7.3.9-20261231-547 @ 0677a3d9c1ed:
+- Pin integration/apple-silicon-7.3.9-20261231-547 @ cd426b3c8330:
   - bits/7.3.9/210-gpu (02444b6de012): enable shrinker-evictable VM backing
     pages (evictable_backing) and native hardware mesh shading on Apple M4 Max
     (G16C) and Apple M4 Pro (G16S).
   - bits/7.3.9/160-usb (2a9108e2076e): enable xHCI root hub wakeup for
     XHCI_KEEP_RUNNING_S2IDLE hosts with wakeup-enabled parents so desktop Macs
     wake from s2idle on USB connect/disconnect and SuperSpeed remote wakeup.
-  - bits/7.3.9/000-devicetree (455452c7b7f0): add T6041 AOP ambient light
-    sensor (J614c/J616c), SEP and Mesa Touch ID biosensor nodes (J616c), and
-    [UNTESTED] t6041-j575c (M4 Max Mac Studio) device tree.
+  - bits/7.3.9/000-devicetree (70d8fd1d9973): add T6041 AOP ambient light
+    sensor (J614c/J616c), SEP and Mesa Touch ID biosensor nodes on T6041
+    (J616c) and T6040 (J614s/J616s; SEP on J773s), and [UNTESTED] t6041-j575c
+    (M4 Max Mac Studio) device tree.
 
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-546.gravity
 - Rebase onto Linux 7.3.9 (Fedora kernel-7.3.9-200.fc44 baseline) and pin
