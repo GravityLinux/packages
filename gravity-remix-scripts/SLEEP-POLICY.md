@@ -7,6 +7,15 @@ not attempted; the kernel offers `s2idle` only.
 Nothing in Gravity masks `suspend.target` or overrides logind/PowerDevil lid
 and sleep defaults.
 
+## Desktop USB wakeup
+
+On desktop Macs whose device tree marks `dwc3-apple` controllers as
+`wakeup-source`, `92-gravity-usb-wakeup.rules` enables `power/wakeup` on
+wakeup-capable USB hubs (root hubs, internal front-port hubs, and external
+hubs) and USB HID devices (mice, keyboards, wireless receivers) so peripherals
+can wake the machine from `s2idle`. Laptops omit `wakeup-source` on `dwc3` and
+are unaffected.
+
 ## USB4 links (temporary)
 
 The kernel's Apple USB4 driver refuses system sleep while a USB4 or

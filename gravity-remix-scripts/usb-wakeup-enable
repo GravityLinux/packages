@@ -1,0 +1,11 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Run by 92-gravity-usb-wakeup.rules for USB HID interfaces attached under an
+# Apple DWC3 controller marked wakeup-source in the device tree. Enables remote
+# wakeup on the parent USB device (e.g. mouse, keyboard, wireless receiver)
+# when the device advertises wakeup capability.
+
+wakeup="${1:?usage: usb-wakeup-enable USB_DEVICE_SYSFS_DIR}/power/wakeup"
+[ -w "$wakeup" ] || exit 0
+printf 'enabled\n' > "$wakeup"

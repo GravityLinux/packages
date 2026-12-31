@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Enable USB remote wakeup for USB hubs (root hubs, internal front-port hubs,
+# and external hubs) and USB HID devices (mice, keyboards, wireless receivers)
+# attached to Apple DWC3 controllers marked wakeup-source in the device tree
+# (desktop Macs). Laptops omit wakeup-source on dwc3 and are unaffected.
+ACTION=="add|bind|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{bDeviceClass}=="09", SUBSYSTEMS=="platform", DRIVERS=="dwc3-apple", ATTRS{power/wakeup}=="enabled", TEST=="power/wakeup", ATTR{power/wakeup}="enabled"
+ACTION=="add|bind|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTR{bInterfaceClass}=="03", SUBSYSTEMS=="platform", DRIVERS=="dwc3-apple", ATTRS{power/wakeup}=="enabled", RUN+="/usr/libexec/gravity-remix-scripts/usb-wakeup-enable /sys$devpath/.."

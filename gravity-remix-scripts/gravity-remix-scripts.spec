@@ -1,7 +1,7 @@
 Name:           gravity-remix-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        112.gravity%{?dist}
+Release:        113.gravity%{?dist}
 Summary:        Fedora-specific Gravity first-boot utilities
 License:        MIT
 URL:            https://github.com/GravityLinux/packages
@@ -36,9 +36,9 @@ install -Dpm0644 -t %{buildroot}%{_userunitdir} gravity-default-vrr.service
 install -d %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants %{buildroot}%{_userunitdir}/plasma-workspace.target.wants
 ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants/gravity-default-vrr.service
 ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
-install -Dpm0644 -t %{buildroot}%{_udevrulesdir} 90-gravity-usb4-sleep-inhibit.rules 91-gravity-smc-restart.rules
+install -Dpm0644 -t %{buildroot}%{_udevrulesdir} 90-gravity-usb4-sleep-inhibit.rules 91-gravity-smc-restart.rules 92-gravity-usb-wakeup.rules
 install -Dpm0644 -t %{buildroot}%{_udevhwdbdir} 65-autosuspend-override-asahi.hwdb
-install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk set-default-vrr.sh
+install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk set-default-vrr.sh usb-wakeup-enable
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name} gravity-enable-zswap.conf
 install -Dpm0644 -t %{buildroot}%{_tmpfilesdir} 60-gravity-mglru-min-ttl.conf
 install -Dpm0644 -t %{buildroot}%{_sysctldir} 90-gravity-power.conf
@@ -79,6 +79,8 @@ fi
 if [ -S /run/udev/control ]; then
     if udevadm control --reload-rules; then
         udevadm trigger --action=bind --subsystem-match=platform --sysname-match=macsmc-reboot || :
+        udevadm trigger --action=change --subsystem-match=usb --attr-match=bDeviceClass=09 || :
+        udevadm trigger --action=change --subsystem-match=usb --attr-match=bInterfaceClass=03 || :
         udevadm settle --timeout=10 || :
     fi
 fi
@@ -104,6 +106,7 @@ fi
 %{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
 %{_udevrulesdir}/90-gravity-usb4-sleep-inhibit.rules
 %{_udevrulesdir}/91-gravity-smc-restart.rules
+%{_udevrulesdir}/92-gravity-usb-wakeup.rules
 %{_udevhwdbdir}/65-autosuspend-override-asahi.hwdb
 %{_libexecdir}/%{name}/
 %{_datadir}/%{name}/
@@ -113,6 +116,11 @@ fi
 %{_systemdusergeneratordir}/gravity-ecore-user-generator
 
 %changelog
+* Wed Dec 30 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-113.gravity
+- udev: enable USB remote wakeup for hubs (root, internal front-port, external)
+  and USB HID devices (mice, keyboards, wireless receivers) attached under
+  Apple DWC3 controllers marked wakeup-source in the device tree (desktop Macs).
+
 * Sat Dec 05 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-112.gravity
 - Remove gravity-sleep-generator so suspend-to-idle is no longer masked on
   non-J713 boards.
