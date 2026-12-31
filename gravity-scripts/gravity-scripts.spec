@@ -71,6 +71,7 @@ Summary:        Dracut config for Apple Silicon Macs
 
 Requires:       dracut
 Requires:       linux-firmware-vendor = %{version}-%{release}
+Requires:       cryptsetup
 
 %description -n dracut-gravity
 Dracut config for Apple Silicon Macs.
@@ -172,6 +173,10 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %{_prefix}/lib/dracut/dracut.conf.d/10-gravity.conf
 %{_prefix}/lib/dracut/modules.d/91kernel-modules-gravity/
 %{_prefix}/lib/dracut/modules.d/99gravity-firmware/
+%{_prefix}/lib/dracut/dracut.conf.d/99-gravity-luks.conf
+%{_prefix}/lib/dracut/modules.d/99gravity-encrypt/
+%{_libexecdir}/gravity-encrypt-finish
+%{_unitdir}/gravity-encrypt-finish.service
 
 %files -n linux-firmware-vendor
 %license LICENSE
