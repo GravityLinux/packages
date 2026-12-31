@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "9ba2164915869911ebb353790532c44a8629eaab",
+    "ref": "4c05194ec526b5504d49aabfa68a55c3b16bebae",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-546.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20261223-546 (9ba216491586): CTXR-D restricted-exec-pool and direct-VHE secondary boot for nosptm Mach-O mode, standalone CIO4 PHY + USB/Type-C/Thunderbolt s2idle and T8142 bringup, SEP RPMSG + Mesa Touch ID, Neo Wi-Fi 6 GHz/WPA3 fixes, AOP ALS/headphone updates, GPU G17G InitData/SKSM fixes, and T8140 AVE1 DT."
+    "note": "Release 7.3.9-547.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20261231-547 (4c05194ec526): xHCI root hub wakeup for s2idle keep-running hosts (2a9108e2076e) and [UNTESTED] t6041-j575c M4 Max Mac Studio DT (038d62b1f513) on top of 7.3.9-546."
   },
   "mesa": {
     "kind": "git",

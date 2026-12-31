@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 546
+%global gravity_release 547
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4892,6 +4892,14 @@ fi\
 #
 #
 %changelog
+* Thu Dec 31 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-547.gravity
+- Pin integration/apple-silicon-7.3.9-20261231-547 @ 4c05194ec526:
+  - bits/7.3.9/160-usb (2a9108e2076e): enable xHCI root hub wakeup for
+    XHCI_KEEP_RUNNING_S2IDLE hosts with wakeup-enabled parents so desktop Macs
+    wake from s2idle on USB connect/disconnect and SuperSpeed remote wakeup.
+  - bits/7.3.9/000-devicetree (038d62b1f513): [UNTESTED] add t6041-j575c
+    (M4 Max Mac Studio) device tree.
+
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-546.gravity
 - Rebase onto Linux 7.3.9 (Fedora kernel-7.3.9-200.fc44 baseline) and pin
   integration/apple-silicon-7.3.9-20261223-546 @ 9ba216491586:
