@@ -7,7 +7,7 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  212.gravity%{?candidate:.%{candidate}}%{?dist}
+Release:  213.gravity%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
@@ -306,6 +306,11 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-213.gravity
+- Pin GravityLinux/u-boot gravity-main @ f26ca6ee: extend apple_mtp_kbd_bind()
+  live-handoff guard to M5 (T8142/T6050) and fix ExitBootServices FIFO drain
+  infinite loop when DATA_RX_COUNT < 8.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-212.gravity
 - Switch uboot-tools to build directly from GravityLinux/u-boot (gravity-main),
   dropping 59 local Asahi, Gravity, and non-Apple board patch files while

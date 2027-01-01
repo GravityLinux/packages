@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 550
+%global gravity_release 551
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,12 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-551.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-551 @ eed829b78dce:
+  - bits/7.3.9/000-devicetree (93b09fc4cdc0): fix T8142 MTP SRAM resource to
+    the 16K-aligned free tail above iBoot firmware (0x394ccc000 size 0x34000)
+    and enable apple,live-handoff-capable on J813 and J815.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-550.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-550 @ 56fec53543a4:
   - bits/7.3.9/160-usb (c938cde01197): acquire optional DT "suspend" clock in
