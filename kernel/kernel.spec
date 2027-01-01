@@ -4896,6 +4896,9 @@ fi\
 - Pin integration/apple-silicon-7.3.9-20261231-548 @ bfd0e174c7a6:
   - bits/7.3.9/000-devicetree (4264be2f2976): [UNTESTED] add t8142-j815
     (15-inch M5 MacBook Air) device tree.
+- Build CFG80211 and RFKILL built-in in gravity.config and enable
+  CONFIG_RUST_CFG80211_ABSTRACTIONS and CONFIG_CENTAURI_BT so the Centauri
+  (Apple N1) Wi-Fi and Bluetooth driver builds as a module.
 
 * Thu Dec 31 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-547.gravity
 - Pin integration/apple-silicon-7.3.9-20261231-547 @ cd426b3c8330:
