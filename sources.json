@@ -34,11 +34,12 @@
     "note": "Repacks the x86 trees of the mesa-fex-guest RPM that COPR built from the current mesa pin (gravity-x86-mesa and fex-guestos-mesa). After that build succeeds, `make pin` records its URL here and its hash in downloads.lock.json."
   },
   "uboot-tools": {
-    "kind": "spec",
-    "upstream_url": "https://github.com/GravityLinux/u-boot.git",
-    "upstream_branch": "neo-bringup",
-    "upstream_ref": "727205387a0da64a0bf8109d5e4f46a175926e5a",
-    "note": "Asahi/Fedora source plus Gravity patches through 727205387a0d (including T8132/M4 MTP live-handoff, M5/SARTv4, and CTXR-D restricted-exec-pool support); see UPSTREAM.md."
+    "kind": "git",
+    "url": "https://github.com/GravityLinux/u-boot.git",
+    "ref": "a53fa32a72beb29af4722c6cca99defa648b32b1",
+    "archive": "u-boot-2026.07.tar.gz",
+    "root": "u-boot-2026.07",
+    "note": "GravityLinux/u-boot gravity-main (a53fa32a): U-Boot 2026.07 with Asahi + Gravity patches (M4/M5 memory map, SARTv4, MTP live handoff, per-radio calibration, CTXR-D restricted-exec-pool) directly from git; only Fedora's generic UEFI/NVMe/SWIG/OpenSSL patches remain in uboot-tools/."
   },
   "beatdropd": {
     "kind": "git",

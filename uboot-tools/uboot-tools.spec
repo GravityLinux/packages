@@ -7,14 +7,14 @@
 Name:     uboot-tools
 Vendor:         Gravity Linux
 Version:  2026.07
-Release:  211.gravity%{?candidate:.%{candidate}}%{?dist}
+Release:  212.gravity%{?candidate:.%{candidate}}%{?dist}
 Epoch:    1
 Summary:  U-Boot utilities
 # Automatically converted from old format: GPLv2+ BSD LGPL-2.1+ LGPL-2.0+ - review is highly recommended.
 License:  GPL-2.0-or-later AND LicenseRef-Callaway-BSD AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL:      https://u-boot-project.org/
 ExcludeArch: s390x
-Source0:  https://src.fedoraproject.org/repo/pkgs/uboot-tools/u-boot-%{version}%{?candidate:-%{candidate}}.tar.bz2/sha512/1292e1c15b75fde569efd1f983aa38e8db2e8b10b19de964886c4e80988922263bb862f5eb3b39f2051c5b28f43958f40b1f0e5c036de7fd862dc30b603cde5d/u-boot-%{version}%{?candidate:-%{candidate}}.tar.bz2
+Source0:  u-boot-%{version}%{?candidate:-%{candidate}}.tar.gz
 Source1:  aarch64-boards
 Source2:  riscv64-boards
 Source3:  x86_64-boards
@@ -35,109 +35,11 @@ Patch7:   uefi-enable-https-boot-by-default.patch
 # Upstream SWIG 4.5 fix.
 Patch8:   pylibfdt-Replace-removed-SWIG-Python-2-compatibility-macros.patch
 
-# Device improvments
-# USB-PD improvements
-Patch10:  USB-PD-TCPM-improvements.patch
-# Rockchips improvements
-Patch11:  rockchip-Enable-preboot-start-for-pci-usb.patch
-Patch12:  rockchip-rk3568-nanopi-r5-Drop-duplicated-extra-sdhc.patch
-Patch13:  rockchip-rk356x-Stop-overriding-sdhci-mmc-aliases.patch
-# Jetson fixes
-Patch14:  p3450-fix-board.patch
-Patch15:  JetsonTX2-Fix-upstream-device-tree-naming.patch
-# Fix AllWinner
-Patch16:  Allwinner-fix-booting-on-a-number-of-devices.patch
-# RPi
+# Core DMA-range / NVMe fixes from Fedora
 Patch20:  Fix-NVMe-not-only-on-Raspberry-Pi-5.patch
-Patch21:  raspberrypi-Add-quirk-for-RPi5-2Gb-rev-1.0.patch
 
 # Build with OPENSSL_NO_ENGINE
 Patch90:  openssl-no-engine.patch
-
-### Asahi downstream patches
-# input: apple: Split off report handling into a separate file
-Patch100: https://github.com/AsahiLinux/u-boot/commit/6835515ba36f290390bc92644e4c47df857a14b3.patch#/asahi-6835515ba36f290390bc92644e4c47df857a14b3.patch
-# input: apple: Add support for Apple MTP keyboard
-Patch101: https://github.com/AsahiLinux/u-boot/commit/812c17b106e7522c8eb8d416923fd447c9a746c4.patch#/asahi-812c17b106e7522c8eb8d416923fd447c9a746c4.patch
-# arm: apple: Add MTP keyboard options to defconfig
-Patch102: https://github.com/AsahiLinux/u-boot/commit/10fb7ce4f5eec2d12a6d480e809f71dba35d398b.patch#/asahi-10fb7ce4f5eec2d12a6d480e809f71dba35d398b.patch
-# apple: Set up file system firmware loader
-Patch103: https://github.com/AsahiLinux/u-boot/commit/247988ff7034b3277a985fe35665992eb652ec5d.patch#/asahi-247988ff7034b3277a985fe35665992eb652ec5d.patch
-# iopoll: Add readb_poll_sleep_timeout
-Patch104: https://github.com/AsahiLinux/u-boot/commit/1527497f6729de9d70cf40070e03984bd69dcdad.patch#/asahi-1527497f6729de9d70cf40070e03984bd69dcdad.patch
-# usb: xhci-pci: Load ASMedia XHCI controller firmware
-Patch105: https://github.com/AsahiLinux/u-boot/commit/96ddc124c2fc12ebd40a304c570cd9aa7cf84048.patch#/asahi-96ddc124c2fc12ebd40a304c570cd9aa7cf84048.patch
-# env: apple: Enable ENV_IS_IN_FAT
-Patch106: https://github.com/AsahiLinux/u-boot/commit/4cb43c165ad964258c32d504fe939a10ef5e1ce3.patch#/asahi-4cb43c165ad964258c32d504fe939a10ef5e1ce3.patch
-# apple: Nail down the EFI system partition
-Patch107: https://github.com/AsahiLinux/u-boot/commit/e141ab229f5176952955ede699e5ae16795f0b42.patch#/asahi-e141ab229f5176952955ede699e5ae16795f0b42.patch
-# scripts/dtc: Add support for floating-point literals
-Patch108: https://github.com/AsahiLinux/u-boot/commit/63091fcaa4736a9a9086c943c53d2238080fb5cb.patch#/asahi-63091fcaa4736a9a9086c943c53d2238080fb5cb.patch
-# efi_loader: prefer EFI system partition
-Patch109: https://github.com/AsahiLinux/u-boot/commit/6c8f104a1463560eb887db688eb34d3ba521e3ed.patch#/asahi-6c8f104a1463560eb887db688eb34d3ba521e3ed.patch
-# usb: xhci: Add more debugging
-Patch110: https://github.com/AsahiLinux/u-boot/commit/e03fdb9b4f20b869996393e3e7e0c29595f36df8.patch#/asahi-e03fdb9b4f20b869996393e3e7e0c29595f36df8.patch
-# usb: storage: Clear endpoint stalls properly
-Patch111: https://github.com/AsahiLinux/u-boot/commit/eacc5c5f848f7ba490e7f2127145543d62cd9f48.patch#/asahi-eacc5c5f848f7ba490e7f2127145543d62cd9f48.patch
-# usb: Pass through timeout to drivers
-Patch112: https://github.com/AsahiLinux/u-boot/commit/3c9a9164b1da60e6f6bc9c8452ba49a75bcf6504.patch#/asahi-3c9a9164b1da60e6f6bc9c8452ba49a75bcf6504.patch
-# usb: xhci: Hook up timeouts
-Patch113: https://github.com/AsahiLinux/u-boot/commit/50669696be033e8c76f78e182a14e9cadd08387f.patch#/asahi-50669696be033e8c76f78e182a14e9cadd08387f.patch
-# scsi: Fix a bunch of SCSI definitions
-Patch114: https://github.com/AsahiLinux/u-boot/commit/a0af6e889957dc72df6f8d7d07f000518fb45668.patch#/asahi-a0af6e889957dc72df6f8d7d07f000518fb45668.patch
-# usb: storage: Increase read/write timeout
-Patch115: https://github.com/AsahiLinux/u-boot/commit/88b9ffc80e1777a0b44154f9dafc6580fee8cdc4.patch#/asahi-88b9ffc80e1777a0b44154f9dafc6580fee8cdc4.patch
-# usb: storage: Implement 64-bit LBA support
-Patch116: https://github.com/AsahiLinux/u-boot/commit/19b32bfe962dbd5115afe4c334e4669063273843.patch#/asahi-19b32bfe962dbd5115afe4c334e4669063273843.patch
-# usb: Ignore endpoints in non-zero altsettings
-Patch117: https://github.com/AsahiLinux/u-boot/commit/8db950bebbb91cbb5ee2c5360df38afb83b4f0ec.patch#/asahi-8db950bebbb91cbb5ee2c5360df38afb83b4f0ec.patch
-# video: console: Select default font based on video_priv.font_size
-Patch118: https://github.com/AsahiLinux/u-boot/commit/13a7dd0cbd66be4f3e5621b5cb97a3176db15783.patch#/asahi-13a7dd0cbd66be4f3e5621b5cb97a3176db15783.patch
-# video: simplefb: HACK: Set video font size
-Patch119: https://github.com/AsahiLinux/u-boot/commit/af5a1e21ea6aa22b5e8e6d9dcee866002c5f3524.patch#/asahi-af5a1e21ea6aa22b5e8e6d9dcee866002c5f3524.patch
-# configs: apple: Do not show the boot menu automatically
-Patch120: https://github.com/AsahiLinux/u-boot/commit/b880dc016cfde814ad6257f6b8fe90fbe3ca167c.patch#/asahi-b880dc016cfde814ad6257f6b8fe90fbe3ca167c.patch
-# FEDORA: configs: apple: Disable AUTOBOOT_KEYED
-Patch121: https://github.com/AsahiLinux/u-boot/commit/73b78347959e579ed2a1f008faa8a159d9bd9d1c.patch#/asahi-73b78347959e579ed2a1f008faa8a159d9bd9d1c.patch
-# configs: apple: decrease boot delay to 1 second
-Patch122: https://github.com/AsahiLinux/u-boot/commit/7f01e6365be00301b1edec7b79c9d72bf07d9eaa.patch#/asahi-7f01e6365be00301b1edec7b79c9d72bf07d9eaa.patch
-# arm: apple: Add Apple M3 Pro and Max (t603[014]) support
-Patch123: https://github.com/AsahiLinux/u-boot/commit/e23275e7b46f1f582fde4dd7c824e2263477e999.patch#/asahi-e23275e7b46f1f582fde4dd7c824e2263477e999.patch
-# arm: apple: Add Apple M3 Ultra (t6032) support
-Patch124: https://github.com/AsahiLinux/u-boot/commit/5654e6e9f2b4dc7af138600bf9beb983c92097ef.patch#/asahi-5654e6e9f2b4dc7af138600bf9beb983c92097ef.patch
-# power: domain: apple: Ignore power states with auto enable flag
-Patch125: https://github.com/AsahiLinux/u-boot/commit/51b63835a99d660933546251e45ce499500ff355.patch#/asahi-51b63835a99d660933546251e45ce499500ff355.patch
-# phy: apple-atc: Add t8122 compatible
-Patch126: https://github.com/AsahiLinux/u-boot/commit/dbd2154cb0d3a5552505cfcc00a8b5f8da737030.patch#/asahi-dbd2154cb0d3a5552505cfcc00a8b5f8da737030.patch
-
-# Bring the packaging baseline up to Asahi asahi-v2026.07-2 first.
-Patch127: asahi-01e7f95a992.patch
-Patch128: asahi-6bfd8a4fa84.patch
-Patch129: asahi-2495a9f2ddf.patch
-Patch130: asahi-ec49c9d70e6.patch
-
-# Gravity changes on top of Asahi releng (source commits recorded in provenance).
-Patch200: gravity-11da9618ef1.patch
-Patch201: gravity-9b06f6cddc9.patch
-Patch202: gravity-49840d57974.patch
-Patch203: gravity-2db9584de33.patch
-Patch204: gravity-61d4b40d3fa.patch
-Patch205: gravity-4b738f4f51b.patch
-Patch206: gravity-ddecfb8eb6a.patch
-Patch207: gravity-6e594cafea8.patch
-Patch208: gravity-a2f6913694f.patch
-Patch209: gravity-neo-29272e482c6.patch
-Patch210: gravity-t8132-mtp-skip.patch
-# Only with a device tree that marks the MTP helper apple,live-handoff-capable
-Patch211: gravity-t8132-mtp-handoff.patch
-Patch212: gravity-m4-mtp-live-handoff.patch
-Patch213: gravity-m4-radio-calibration.patch
-Patch214: gravity-m5-soc-and-sartv4.patch
-Patch215: gravity-455dbffd219.patch
-Patch216: gravity-9bf05b96a0f.patch
-Patch217: gravity-403f4e21570.patch
-Patch218: gravity-d4566045873.patch
-Patch219: gravity-727205387a0.patch
 
 BuildRequires:  bc
 BuildRequires:  bison
@@ -404,6 +306,11 @@ install -p -m 0755 builds/tools/env/fw_printenv %{buildroot}%{_bindir}
 %endif
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-212.gravity
+- Switch uboot-tools to build directly from GravityLinux/u-boot (gravity-main),
+  dropping 59 local Asahi, Gravity, and non-Apple board patch files while
+  retaining only Fedora's generic UEFI, NVMe, SWIG, and OpenSSL patches.
+
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 1:2026.07-211.gravity
 - Support CTXR-D restricted-exec-pool in-place execution, UEFI code allocation,
   runtime services preservation, and handoff FDT sync for nosptm Mach-O boot.
