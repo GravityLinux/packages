@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 549
+%global gravity_release 550
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4892,6 +4892,15 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-550.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-550 @ 56fec53543a4:
+  - bits/7.3.9/160-usb (c938cde01197): acquire optional DT "suspend" clock in
+    dwc3-apple so generic dwc3_set_power_down_clk_scale() computes PWRDNSCALE
+    automatically, removing the static .pwrdnscale = 13 override.
+  - bits/7.3.9/000-devicetree (201a63c84ac4): wire the empirically measured
+    200 kHz DWC3 suspend clock (clk_usb_susp) on all M4/M4 Pro/M4 Max/Neo/M5/
+    M5 Pro SoCs (T8132, T6040, T6041, T8140, T8142, T6050).
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-549.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-549 @ d0c2d7cd4506:
   - bits/7.3.9/170-atc (87c1eb8629da): enable PIPEHANDLER_DUMMY_PHY_EN on

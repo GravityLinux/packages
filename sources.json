@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "d0c2d7cd45060439f12bb01bace0cd2059f56cb6",
+    "ref": "56fec53543a40ba8ab4acdbfc0c5f3c06e73b4ac",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-549.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-549 (d0c2d7cd4506): T8132 ATC PHY dummy PIPE enable (87c1eb8629da), T8132/T8140/T8142 ps_atc*_usb_aon apple,always-on (8bd5a474bcb5), and AOP ALS/LAS IIO sensors on top of 7.3.9-548."
+    "note": "Release 7.3.9-550.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-550 (56fec53543a4): DT-driven 200 kHz DWC3 suspend clock (c938cde01197, 201a63c84ac4) across T8132/T6040/T6041/T8140/T8142/T6050 on top of 7.3.9-549."
   },
   "mesa": {
     "kind": "git",
