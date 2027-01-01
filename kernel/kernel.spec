@@ -1197,11 +1197,6 @@ Patch1: patch-%{patchversion}-redhat.patch
 # Gravity Linux: P3S and Apple silicon (M4) support, GravityLinux/linux
 # integration branch relative to v7.3 (see sources.json).
 Patch2: gravity-m4.patch
-# Temporary modular Apple DRM bring-up exports; retire once carried by Linux fork.
-Patch3: 0003-arm64-export-can-set-direct-map.patch
-Patch4: 0004-arm64-export-set-direct-map-invalid.patch
-Patch5: 0005-arm64-export-set-direct-map-default.patch
-Patch6: 0006-arm64-export-dcache-clean-inval-poc.patch
 %endif
 
 # empty final patch to facilitate testing of kernel patches
@@ -2157,10 +2152,6 @@ ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 
 ApplyOptionalPatch linux-kernel-test.patch
 ApplyOptionalPatch gravity-m4.patch
-ApplyPatch 0003-arm64-export-can-set-direct-map.patch
-ApplyPatch 0004-arm64-export-set-direct-map-invalid.patch
-ApplyPatch 0005-arm64-export-set-direct-map-default.patch
-ApplyPatch 0006-arm64-export-dcache-clean-inval-poc.patch
 
 %if %{with_arm64_16k}
 # grub's 20-grub.install makes a new kernel the boot default only if its
@@ -4900,6 +4891,7 @@ fi\
   - bits/7.3.9/000-devicetree (201a63c84ac4): wire the empirically measured
     200 kHz DWC3 suspend clock (clk_usb_susp) on all M4/M4 Pro/M4 Max/Neo/M5/
     M5 Pro SoCs (T8132, T6040, T6041, T8140, T8142, T6050).
+- Drop obsolete 0003-0006 arm64 symbol-export patches (appledrm is built-in).
 
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-549.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-549 @ d0c2d7cd4506:

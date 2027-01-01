@@ -229,5 +229,4 @@ transaction, and a hardware boot/update test. In particular, verify the 16K M4
 kernel config, m1n1/DTB/U-Boot assembly, firmware handoff, and that the Gravity
 repository wins over Fedora for the forked packages.
 
-See [VALIDATION.md](VALIDATION.md) for what has actually been tested and
-[UPSTREAM.md](UPSTREAM.md) for imported packaging provenance.
+See [UPSTREAM.md](UPSTREAM.md) for imported packaging provenance.

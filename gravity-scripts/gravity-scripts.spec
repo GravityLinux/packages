@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        115.gravity%{?dist}
+Release:        116.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -16,10 +16,6 @@ URL:            https://github.com/GravityLinux/scripts
 Source0:        %{name}-%{version}.tar.gz
 Source:         update-graviton.sysconfig
 Source2:        15-update-graviton.install
-
-Patch02:        0002-fedora-update-graviton-handle-dangling-boot-dtb-symlinks.patch
-Patch03:        0003-dracut-gravity-firmware-include-when-building-images.patch
-Patch04:        0004-gravity-diagnose-p3s-t8132-package-names.patch
 
 BuildArch:      noarch
 Conflicts:      asahi-scripts
@@ -191,6 +187,11 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 20260915-116.gravity
+- Pin GravityLinux/scripts main (46afdbc): carry dangling /boot/dtb symlink
+  handling, hostonly dracut-gravity inclusion, and gravity-diagnose updates
+  upstream instead of as local RPM patches.
+
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 20260915-115.gravity
 - Pin GravityLinux/scripts main (6263e4a): Graviton rebrand (update-graviton
   with update-m1n1 compatibility and gravity-diagnose Graviton checks).
