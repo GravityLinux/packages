@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 547
+%global gravity_release 548
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4892,6 +4892,11 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-548.gravity
+- Pin integration/apple-silicon-7.3.9-20261231-548 @ bfd0e174c7a6:
+  - bits/7.3.9/000-devicetree (4264be2f2976): [UNTESTED] add t8142-j815
+    (15-inch M5 MacBook Air) device tree.
+
 * Thu Dec 31 2026 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-547.gravity
 - Pin integration/apple-silicon-7.3.9-20261231-547 @ cd426b3c8330:
   - bits/7.3.9/210-gpu (02444b6de012): enable shrinker-evictable VM backing

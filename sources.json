@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "cd426b3c8330ffa293d1d678c39960bf79159905",
+    "ref": "bfd0e174c7a6b9123cefd0c5d585bbf066eae166",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-547.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20261231-547 (cd426b3c8330): xHCI root hub wakeup for s2idle keep-running hosts (2a9108e2076e), M4 Max + M4 Pro GPU evictable_backing and native hardware mesh shading (02444b6de012), T6040/T6041 SEP/Mesa Touch ID and T6041 AOP ALS DT (70d8fd1d9973), and [UNTESTED] t6041-j575c M4 Max Mac Studio DT (038d62b1f513) on top of 7.3.9-546."
+    "note": "Release 7.3.9-548.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20261231-548 (bfd0e174c7a6): [UNTESTED] t8142-j815 (15-inch M5 MacBook Air) device tree (4264be2f2976) on top of 7.3.9-547."
   },
   "mesa": {
     "kind": "git",
