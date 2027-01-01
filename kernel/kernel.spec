@@ -4893,13 +4893,16 @@ fi\
 #
 %changelog
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-549.gravity
-- Pin integration/apple-silicon-7.3.9-20270101-549 @ 958ab8341061:
+- Pin integration/apple-silicon-7.3.9-20270101-549 @ d0c2d7cd4506:
   - bits/7.3.9/170-atc (87c1eb8629da): enable PIPEHANDLER_DUMMY_PHY_EN on
     T8132 (M4) so cold-booted ports like the M4 Mac mini front USB-C hub do
     not time out locking PIPEHANDLER when unplugged at boot.
-  - bits/7.3.9/000-devicetree (3b6975b48791): mark ps_atc{0,1,2,3}_usb_aon
-    apple,always-on on T8132 so runtime PM does not reset the ATC USB AON
-    domain.
+  - bits/7.3.9/000-devicetree (8bd5a474bcb5): mark ps_atc*_usb_aon
+    apple,always-on on T8132, T8140, and T8142 so runtime PM does not reset
+    the ATC USB AON domain.
+- Enable CONFIG_IIO_AOP_SENSOR_ALS=m and CONFIG_IIO_AOP_SENSOR_LAS=m in
+  gravity.config so Apple AOP ambient light and lid angle sensors build as
+  modules.
 
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-548.gravity
 - Pin integration/apple-silicon-7.3.9-20261231-548 @ bfd0e174c7a6:
