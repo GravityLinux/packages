@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 548
+%global gravity_release 549
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4892,6 +4892,15 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-549.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-549 @ 958ab8341061:
+  - bits/7.3.9/170-atc (87c1eb8629da): enable PIPEHANDLER_DUMMY_PHY_EN on
+    T8132 (M4) so cold-booted ports like the M4 Mac mini front USB-C hub do
+    not time out locking PIPEHANDLER when unplugged at boot.
+  - bits/7.3.9/000-devicetree (3b6975b48791): mark ps_atc{0,1,2,3}_usb_aon
+    apple,always-on on T8132 so runtime PM does not reset the ATC USB AON
+    domain.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-548.gravity
 - Pin integration/apple-silicon-7.3.9-20261231-548 @ bfd0e174c7a6:
   - bits/7.3.9/000-devicetree (4264be2f2976): [UNTESTED] add t8142-j815
