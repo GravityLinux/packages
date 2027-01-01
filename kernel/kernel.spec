@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 551
+%global gravity_release 552
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,14 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-552.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-552 @ daaf21d2cd8f:
+  - bits/7.3.9/170-atc (55d2b5a82003): allow RBR (1.62 Gbps) DP link rate on
+    T8130/T8140 (has_dp_clk_power) in atcphy_dp_set_rate_t8122().
+  - bits/7.3.9/200-dcp (035e5050307e): allow LINK_RATE_RBR (0x06) in
+    neo_max_link_rate and extend the 2-lane cached-4-lane guard in dcp.c /
+    dptxep.c to all dcp_typec_managed() ports.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-551.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-551 @ eed829b78dce:
   - bits/7.3.9/000-devicetree (93b09fc4cdc0): fix T8142 MTP SRAM resource to
