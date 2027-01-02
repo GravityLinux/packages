@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+[Unit]
+Description=Restore GRUB config and clean up Gravity recovery kernel after normal boot
+After=local-fs.target boot-efi.mount
+RequiresMountsFor=/boot/efi
+ConditionPathExists=|/boot/efi/EFI/fedora/grub.cfg.orig
+ConditionPathExists=|/boot/efi/EFI/BOOT/grub.cfg.orig
+ConditionPathExists=|/boot/efi/EFI/gravity/vmlinuz-recovery
+ConditionKernelCommandLine=!gravity.recovery
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gravity-remix-scripts/cleanup-recovery.sh
+
+[Install]
+WantedBy=multi-user.target

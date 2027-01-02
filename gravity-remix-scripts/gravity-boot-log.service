@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+
+[Unit]
+Description=Save bounded kernel boot log to the EFI System Partition
+After=local-fs.target boot-efi.mount
+ConditionPathIsMountPoint=/boot/efi
+
+[Service]
+Type=oneshot
+ExecStart=-/usr/libexec/gravity-remix-scripts/dump-boot-log.sh
+
+[Install]
+WantedBy=multi-user.target

@@ -8,7 +8,7 @@
 Name:           gravity-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        116.gravity%{?dist}
+Release:        117.gravity%{?dist}
 Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
@@ -187,6 +187,11 @@ grep -q 'gravity_firmware' && %{_sbindir}/gravity-fwupdate || :
 %ghost %config(noreplace) %{_sysconfdir}/udev/macsmc-battery.conf
 
 %changelog
+* Sat Jan 02 2027 Cody Ho <codyho@stanford.edu> - 20260915-117.gravity
+- Pin GravityLinux/scripts main (1e3706c): add dracut pre-pivot/emergency
+  hook to dump bounded Stage 2 (phram MTD) and initramfs dmesg logs to
+  EFI/gravity/logs/.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 20260915-116.gravity
 - Pin GravityLinux/scripts main (46afdbc): carry dangling /boot/dtb symlink
   handling, hostonly dracut-gravity inclusion, and gravity-diagnose updates

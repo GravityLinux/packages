@@ -1,0 +1,18 @@
+#!/usr/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+#
+# Restore the original GRUB config and clean up staged recovery boot files
+# when a kernel is installed or updated (e.g. after running `dnf upgrade`
+# from Gravity Linux Recovery).
+
+COMMAND="$1"
+
+case "${COMMAND}" in
+    add)
+        if [ -x /usr/libexec/gravity-remix-scripts/cleanup-recovery.sh ]; then
+            /usr/libexec/gravity-remix-scripts/cleanup-recovery.sh
+        fi
+        ;;
+esac
+
+exit 0

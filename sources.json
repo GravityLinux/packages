@@ -67,10 +67,10 @@
   "gravity-scripts": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/scripts.git",
-    "ref": "46afdbc434dc31c8fcd8694373e5020fb733532f",
+    "ref": "1e3706cdc86a59abe3c60c13736187d25ab20a45",
     "archive": "gravity-scripts-20260915.tar.gz",
     "root": "gravity-scripts-20260915",
-    "note": "main branch (46afdbc): Graviton rebrand (update-graviton with update-m1n1 compatibility, gravity-diagnose Graviton/P3S/T8132 checks, dangling /boot/dtb symlink handling, hostonly dracut-gravity inclusion), Centauri N1 and M5/M5 Pro firmware profiles, and macOS 27+ pbzm/LZRAVEN OTA decompression."
+    "note": "main branch (1e3706c): add dracut pre-pivot/emergency ESP boot-log dumper (stage2.log via phram MTD + dmesg-initrd.log with 32 MiB free-space guard), Graviton rebrand, Centauri N1 and M5/M5 Pro firmware profiles, and macOS 27+ pbzm/LZRAVEN OTA decompression."
   },
   "liblzraven": {
     "kind": "git",

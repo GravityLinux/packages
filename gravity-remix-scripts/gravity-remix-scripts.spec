@@ -1,7 +1,7 @@
 Name:           gravity-remix-scripts
 Vendor:         Gravity Linux
 Version:        20260915
-Release:        114.gravity%{?dist}
+Release:        115.gravity%{?dist}
 Summary:        Fedora-specific Gravity first-boot utilities
 License:        MIT
 URL:            https://github.com/GravityLinux/packages
@@ -31,14 +31,19 @@ Derived from Fedora Asahi Remix first-boot integration.
 %build
 
 %install
-install -Dpm0644 -t %{buildroot}%{_unitdir} gravity-extras-firstboot.service
+install -Dpm0644 -t %{buildroot}%{_unitdir} gravity-extras-firstboot.service gravity-recovery-cleanup.service gravity-boot-log.service gravity-boot-log-late.timer
+install -d %{buildroot}%{_unitdir}/multi-user.target.wants %{buildroot}%{_unitdir}/timers.target.wants
+ln -s ../gravity-recovery-cleanup.service %{buildroot}%{_unitdir}/multi-user.target.wants/gravity-recovery-cleanup.service
+ln -s ../gravity-boot-log.service %{buildroot}%{_unitdir}/multi-user.target.wants/gravity-boot-log.service
+ln -s ../gravity-boot-log-late.timer %{buildroot}%{_unitdir}/timers.target.wants/gravity-boot-log-late.timer
 install -Dpm0644 -t %{buildroot}%{_userunitdir} gravity-default-vrr.service
 install -d %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants %{buildroot}%{_userunitdir}/plasma-workspace.target.wants
 ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-login-wayland.target.wants/gravity-default-vrr.service
 ln -s ../gravity-default-vrr.service %{buildroot}%{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
 install -Dpm0644 -t %{buildroot}%{_udevrulesdir} 91-gravity-smc-restart.rules 92-gravity-usb-wakeup.rules
 install -Dpm0644 -t %{buildroot}%{_udevhwdbdir} 65-autosuspend-override-asahi.hwdb
-install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk set-default-vrr.sh usb-wakeup-enable
+install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name} install-extras.sh setup-swap.sh smc-restart-quirk set-default-vrr.sh usb-wakeup-enable cleanup-recovery.sh dump-boot-log.sh
+install -Dpm0755 -t %{buildroot}%{_kernel_install_dir} 99-gravity-recovery-cleanup.install
 install -Dpm0644 -t %{buildroot}%{_datadir}/%{name} gravity-enable-zswap.conf
 install -Dpm0644 -t %{buildroot}%{_tmpfilesdir} 60-gravity-mglru-min-ttl.conf
 install -Dpm0644 -t %{buildroot}%{_sysctldir} 90-gravity-power.conf
@@ -101,6 +106,12 @@ fi
 %license LICENSE
 %doc SLEEP-POLICY.md SWAP-POLICY.md
 %{_unitdir}/gravity-extras-firstboot.service
+%{_unitdir}/gravity-recovery-cleanup.service
+%{_unitdir}/gravity-boot-log.service
+%{_unitdir}/gravity-boot-log-late.timer
+%{_unitdir}/multi-user.target.wants/gravity-recovery-cleanup.service
+%{_unitdir}/multi-user.target.wants/gravity-boot-log.service
+%{_unitdir}/timers.target.wants/gravity-boot-log-late.timer
 %{_userunitdir}/gravity-default-vrr.service
 %{_userunitdir}/plasma-login-wayland.target.wants/gravity-default-vrr.service
 %{_userunitdir}/plasma-workspace.target.wants/gravity-default-vrr.service
@@ -108,6 +119,7 @@ fi
 %{_udevrulesdir}/92-gravity-usb-wakeup.rules
 %{_udevhwdbdir}/65-autosuspend-override-asahi.hwdb
 %{_libexecdir}/%{name}/
+%{_kernel_install_dir}/99-gravity-recovery-cleanup.install
 %{_datadir}/%{name}/
 %{_tmpfilesdir}/60-gravity-mglru-min-ttl.conf
 %{_sysctldir}/90-gravity-power.conf
@@ -115,6 +127,14 @@ fi
 %{_systemdusergeneratordir}/gravity-ecore-user-generator
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 20260915-115.gravity
+- Add gravity-recovery-cleanup.service and 99-gravity-recovery-cleanup.install
+  to restore EFI/{fedora,BOOT}/grub.cfg from grub.cfg.orig and remove staged
+  EFI/gravity recovery boot files on normal boot or kernel installation.
+- Add gravity-boot-log.service and gravity-boot-log-late.timer to save bounded
+  Graviton Stage 2 (phram MTD) and kernel dmesg snapshots to EFI/gravity/logs/
+  (with single-file rotation and a 32 MiB ESP free-space floor).
+
 * Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 20260915-114.gravity
 - Remove obsolete 90-gravity-usb4-sleep-inhibit.rules and
   gravity-usb4-sleep-inhibit@.service now that drivers/thunderbolt/apple.c
