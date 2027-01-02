@@ -1,4 +1,4 @@
-# x86_64 and i686 builds of the system Mesa's source (sources.json "mesa"),
+# x86_64 and i686 builds of the system Mesa's source (pinned in mesa.spec),
 # assembled into the two x86 trees that FEX uses on ARM64 Gravity systems.
 # Built in the fedora-44-x86_64 chroot only: the i686 libraries are built with
 # -m32 against Fedora's i686 packages, which the x86_64 repositories carry, so
@@ -35,7 +35,7 @@ Source2:        guestos-packages.txt
 Source3:        README.md
 ExclusiveArch:  x86_64
 AutoReqProv:    no
-# gravity-x86-mesa checks this against sources.json when it is pinned.
+# gravity-x86-mesa checks this against its pinned gravity_git_ref.
 Provides:       mesa-fex-guest(git-ref) = %{gravity_git_ref}
 
 # Build-machine tools (mesa_clc, vtn_bindgen2, asahi_clc, gravity_clc), as in mesa.spec.

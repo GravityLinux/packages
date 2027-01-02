@@ -3,17 +3,17 @@
 COPR project: `adevwithanidea/gravity`.
 Packaging repository: `https://github.com/GravityLinux/packages.git`.
 
-COPR clones the packaging repository and runs `.copr/Makefile` to prepare
-the SRPM on its own worker, then builds and signs the binary RPMs. There is
-no local SRPM upload in this workflow. `sources.json` pins separate source
-repositories; `downloads.lock.json` pins downloaded inputs.
+COPR clones the packaging repository and builds each package directly from its
+self-contained Fedora RPM `.spec` file using COPR's built-in `rpkg` SRPM
+method (Subdirectory = `PACKAGE`, Spec File = `PACKAGE.spec`). There is no
+custom build script, `sources.json`, or local SRPM upload in this workflow.
 
 ## First Git-backed build
 
 Publish the packaging commits and make the repository publicly readable over
-HTTPS. An unauthenticated `git ls-remote` must work. For packages with Git source
-recipes, also publish the pinned source commit at the URL in `sources.json`.
-Local source checkouts are not available on COPR workers.
+HTTPS. An unauthenticated `git ls-remote` must work. For packages pinned to an
+upstream GitHub commit in their `.spec` file, also publish that commit before
+triggering COPR.
 
 In the project's new-build form, choose the SCM/Git source type:
 
@@ -21,17 +21,17 @@ In the project's new-build form, choose the SCM/Git source type:
 | --- | --- |
 | Clone URL | `https://github.com/GravityLinux/packages.git` |
 | SCM type | `git` |
-| Committish | Full published packaging commit SHA |
-| Subdirectory | Leave empty |
-| Spec File | `gravity-repos/gravity-repos.spec` |
-| SRPM build method | `make_srpm` (shown as "make srpm" in some interfaces) |
+| Committish | `main` (or full published packaging commit SHA) |
+| Subdirectory | `gravity-repos` |
+| Spec File | `gravity-repos.spec` |
+| SRPM build method | `rpkg` |
 | Chroot | `fedora-44-aarch64` |
 
-For another package, change Spec File to `PACKAGE/PACKAGE.spec`. Do not use
-a raw spec URL: the shared builder needs the rest of this repository, including
-source pins, patches, configuration and the signing key.
+For another package, change Subdirectory to `PACKAGE` and Spec File to
+`PACKAGE.spec`.
 
-For the bootloader, use `gravity-bootloader/gravity-bootloader.spec`. Its source repository is
+For the bootloader, use Subdirectory `gravity-bootloader` and Spec File
+`gravity-bootloader.spec`. Its source repository is
 `https://github.com/GravityLinux/bootloader.git`. RPMs are named `gravity-bootloader`,
 `gravity-bootloader-stage1` and `gravity-bootloader-tools`; upstream binary names, Python module
 names and installed `/usr/lib64/m1n1` paths remain compatible with the boot chain.
@@ -69,10 +69,10 @@ Details, under Chroots, also tick `fedora-44-x86_64` and save. Leave the
 other settings as they are. `fedora-44-i386` is not needed: the i686 Mesa is
 built in the x86_64 chroot.
 
-| Package | Spec File | Chroot |
-| --- | --- | --- |
-| mesa-fex-guest | `mesa-fex-guest/mesa-fex-guest.spec` | `fedora-44-x86_64` only |
-| gravity-x86-mesa | `gravity-x86-mesa/gravity-x86-mesa.spec` | `fedora-44-aarch64` only |
+| Package | Subdirectory | Spec File | Chroot |
+| --- | --- | --- | --- |
+| mesa-fex-guest | `mesa-fex-guest` | `mesa-fex-guest.spec` | `fedora-44-x86_64` only |
+| gravity-x86-mesa | `gravity-x86-mesa` | `gravity-x86-mesa.spec` | `fedora-44-aarch64` only |
 
 Select only `fedora-44-aarch64` for every other package. (A build of
 mesa-fex-guest in `fedora-44-aarch64` is skipped: its spec is
@@ -80,21 +80,19 @@ mesa-fex-guest in `fedora-44-aarch64` is skipped: its spec is
 
 For each Mesa update:
 
-1. Build `mesa` (aarch64) and `mesa-fex-guest` (x86_64) from the packaging
-   commit that pins the new Mesa. They are independent.
-2. Once mesa-fex-guest has succeeded, run `make pin` in a Fedora checkout of
-   that commit and commit the changes to `sources.json` and
-   `downloads.lock.json`.
+1. Update `%global gravity_git_ref` (and Release) in `mesa/mesa.spec` and
+   `mesa-fex-guest/mesa-fex-guest.spec`, then build `mesa` (aarch64) and
+   `mesa-fex-guest` (x86_64). They are independent.
+2. Once `mesa-fex-guest` has succeeded, update `gravity_git_ref`,
+   `mesa_fex_copr_build`, `Version`, and `mesa_fex_release` in
+   `gravity-x86-mesa/gravity-x86-mesa.spec`.
 3. Build `gravity-x86-mesa` (aarch64) from that commit.
 4. Publish the three builds together: `gravity-x86-mesa` and
    `fex-guestos-mesa` require the matching `mesa-dri-drivers`.
 
-`make pin` reads the build list through COPR's public API (no login) and
-downloads the RPM from the build's result directory, or from the chroot's
-devel repository while the project's repositories are not yet regenerated.
-Keep the pinned build until gravity-x86-mesa has been built from it: COPR's
-automatic pruning only removes builds that a newer successful build of the
-same package has replaced.
+Keep the pinned `mesa-fex-guest` build until `gravity-x86-mesa` has been built
+from it: COPR's automatic pruning only removes builds that a newer successful
+build of the same package has replaced.
 
 ## Repeat builds and automation
 
@@ -113,7 +111,7 @@ All packages share one repository, so push-triggered builds can rebuild more
 than the changed package and do not provide dependency ordering. Start with
 explicit Git-backed submissions; add selective triggers and dependency-aware
 orchestration as a separate step. Changes to a driver repository alone do not
-change the release: update its pin in `sources.json` first.
+change the release: update its pinned commit in the package's `.spec` file first.
 
 Manual repository publication remains enabled on this project: a successful
 build is not automatically a published update for users. Publish metadata only
