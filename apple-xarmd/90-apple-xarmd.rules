@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Keep SEP Gigalocker anti-replay transport root-only and start apple-xarmd
+# automatically once the apple-sep-xarm RPMSG endpoint appears.
+ACTION=="add|change", SUBSYSTEM=="rpmsg", ATTR{name}=="apple-sep-xarm", MODE="0600", TAG+="systemd", ENV{SYSTEMD_WANTS}+="apple-xarmd.service"

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Unit]
+Description=Apple SEP Gigalocker (xarm) anti-replay storage daemon
+After=local-fs.target systemd-udev-settle.service
+ConditionPathExists=/sys/firmware/devicetree/base/chosen/apple,apfs-preboot-uuid
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/apple-xarmd
+Restart=on-failure
+RestartSec=2s
+
+# Sandboxing: xarmd only needs /dev/rpmsg* (apple-sep-xarm), raw NVMe ISC
+# O_DIRECT + NVME_IOCTL_IO_CMD (CAP_SYS_ADMIN), /sys/class/rpmsg, /sys/block,
+# and /sys/firmware/devicetree.
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+RestrictAddressFamilies=none
+NoNewPrivileges=true
+MemoryDenyWriteExecute=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=CAP_SYS_ADMIN
+DevicePolicy=closed
+DeviceAllow=char-rpmsg rw
+DeviceAllow=block-blkext rw

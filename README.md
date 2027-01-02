@@ -19,6 +19,8 @@
 | `gravity-logos` | Bootloader and desktop logos |
 | `gravity-audio` | Headphone/AOP mic UCM profiles and WirePlumber beamforming rules |
 | `beatdropd` | Internal speaker protection and acoustic DSP daemon |
+| `apple-xarmd` | Apple SEP Gigalocker (`xarm`) anti-replay storage daemon |
+| `libfprint` | Fingerprint library with Apple Silicon Touch ID (`apple_mesa`) driver, `fprintd` drop-in, and SELinux module |
 | `liblzraven` | Apple firmware decompression library |
 | `avd-fw` | Apple Video Decoder firmware extraction/packaging helpers |
 | `asahi-va-driver` | VA-API hardware video decode driver |

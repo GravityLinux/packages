@@ -1,0 +1,8 @@
+; SPDX-License-Identifier: GPL-2.0-or-later
+; Allow Fedora's confined fprintd_t domain to access Apple Silicon Touch ID
+; spidev and SEP rpmsg character devices, and read-only Apple_APFS_ISC FDR
+; calibration from the internal NVMe block device.
+(optional gravity_apple_mesa_fprintd
+    (allow fprintd_t device_t (chr_file (getattr ioctl open read write)))
+    (allow fprintd_t fixed_disk_device_t (blk_file (getattr open read)))
+)

@@ -4,7 +4,7 @@
 Name:           gravity-platform-metapackage
 Vendor:         Gravity Linux
 Version:        0
-Release:        121.gravity%{?dist}
+Release:        122.gravity%{?dist}
 Summary:        Metapackage declaring Asahi platform dependencies
 Group:          Metapackages
 License:        MIT
@@ -50,6 +50,8 @@ Requires:       dracut-gravity >= 20260915-107
 Requires:       update-graviton >= 20260915-107
 Requires:       gravity-remix-scripts >= 20260915-111
 Requires:       avd-fw
+Requires:       apple-xarmd
+Requires:       (libfprint(apple-mesa) if libfprint)
 # kernel(p3s) is provided by kernel-16k from 7.3.0-514.gravity on: the one
 # Gravity kernel for every supported board (one config, all device trees).
 # Requiring the kernel-16k name would accept the 7.1.13 kernel, which has no
@@ -190,6 +192,8 @@ Requires:       grub2-tools-minimal
 Requires:       grub2-tools
 Recommends:     gravity-battery
 Recommends:     mesa-libOpenCL
+Recommends:     fprintd
+Recommends:     fprintd-pam
 # x86 programs out of the box: FEX with 4K pages on P3S kernels (gravity-x86,
 # formerly p3s-fex-4k). It pulls fex-emu, which in turn pulls the -fex
 # subpackage.
@@ -271,6 +275,10 @@ install -Dpm0755 -t %{buildroot}%{_libexecdir}/%{name}-desktop %SOURCE1
 install -Dpm0644 -t %{buildroot}%{_datadir}/drirc.d %SOURCE2
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 0-122.gravity
+- core: require apple-xarmd and prefer Gravity's apple_mesa-enabled libfprint.
+- desktop: recommend fprintd and fprintd-pam for Touch ID support.
+
 * Wed Dec 23 2026 Cody Ho <codyho@cs.stanford.edu> - 0-121.gravity
 - Require update-graviton for Graviton rebrand.
 
