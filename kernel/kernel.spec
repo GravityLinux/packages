@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 552
+%global gravity_release 553
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,16 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-553.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-553 @ 22b21ad2d5c7:
+  - bits/7.3.9/085-centauri (178ce1bf0ca8): allow cfg80211 re-association
+    (roaming) while associated when sme->prev_bssid is set, avoiding the
+    5-minute disconnect/regdom-reset loop on 2.4 -> 5 GHz roams.
+  - bits/7.3.9/210-gpu (433cff8208c3): dump culprit UAT fault info and
+    flight state immediately on RxReport::Timeout, and evaluate
+    allow_err_log() once per handle_timeout() batch so all active jobs in
+    a timeout event are logged.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-552.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-552 @ daaf21d2cd8f:
   - bits/7.3.9/170-atc (55d2b5a82003): allow RBR (1.62 Gbps) DP link rate on

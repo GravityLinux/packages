@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "daaf21d2cd8f638ee1ad779de5a7712e9b64d56f",
+    "ref": "22b21ad2d5c7a5a30ed7d623b54d6896b46d5c03",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-552.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-552 (daaf21d2cd8f): allow RBR (1.62 Gbps) DP link rate on T8130/T8140 (55d2b5a82003), allow RBR in neo_max_link_rate, and extend 2-lane Type-C replug guard to all dcp_typec_managed() ports (035e5050307e) on top of 7.3.9-551."
+    "note": "Release 7.3.9-553.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-553 (22b21ad2d5c7): allow Centauri cfg80211 roaming while associated (178ce1bf0ca8) and dump Gravity GPU culprit flight state on RxReport::Timeout + log all active jobs per timeout batch (433cff8208c3) on top of 7.3.9-552."
   },
   "mesa": {
     "kind": "git",
