@@ -11,26 +11,5 @@
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
     "note": "Release 7.3.9-553.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-553 (22b21ad2d5c7): allow Centauri cfg80211 roaming while associated (178ce1bf0ca8) and dump Gravity GPU culprit flight state on RxReport::Timeout + log all active jobs per timeout batch (433cff8208c3) on top of 7.3.9-552."
-  },
-  "mesa": {
-    "kind": "git",
-    "url": "https://github.com/GravityLinux/mesa.git",
-    "ref": "997e7ee7894983cdfb109f0d024f4940d0f5fd2f",
-    "archive": "mesa-26.3.0-devel.tar.xz",
-    "root": "mesa-26.3.0-devel",
-    "note": "Mesa 26.3.0-devel with the standalone gravity Vulkan driver (Apple M4/M4 Pro/M4 Max) alongside asahi GL/Vulkan: 16-bit RA completion, Apple9 Vulkan ray tracing, memory-budget accounting, line endpoint coverage fix, and compiler/queue cleanup."
-  },
-  "mesa-fex-guest": {
-    "kind": "git",
-    "source": "mesa",
-    "note": "x86_64 and i686 builds of the mesa entry's source, built in the fedora-44-x86_64 chroot only."
-  },
-  "gravity-x86-mesa": {
-    "kind": "rpm",
-    "copr_package": "mesa-fex-guest",
-    "copr_chroot": "fedora-44-x86_64",
-    "rpm": "https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/11482371-mesa-fex-guest/mesa-fex-guest-26.3.0~devel-115.gravity.1.fc44.x86_64.rpm",
-    "ref": "997e7ee7894983cdfb109f0d024f4940d0f5fd2f",
-    "note": "Repacks the x86 trees of the mesa-fex-guest RPM that COPR built from the current mesa pin (gravity-x86-mesa and fex-guestos-mesa). After that build succeeds, `make pin` records its URL here and its hash in downloads.lock.json."
   }
 }

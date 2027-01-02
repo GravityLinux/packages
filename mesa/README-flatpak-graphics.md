@@ -89,7 +89,7 @@ When deliberately updating the toolchain, review the public SDK commits,
 export with this script, review the archive hash and update both lock files:
 
 ```sh
-python3 gravity-flatpak-graphics/export-sdk.py --output /var/tmp/sdk.tar.gz
+python3 mesa/gravity-flatpak-export-sdk.py --output /var/tmp/sdk.tar.gz
 gzip -dc /var/tmp/sdk.tar.gz | sha256sum
 ```
 

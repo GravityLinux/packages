@@ -1,8 +1,7 @@
 # COPR SCM:
 # - Self-contained packages can use COPR's built-in "rpkg" method directly
 #   (Subdirectory = PACKAGE, Spec File = PACKAGE.spec) with no Makefile needed.
-# - Packages listed in sources.json (kernel, mesa, mesa-fex-guest, gravity-x86-mesa)
-#   use make_srpm with Spec File = PACKAGE/PACKAGE.spec.
+# - Packages listed in sources.json (kernel) use make_srpm with Spec File = PACKAGE/PACKAGE.spec.
 # - If make_srpm is still configured in COPR for a self-contained package, fall
 #   back to standard spectool + rpmbuild -bs so builds keep working seamlessly.
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)

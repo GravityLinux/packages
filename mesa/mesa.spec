@@ -90,6 +90,8 @@
 %global __brp_strip_comment_note %{nil}
 %endif
 
+%global gravity_git_ref 997e7ee7894983cdfb109f0d024f4940d0f5fd2f
+
 Name:           mesa
 Vendor:         Gravity Linux
 Summary:        Mesa graphics libraries
@@ -103,7 +105,7 @@ URL:            https://mesa3d.org
 # The "ver" variable contains the version in the second format.
 %global ver %{gsub %version ~ -}
 
-Source0:        mesa-%{ver}.tar.xz
+Source0:        https://github.com/GravityLinux/mesa/archive/%{gravity_git_ref}/mesa-%{gravity_git_ref}.tar.gz
 # src/gallium/auxiliary/postprocess/pp_mlaa* have an ... interestingly worded license.
 # Source1 contains email correspondence clarifying the license terms.
 # Fedora opts to ignore the optional part of clause 2 and treat that code as 2 clause BSD.
@@ -427,7 +429,7 @@ Explicit software GL requests use llvmpipe with the pinned SDK's shared LLVM.
 %endif
 
 %prep
-%autosetup -n %{name}-%{ver} -p1
+%autosetup -n %{name}-%{gravity_git_ref} -p1
 cp %{SOURCE1} docs/
 
 %ifarch aarch64
@@ -524,7 +526,6 @@ python3 flatpak/export-sdk.py --output "$PWD/flatpak/gravity-flatpak-sdk-25.08-a
 export RUSTFLAGS="%build_rustflags"
 # The release tarball has no .git, so Mesa's version string would lack the
 # "(git-xxxxxxxxxx)" suffix that identifies the pinned source in bug reports.
-# tools/package.py defines gravity_git_ref from sources.json.
 %{?gravity_git_ref:export MESA_GIT_SHA1_OVERRIDE=%{gravity_git_ref}}
 
 %if 0%{?with_nvk}

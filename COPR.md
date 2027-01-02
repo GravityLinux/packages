@@ -46,7 +46,7 @@ Flatpak compiler SDK; its compiler sandbox is disconnected from the network.
 Other binary builds can keep networking disabled. The Mesa SRPM builds
 `gravity-flatpak-graphics` alongside the host drivers from the same source;
 there is no separate graphics payload build or upload. See
-`gravity-flatpak-graphics/README.md`.
+`mesa/README-flatpak-graphics.md`.
 
 ## Release build order
 
