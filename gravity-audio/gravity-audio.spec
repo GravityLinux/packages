@@ -1,6 +1,6 @@
 Name:           gravity-audio
 Version:        1
-Release:        13.gravity%{?dist}
+Release:        14.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
 # UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause) or GPL-2.0-or-later;
@@ -111,6 +111,12 @@ install -Dpm0644 mic-aop-2ch.json %{buildroot}%{_datadir}/gravity-audio/mic-aop-
 %{_datadir}/gravity-audio/
 
 %changelog
+* Sat Jan 02 2027 Cody Ho <codyho@stanford.edu> - 1-14.gravity
+- Normalize AOPHeadphones volume scaling: park CS42L84 Jack DAC at 232
+  (-12 dB) in BootSequence and EnableSequence instead of exposing the
+  hardware mixer (+12 dB max at 100%) to PipeWire, and force soft-mixer
+  in WirePlumber so 0-100% scales smoothly up to -12 dB.
+
 * Sat Jan 02 2027 Cody Ho <codyho@stanford.edu> - 1-13.gravity
 - Add generic ALSA UCM2 profile for AOPHeadphones (CS42L84 3.5mm headphone
   jack across M4/M4 Pro/M4 Max/M5 Pro Macs including Mac mini J773g),
