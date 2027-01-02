@@ -1,11 +1,11 @@
 Name:           gravity-audio
 Version:        1
-Release:        12.gravity%{?dist}
+Release:        13.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
-# UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause); WirePlumber rules and
-# microphone filter graphs follow asahi-audio (MIT).
-License:        MIT AND BSD-3-Clause
+# UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause) or GPL-2.0-or-later;
+# WirePlumber rules and microphone filter graphs follow asahi-audio (MIT).
+License:        MIT AND BSD-3-Clause AND GPL-2.0-or-later
 URL:            https://github.com/GravityLinux
 Source0:        LICENSE
 Source1:        LICENSE.alsa-ucm-conf-asahi
@@ -29,6 +29,8 @@ Source25:       macaudio-j715-HiFi.conf
 Source26:       macaudio-j715-Headphones.conf
 Source27:       mic-aop-3ch.json
 Source28:       mic-aop-2ch.json
+Source29:       aop_headphones.conf
+Source30:       aop_headphones-HiFi.conf
 
 BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
@@ -82,6 +84,8 @@ install -Dpm0644 macaudio-j604-Headphones.conf $ucm/macaudio/j604/Headphones.con
 install -Dpm0644 aop_audio-j604.conf "$ucm/aop_audio/MacBook Pro J604 High-Power Audio Interface.conf"
 install -Dpm0644 aop_audio-j614.conf "$ucm/aop_audio/MacBook Pro J614 High-Power Audio Interface.conf"
 install -Dpm0644 aop_audio-j616.conf "$ucm/aop_audio/MacBook Pro J616 High-Power Audio Interface.conf"
+install -Dpm0644 aop_headphones.conf "$ucm/AOPHeadphones/AOPHeadphones.conf"
+install -Dpm0644 aop_headphones-HiFi.conf "$ucm/AOPHeadphones/HiFi.conf"
 install -Dpm0644 wireplumber-gravity-audio.conf %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/99-gravity-audio.conf
 install -Dpm0644 mic-air.json %{buildroot}%{_datadir}/gravity-audio/mic-air.json
 install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
@@ -102,10 +106,17 @@ install -Dpm0644 mic-aop-2ch.json %{buildroot}%{_datadir}/gravity-audio/mic-aop-
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J604 High-Power Audio Interface.conf"
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J614 High-Power Audio Interface.conf"
 "%{_datadir}/alsa/ucm2/conf.d/aop_audio/MacBook Pro J616 High-Power Audio Interface.conf"
+%{_datadir}/alsa/ucm2/conf.d/AOPHeadphones/
 %{_datadir}/wireplumber/wireplumber.conf.d/99-gravity-audio.conf
 %{_datadir}/gravity-audio/
 
 %changelog
+* Sat Jan 02 2027 Cody Ho <codyho@stanford.edu> - 1-13.gravity
+- Add generic ALSA UCM2 profile for AOPHeadphones (CS42L84 3.5mm headphone
+  jack across M4/M4 Pro/M4 Max/M5 Pro Macs including Mac mini J773g),
+  mapping PipeWire volume control to Jack DAC and initializing BootSequence
+  to -8 dB (240) with ASP RX CH1/CH2 routing.
+
 * Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 1-12.gravity
 - WirePlumber: match raw AppleAOPMic capture devices (M5 Air J813/J815 3ch
   and MacBook Neo J700 2ch) and apply +40 dB mono gain + 120 Hz HPF filters
