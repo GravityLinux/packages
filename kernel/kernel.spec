@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 555
+%global gravity_release 556
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,13 @@ fi\
 #
 #
 %changelog
+* Sat Jan 02 2027 Cody Ho <codyho@stanford.edu> - 7.3.9-556.gravity
+- Pin integration/apple-silicon-7.3.9-20270102-556 @ c1e30b51a893:
+  - bits/7.3.9/200-dcp (6ebf7b0388f3): fix M5 27.3 D111/D112 backlight/NVRAM
+    callback swap and add D004/D005/D007/D008 callbacks in CB_M5_V27_3.
+- Enable CONFIG_MTD_PHRAM=m in gravity.config to expose graviton_stage2.log
+  and adt reserved-memory nodes via /dev/mtd*.
+
 * Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 7.3.9-555.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-555 @ 461a2da72e44:
   - bits/7.3.9/210-gpu (dfc10a0527fb): disable G17P first-opening quirks

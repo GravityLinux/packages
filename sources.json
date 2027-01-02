@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "461a2da72e44529836a46ddac2f9f6a4e5c13f54",
+    "ref": "c1e30b51a893ae03a606545da9a291e50c6b0630",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-555.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-555 (461a2da72e44): disable G17P first-opening quirks on M5 (G17G) to fix intermittent peer0 firmware fault/timeout hangs under mixed compute+render workloads (dfc10a0527fb) on top of 7.3.9-554."
+    "note": "Release 7.3.9-556.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270102-556 (c1e30b51a893): fix M5 27.3 D111/D112 backlight/NVRAM callback swap and add D004/D005/D007/D008 callbacks (6ebf7b0388f3), plus CONFIG_MTD_PHRAM=m in gravity.config on top of 7.3.9-555."
   },
   "mesa": {
     "kind": "git",
