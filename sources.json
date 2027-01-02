@@ -2,7 +2,7 @@
   "kernel": {
     "kind": "git",
     "url": "https://github.com/GravityLinux/linux.git",
-    "ref": "22b21ad2d5c7a5a30ed7d623b54d6896b46d5c03",
+    "ref": "0ac122558ae31a3ff6d73236f3f95be585e3f6ac",
     "archive": "gravity-m4.patch",
     "base_ref": "d88db0afbbce4f1e9d73fcd16ec4ed872b6a5bc5",
     "root": "linux-7.3.9",
@@ -10,7 +10,7 @@
       "url": "https://kojipkgs.fedoraproject.org/packages/kernel/7.3.9/200.fc44/src/kernel-7.3.9-200.fc44.src.rpm",
       "sha256": "e2a09b1136c7428542e02f8f6177dc3dc4969ad27ad2efe220b274ef43b94199"
     },
-    "note": "Release 7.3.9-553.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-553 (22b21ad2d5c7): allow Centauri cfg80211 roaming while associated (178ce1bf0ca8) and dump Gravity GPU culprit flight state on RxReport::Timeout + log all active jobs per timeout batch (433cff8208c3) on top of 7.3.9-552."
+    "note": "Release 7.3.9-554.gravity: Fedora's kernel-7.3.9-200.fc44 packaging and configuration on the Linux 7.3.9 tarball, plus gravity-m4.patch (v7.3.9..ref) from integration/apple-silicon-7.3.9-20270101-554 (0ac122558ae3): macsmc-input power button hold + laptop screenlock (deaba9d4c576) and T8142 (M5) ISP factory LSC setfile preparation (cad037659da2) on top of 7.3.9-553."
   },
   "mesa": {
     "kind": "git",

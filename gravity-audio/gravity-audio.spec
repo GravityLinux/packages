@@ -1,6 +1,6 @@
 Name:           gravity-audio
 Version:        1
-Release:        11.gravity%{?dist}
+Release:        12.gravity%{?dist}
 Vendor:         Gravity Linux
 Summary:        Headphone UCM and AOP microphone DSP profiles for Apple Silicon Macs
 # UCM files follow alsa-ucm-conf-asahi (BSD-3-Clause); WirePlumber rules and
@@ -27,6 +27,8 @@ Source23:       mic-mbp.json
 Source24:       macaudio-j715.conf
 Source25:       macaudio-j715-HiFi.conf
 Source26:       macaudio-j715-Headphones.conf
+Source27:       mic-aop-3ch.json
+Source28:       mic-aop-2ch.json
 
 BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
@@ -83,6 +85,8 @@ install -Dpm0644 aop_audio-j616.conf "$ucm/aop_audio/MacBook Pro J616 High-Power
 install -Dpm0644 wireplumber-gravity-audio.conf %{buildroot}%{_datadir}/wireplumber/wireplumber.conf.d/99-gravity-audio.conf
 install -Dpm0644 mic-air.json %{buildroot}%{_datadir}/gravity-audio/mic-air.json
 install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
+install -Dpm0644 mic-aop-3ch.json %{buildroot}%{_datadir}/gravity-audio/mic-aop-3ch.json
+install -Dpm0644 mic-aop-2ch.json %{buildroot}%{_datadir}/gravity-audio/mic-aop-2ch.json
 
 %files
 %license LICENSE LICENSE.alsa-ucm-conf-asahi
@@ -102,6 +106,11 @@ install -Dpm0644 mic-mbp.json %{buildroot}%{_datadir}/gravity-audio/mic-mbp.json
 %{_datadir}/gravity-audio/
 
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 1-12.gravity
+- WirePlumber: match raw AppleAOPMic capture devices (M5 Air J813/J815 3ch
+  and MacBook Neo J700 2ch) and apply +40 dB mono gain + 120 Hz HPF filters
+  (mic-aop-3ch.json, mic-aop-2ch.json), hiding RawMics.
+
 * Sun Dec 06 2026 Cody Ho <codyho@cs.stanford.edu> - 1-11.gravity
 - Obsolete and conflict with Fedora asahi-audio (< 10) so plain dnf update
   migrates cleanly to gravity-audio + beatdropd without --allowerasing.

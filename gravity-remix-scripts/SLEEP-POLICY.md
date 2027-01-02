@@ -16,18 +16,6 @@ hubs) and USB HID devices (mice, keyboards, wireless receivers) so peripherals
 can wake the machine from `s2idle`. Laptops omit `wakeup-source` on `dwc3` and
 are unaffected.
 
-## USB4 links (temporary)
-
-The kernel's Apple USB4 driver refuses system sleep while a USB4 or
-Thunderbolt link is up. Each refused attempt still freezes and thaws
-userspace and drops Wi-Fi, and the desktop retries while the lid stays
-closed. Until the driver suspends with a link up,
-`90-gravity-usb4-sleep-inhibit.rules` starts
-`gravity-usb4-sleep-inhibit@.service` for each USB4 domain, which holds a
-logind `sleep:handle-lid-switch` block while the link exists. With a USB4
-device attached and the lid closed, the machine stays awake with the panel off;
-after unplugging, close the lid again to sleep.
-
 ## Overrides
 
 - Block sleep on a machine: `systemctl mask suspend.target`.
@@ -39,4 +27,7 @@ Releases 101 to 105 blocked sleep on every machine with vendor files under
 which allowed sleep only on `apple,j713` with a `cpuidle` `s2idle` hook and
 masked the sleep targets everywhere else. Release 112 removes
 `gravity-sleep-generator` so all boards follow systemd defaults as s2idle
-support rolls out across platforms.
+support rolls out across platforms. Release 114 removes the temporary
+`90-gravity-usb4-sleep-inhibit.rules` / `gravity-usb4-sleep-inhibit@.service`
+workaround now that `drivers/thunderbolt/apple.c` keeps USB4 links up across
+`s2idle`.

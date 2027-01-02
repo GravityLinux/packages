@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 553
+%global gravity_release 554
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,13 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 7.3.9-554.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-554 @ 0ac122558ae3:
+  - bits/7.3.9/110-smc (deaba9d4c576): require 1500 ms hold for KEY_POWER in
+    macsmc-input and emit KEY_SCREENLOCK on short laptop taps.
+  - bits/7.3.9/190-isp (cad037659da2): enable factory LSC preparation for
+    T8142 (M5) module tuning setfiles, fixing M5 webcam VIDIOC_STREAMON abort.
+
 * Fri Jan 01 2027 Cody Ho <codyho@cs.stanford.edu> - 7.3.9-553.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-553 @ 22b21ad2d5c7:
   - bits/7.3.9/085-centauri (178ce1bf0ca8): allow cfg80211 re-association
