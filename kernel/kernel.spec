@@ -173,7 +173,7 @@ Summary: The Linux kernel
 %define specversion 7.3.9
 %define patchversion 7.3
 # Gravity release number: the one place to bump it (changelog aside).
-%global gravity_release 554
+%global gravity_release 555
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -4883,6 +4883,13 @@ fi\
 #
 #
 %changelog
+* Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 7.3.9-555.gravity
+- Pin integration/apple-silicon-7.3.9-20270101-555 @ 461a2da72e44:
+  - bits/7.3.9/210-gpu (dfc10a0527fb): disable G17P first-opening quirks
+    (render_uses_global_ordinal: false) on M5 (G17G), fixing intermittent
+    peer0 firmware fault/timeout hangs on render lane 0 under mixed
+    compute + render workloads.
+
 * Fri Jan 01 2027 Cody Ho <codyho@stanford.edu> - 7.3.9-554.gravity
 - Pin integration/apple-silicon-7.3.9-20270101-554 @ 0ac122558ae3:
   - bits/7.3.9/110-smc (deaba9d4c576): require 1500 ms hold for KEY_POWER in
