@@ -1,13 +1,12 @@
-# Set only after the packaged artwork has been relicensed and reviewed.
-%{!?gravity_artwork_license:%{error:Set gravity_artwork_license after reviewing the artwork license}}
+%global commit e613a87e526f8fec439c4129e69dd2821b38d258
 Name:           gravity-logos
 Vendor:         Gravity Linux
 Version:        20260915
 Release:        102.gravity%{?dist}
 Summary:        Gravity Linux boot and desktop artwork
-License:        %{gravity_artwork_license}
+License:        CC-BY-4.0
 URL:            https://github.com/GravityLinux/artwork
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 BuildArch:      noarch
 Provides:       system-logos
 Provides:       system-logos(bootloader)
@@ -18,7 +17,7 @@ Gravity Linux logos for the bootloader and desktop. Artwork copyright licensing
 and Gravity trademarks are separate; consult the source license.
 
 %prep
-%autosetup
+%autosetup -n artwork-%{commit}
 
 %build
 

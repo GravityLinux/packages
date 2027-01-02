@@ -1,3 +1,4 @@
+%global commit 8ab345fcfbba23a64acda047004285ce296ac3ee
 %global debug_package %{nil}
 %global upstream_name graviton
 %global buildflags RELEASE=1 LOGO=gravity
@@ -29,8 +30,8 @@ Summary:        Bootloader and experimentation playground for Apple Silicon
 # LICENSE.dependencies contains a full license breakdown of the rust dependencies
 License:        GPL-2.0-or-later AND GPL-2.0-only AND MIT AND CC0-1.0 AND OFL-1.1-RFN AND Zlib AND (BSD-2-Clause OR GPL-2.0-or-later) AND (BSD-3-Clause OR GPL-2.0-or-later) AND MIT AND (MIT OR Apache-2.0) AND CC-BY-4.0
 URL:            https://github.com/GravityLinux/bootloader
-Source0:        %{name}-%{srcversion}.tar.gz
-Source:         https://github.com/rafalh/rust-fatfs/archive/%{fatfs_commit}/rust-fatfs-%{fatfs_commit}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+Source1:        https://github.com/rafalh/rust-fatfs/archive/%{fatfs_commit}/rust-fatfs-%{fatfs_commit}.tar.gz
 # * Vendor git dependency rust-fatfs and ensure its dependencies are
 #   included as well.
 Patch:          m1n1-1.6.1-rust-deps.patch
@@ -115,7 +116,7 @@ Requires:       systemd-udev
 This package contains various developer tools for Graviton.
 
 %prep
-%autosetup -N -n %{name}-%{srcversion}
+%autosetup -N -n bootloader-%{commit}
 mkdir -p rust/vendor/rust-fatfs
 tar -xf %{SOURCE1} -C rust/vendor/rust-fatfs --strip-components 1
 %autopatch -p1

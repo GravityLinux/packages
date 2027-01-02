@@ -1,3 +1,4 @@
+%global commit 46afdbc434dc31c8fcd8694373e5020fb733532f
 %global pypi_name gravity_firmware
 %if 0%{?__isa_bits} == 32
 %global libsymbolsuffix %{nil}
@@ -13,8 +14,8 @@ Summary:        Miscellaneous admin scripts for Gravity Linux
 
 License:        MIT AND GPL-2.0-or-later
 URL:            https://github.com/GravityLinux/scripts
-Source0:        %{name}-%{version}.tar.gz
-Source:         update-graviton.sysconfig
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
+Source1:        update-graviton.sysconfig
 Source2:        15-update-graviton.install
 
 BuildArch:      noarch
@@ -108,7 +109,7 @@ Gravity Linux battery charge control scripts restore charge_control_end_threshol
 on system start.
 
 %prep
-%autosetup -p1
+%autosetup -n scripts-%{commit} -p1
 # Use Fedora's ASN.1 library, as in the previous firmware-tool package.
 rm %{pypi_name}/asn1.py
 

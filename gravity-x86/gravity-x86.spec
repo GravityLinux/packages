@@ -4,7 +4,14 @@ Release:        2.gravity%{?dist}
 Summary:        Run x86 programs through FEX with 4K pages on P3S kernels
 License:        MIT
 URL:            https://github.com/GravityLinux
-Source0:        %{name}-%{version}.tar.gz
+Source0:        LICENSE
+Source1:        README.md
+Source2:        Makefile
+Source3:        fex-4k.c
+Source4:        Config.json
+Source5:        gravity-x86-rootfs.service
+Source6:        zzz-gravity-x86-x86.conf
+Source7:        zzz-gravity-x86-x86_64.conf
 ExclusiveArch:  aarch64
 
 BuildRequires:  gcc
@@ -41,7 +48,8 @@ gravity-x86-mesa mounted over it. On kernels without P3S, x86 programs go
 to binfmt-dispatcher as before.
 
 %prep
-%autosetup
+%setup -c -T
+cp -p %{SOURCE0} %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} %{SOURCE5} %{SOURCE6} %{SOURCE7} .
 
 %build
 %make_build CC="%{__cc}" CFLAGS="%{build_cflags}" LDFLAGS="%{build_ldflags}"
