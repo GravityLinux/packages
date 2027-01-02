@@ -1,4 +1,4 @@
-# x86_64 and i686 builds of the system Mesa's source (sources.json "mesa"),
+# x86_64 and i686 builds of the system Mesa's source (pinned in mesa.spec),
 # assembled into the two x86 trees that FEX uses on ARM64 Gravity systems.
 # Built in the fedora-44-x86_64 chroot only: the i686 libraries are built with
 # -m32 against Fedora's i686 packages, which the x86_64 repositories carry, so
@@ -7,11 +7,9 @@
 # repacks this RPM's trees as noarch packages; nothing here is installed on
 # ARM64 systems directly.
 #
-# tools/package.py defines gravity_source_version and gravity_source_release
-# from mesa.spec and gravity_git_ref from sources.json, so a Mesa update needs
-# no edit here. Bump the number after gravity_source_release for packaging
-# changes and for rebuilds that pick up Fedora updates of the guestos
-# libraries.
+# Bump the final number in Release for packaging changes and for rebuilds that
+# pick up Fedora updates of the guestos libraries.
+%global gravity_git_ref 997e7ee7894983cdfb109f0d024f4940d0f5fd2f
 %global debug_package %{nil}
 %global _build_id_links none
 # The trees keep Fedora's x86 libraries byte for byte: no stripping or other
@@ -24,21 +22,20 @@
 %global rev10 %{lua:print(string.sub(rpm.expand("%{gravity_git_ref}"), 1, 10))}
 
 Name:           mesa-fex-guest
-Version:        %{gravity_source_version}
-Release:        %{gravity_source_release}.1%{?dist}
-%global ver %{gsub %version ~ -}
+Version:        26.3.0~devel
+Release:        115.gravity.1%{?dist}
 Summary:        x86 Apple GPU Mesa trees for FEX on ARM64 Gravity systems
 # Mesa is MIT; the guestos tree also holds the Fedora packages listed in
 # guestos-packages.txt (license texts in its usr/share/licenses).
 License:        MIT AND LGPL-2.1-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1 AND GPL-3.0-or-later AND GPL-2.0-only AND Apache-2.0 AND BSD-3-Clause AND Zlib
 URL:            https://github.com/GravityLinux/mesa
-Source0:        mesa-%{ver}.tar.xz
+Source0:        https://github.com/GravityLinux/mesa/archive/%{gravity_git_ref}/mesa-%{gravity_git_ref}.tar.gz
 Source1:        assemble.py
 Source2:        guestos-packages.txt
 Source3:        README.md
 ExclusiveArch:  x86_64
 AutoReqProv:    no
-# gravity-x86-mesa checks this against sources.json when it is pinned.
+# gravity-x86-mesa checks this against its pinned gravity_git_ref.
 Provides:       mesa-fex-guest(git-ref) = %{gravity_git_ref}
 
 # Build-machine tools (mesa_clc, vtn_bindgen2, asahi_clc, gravity_clc), as in mesa.spec.
@@ -92,7 +89,7 @@ sed 's/#.*//' %{SOURCE2} | while read -r name arches; do
 done
 
 %prep
-%autosetup -n mesa-%{ver}
+%autosetup -n mesa-%{gravity_git_ref}
 cp %{SOURCE3} .
 
 %build

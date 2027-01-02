@@ -1,3 +1,4 @@
+%global commit f872eb0b1ba3c6ee429a5cbe2973b90be13d049f
 %bcond check 1
 
 Name:           beatdropd
@@ -8,7 +9,7 @@ Summary:        Unified speaker safety and acoustic DSP daemon for Apple Silicon
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/GravityLinux/beatdropd
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 ExclusiveArch:  aarch64
 
@@ -34,7 +35,7 @@ compiled locally by gravity-beatdrop-extract; no Apple tuning blobs are
 distributed in this package.
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -n beatdropd-%{commit} -p1
 %cargo_prep
 
 %generate_buildrequires

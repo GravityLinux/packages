@@ -1,3 +1,4 @@
+%global commit 09e88568aebbb04c75a3ccb60e6e2ee41765da5e
 %global debug_package %{nil}
 %bcond patent_codecs 1
 
@@ -9,7 +10,7 @@ Summary:        Open-source firmware for the Apple Video Decoder (AVD)
 
 License:        MIT
 URL:            https://github.com/sofus13/avd-fw
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 Patch0:         0001-avd-cm3-keep-vector-table-first-and-lld-compat.patch
 
 BuildArch:      noarch
@@ -26,7 +27,7 @@ block on Apple Silicon Macs (M1-M5 and A18 Pro / MacBook Neo), enabling
 stateless V4L2 hardware video decoding via the apple-avd kernel driver.
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -n avd-fw-%{commit} -p1
 # Provide a deterministic version string when building from a git archive tarball.
 sed -i 's|version: run_command.*|version: '\''09e8856'\'',|' meson.build
 

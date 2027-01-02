@@ -1,3 +1,4 @@
+%global commit 60e1558f1585ebc9519843cb753e957a7cbb1373
 Name:           asahi-va-driver
 Vendor:         Gravity Linux
 Version:        2.0
@@ -6,7 +7,7 @@ Summary:        VA-API backend driver for Apple Silicon V4L2 stateless video dec
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/AsahiLinux/asahi-va-driver
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 ExclusiveArch:  aarch64
 
@@ -27,7 +28,7 @@ Request API exposed by the Apple Video Decoder (AVD) kernel driver, enabling
 hardware H.264, HEVC, VP9, and AV1 video decoding on Apple Silicon.
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -n asahi-va-driver-%{commit} -p1
 
 %build
 %meson

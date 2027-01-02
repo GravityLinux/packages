@@ -1,3 +1,4 @@
+%global commit 37eef0fa439e41f822bee97f359d652f5dbc4a7a
 %bcond check 1
 
 Name:           liblzraven
@@ -8,7 +9,7 @@ Summary:        Clean-room Rust library and CLI for Apple LZRAVEN (0xD05) and pb
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/GravityLinux/liblzraven-rs
-Source0:        %{name}-%{version}.tar.gz
+Source0:        %{url}/archive/%{commit}/%{name}-%{commit}.tar.gz
 
 ExclusiveArch:  aarch64 x86_64
 
@@ -29,7 +30,7 @@ Development headers, unversioned shared library symlink, and pkg-config
 metadata for building C/C++ programs against %{name}.
 
 %prep
-%autosetup -n %{name}-%{version} -p1
+%autosetup -n liblzraven-rs-%{commit} -p1
 %cargo_prep
 
 %generate_buildrequires

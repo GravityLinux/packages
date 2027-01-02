@@ -5,7 +5,26 @@ Release:        113.gravity%{?dist}
 Summary:        Fedora-specific Gravity first-boot utilities
 License:        MIT
 URL:            https://github.com/GravityLinux/packages
-Source0:        %{name}-%{version}.tar.gz
+Source0:        LICENSE
+Source1:        SLEEP-POLICY.md
+Source2:        SWAP-POLICY.md
+Source10:       gravity-extras-firstboot.service
+Source11:       gravity-usb4-sleep-inhibit@.service
+Source12:       gravity-default-vrr.service
+Source20:       90-gravity-usb4-sleep-inhibit.rules
+Source21:       91-gravity-smc-restart.rules
+Source22:       92-gravity-usb-wakeup.rules
+Source23:       65-autosuspend-override-asahi.hwdb
+Source30:       install-extras.sh
+Source31:       setup-swap.sh
+Source32:       smc-restart-quirk
+Source33:       set-default-vrr.sh
+Source34:       usb-wakeup-enable
+Source40:       gravity-enable-zswap.conf
+Source41:       60-gravity-mglru-min-ttl.conf
+Source42:       90-gravity-power.conf
+Source50:       gravity-ecore-generator
+Source51:       gravity-ecore-user-generator
 BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
 Requires:       dnf
@@ -26,7 +45,13 @@ Fedora's default zram; setup-swap.sh remains as a manual swapfile tool.
 Derived from Fedora Asahi Remix first-boot integration.
 
 %prep
-%autosetup
+%setup -c -T
+cp -p %{SOURCE0} %{SOURCE1} %{SOURCE2} \
+      %{SOURCE10} %{SOURCE11} %{SOURCE12} \
+      %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23} \
+      %{SOURCE30} %{SOURCE31} %{SOURCE32} %{SOURCE33} %{SOURCE34} \
+      %{SOURCE40} %{SOURCE41} %{SOURCE42} \
+      %{SOURCE50} %{SOURCE51} .
 
 %build
 

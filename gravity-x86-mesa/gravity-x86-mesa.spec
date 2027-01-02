@@ -2,13 +2,12 @@
 # x86_64 from the system Mesa's pinned source (see mesa-fex-guest.spec), as
 # noarch packages for ARM64 systems. Nothing is compiled here.
 #
-# tools/package.py defines from sources.json and downloads.lock.json:
-# gravity_rpm_url (the pinned COPR result, checked against its SHA256),
-# gravity_rpm_version and gravity_rpm_release (that RPM's, which this package
-# mirrors) and gravity_git_ref (the Mesa commit it was built from). `make pin`
-# updates them after COPR builds mesa-fex-guest; nothing here changes on a
-# Mesa update.
-#
+# Update gravity_git_ref, mesa_fex_copr_build, Version, and mesa_fex_release
+# after a new mesa-fex-guest COPR build completes.
+%global gravity_git_ref 997e7ee7894983cdfb109f0d024f4940d0f5fd2f
+%global mesa_fex_copr_build 11482371
+%global mesa_fex_release 115.gravity.1
+
 # The x86 ELF files must not feed RPM's dependency generators, stripping or
 # build-id links.
 %global debug_package %{nil}
@@ -19,12 +18,12 @@
 %global payload payload/usr/lib/mesa-fex-guest
 
 Name:           gravity-x86-mesa
-Version:        %{gravity_rpm_version}
-Release:        %{gravity_rpm_release}%{?dist}
+Version:        26.3.0~devel
+Release:        %{mesa_fex_release}%{?dist}
 Summary:        Apple GPU x86 Mesa for gravity-x86's FEX root filesystem
 License:        MIT
 URL:            https://github.com/GravityLinux/mesa
-Source0:        %{gravity_rpm_url}
+Source0:        https://download.copr.fedorainfracloud.org/results/adevwithanidea/gravity/fedora-44-x86_64/%{mesa_fex_copr_build}-mesa-fex-guest/mesa-fex-guest-%{version}-%{mesa_fex_release}.fc44.x86_64.rpm
 Source1:        README.md
 Source2:        README-fex-guestos-mesa.md
 BuildArch:      noarch

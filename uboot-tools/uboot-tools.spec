@@ -2,6 +2,7 @@
 %bcond_without toolsonly
 
 # Set it to "opensbi" (stable) or "opensbi-unstable" (unstable, git)
+%global commit f26ca6ee5d6326e3e043c704400784c56e193f76
 %global opensbi opensbi
 
 Name:     uboot-tools
@@ -14,7 +15,7 @@ Summary:  U-Boot utilities
 License:  GPL-2.0-or-later AND LicenseRef-Callaway-BSD AND LGPL-2.1-or-later AND LGPL-2.0-or-later
 URL:      https://u-boot-project.org/
 ExcludeArch: s390x
-Source0:  u-boot-%{version}%{?candidate:-%{candidate}}.tar.gz
+Source0:  https://github.com/GravityLinux/u-boot/archive/%{commit}/u-boot-%{commit}.tar.gz
 Source1:  aarch64-boards
 Source2:  riscv64-boards
 Source3:  x86_64-boards
@@ -107,7 +108,7 @@ U-Boot firmware binaries for x86_64 boards
 %endif
 
 %prep
-%autosetup -p1 -n u-boot-%{version}%{?candidate:-%{candidate}}
+%autosetup -p1 -n u-boot-%{commit}
 
 cp %SOURCE1 %SOURCE2 %SOURCE3 .
 

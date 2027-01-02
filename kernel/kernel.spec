@@ -155,14 +155,14 @@ Summary: The Linux kernel
 %global gemini 0
 # Include Fedora files
 %global include_fedora 1
-# Include RHEL files
-%global include_rhel 1
-# Include RT files
-%global include_rt 1
+# Include RHEL files (Gravity: only Fedora aarch64 16K config is carried)
+%global include_rhel 0
+# Include RT files (Gravity: no RT kernels)
+%global include_rt 0
 # Include Automotive files
 %global include_automotive 0
 # Provide Patchlist.changelog file
-%global patchlist_changelog 1
+%global patchlist_changelog 0
 # Set released_kernel to 1 when the upstream source tarball contains a
 #  kernel release. (This includes prepatch or "rc" releases.)
 # Set released_kernel to 0 when the upstream source tarball contains an
@@ -172,8 +172,9 @@ Summary: The Linux kernel
 %define specrpmversion 7.3.9
 %define specversion 7.3.9
 %define patchversion 7.3
-# Gravity release number: the one place to bump it (changelog aside).
+# Gravity release number and pinned GravityLinux/linux commit.
 %global gravity_release 553
+%global gravity_commit 22b21ad2d5c7a5a30ed7d623b54d6896b46d5c03
 %define pkgrelease %{gravity_release}.gravity
 %define kversion 7
 %define tarfile_release 7.3.9
@@ -975,10 +976,9 @@ BuildRequires: redhat-sb-certs >= 9.4-0.1
 # exact git commit you can run
 #
 # xzcat -qq ${TARBALL} | git get-tar-commit-id
-Source0: https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-%{tarfile_release}.tar.xz
+Source0: https://github.com/GravityLinux/linux/archive/%{gravity_commit}/linux-%{gravity_commit}.tar.gz
 
 Source1: Makefile.rhelver
-Source2: %{name}.changelog
 
 Source10: redhatsecurebootca5.cer
 Source13: redhatsecureboot501.cer
@@ -1048,32 +1048,13 @@ Source41: x509.genkey.centos
 %if 0%{?include_fedora}
 Source50: x509.genkey.fedora
 
-Source52: %{name}-aarch64-fedora.config
-Source53: %{name}-aarch64-debug-fedora.config
+# Gravity: carry only Fedora's untouched aarch64-16k baseline config;
+# Gravity's small overlay fragments (Source900/Source901) are merged in %%prep.
 Source54: %{name}-aarch64-16k-fedora.config
-Source55: %{name}-aarch64-16k-debug-fedora.config
-Source56: %{name}-ppc64le-fedora.config
-Source57: %{name}-ppc64le-debug-fedora.config
-Source58: %{name}-s390x-fedora.config
-Source59: %{name}-s390x-debug-fedora.config
-Source60: %{name}-x86_64-fedora.config
-Source61: %{name}-x86_64-debug-fedora.config
-Source700: %{name}-riscv64-fedora.config
-Source701: %{name}-riscv64-debug-fedora.config
 
 Source62: def_variants.yaml.fedora
 %endif
 
-Source70: partial-kgcov-snip.config
-Source71: partial-kgcov-debug-snip.config
-Source72: partial-clang-snip.config
-Source73: partial-clang-debug-snip.config
-Source74: partial-clang_lto-x86_64-snip.config
-Source75: partial-clang_lto-x86_64-debug-snip.config
-Source76: partial-clang_lto-aarch64-snip.config
-Source77: partial-clang_lto-aarch64-debug-snip.config
-Source78: partial-clang-s390x-snip.config
-Source79: partial-clang-s390x-debug-snip.config
 Source80: generate_all_configs.sh
 Source81: process_configs.sh
 
@@ -1084,54 +1065,16 @@ Source85: kernel.sbat.template
 
 Source86: dracut-virt.conf
 
-Source87: flavors
-
 Source151: uki_create_addons.py
 Source152: uki_addons.json
 
-Source100: rheldup3.x509
-Source101: rhelkpatch1.x509
-Source102: nvidiagpuoot001.x509
-Source103: rhelimaca1.x509
-Source104: rhelima.x509
-Source105: rhelima_centos.x509
 Source106: fedoraimaca.x509
-Source107: nvidiajetsonsoc.x509
-Source108: nvidiabfdpu.x509
 
 %if 0%{?fedora}%{?eln}
 %define ima_ca_cert %{SOURCE106}
 %endif
 
-%if 0%{?rhel} && !0%{?eln}
-%define ima_ca_cert %{SOURCE103}
-# rhel && !eln
-%endif
-
-%if 0%{?centos}
-%define ima_signing_cert %{SOURCE105}
-%else
-%define ima_signing_cert %{SOURCE104}
-%endif
-
 %define ima_cert_name ima.cer
-
-Source200: check-kabi
-
-Source201: Module.kabi_aarch64
-Source202: Module.kabi_ppc64le
-Source203: Module.kabi_s390x
-Source204: Module.kabi_x86_64
-Source205: Module.kabi_riscv64
-
-Source210: Module.kabi_dup_aarch64
-Source211: Module.kabi_dup_ppc64le
-Source212: Module.kabi_dup_s390x
-Source213: Module.kabi_dup_x86_64
-Source214: Module.kabi_dup_riscv64
-
-Source300: kernel-abi-stablelists-%{kabiversion}.tar.xz
-Source301: kernel-kabi-dw-%{kabiversion}.tar.xz
 
 %if 0%{?include_rt}
 %if 0%{?include_rhel}
@@ -1175,18 +1118,11 @@ Source2002: kvm_stat.logrotate
 # Sources for kernel-kmap-internal
 Source2100: kmap.py
 
-# Some people enjoy building customized kernels from the dist-git in Fedora and
-# use this to override configuration options. One day they may all use the
-# source tree, but in the mean time we carry this to support the legacy workflow
 Source3000: merge.py
-Source3001: kernel-local
-%if %{patchlist_changelog}
-Source3002: Patchlist.changelog
-%endif
 
-Source4000: README.rst
-Source4001: rpminspect.yaml
-Source4002: gating.yaml
+# Gravity config fragments merged onto Fedora's untouched 16K config in %%prep.
+Source900: gravity.config
+Source901: gravity-trim.config
 
 
 ## Patches needed for building this package
@@ -1194,13 +1130,7 @@ Source4002: gating.yaml
 %if !%{nopatches}
 
 Patch1: patch-%{patchversion}-redhat.patch
-# Gravity Linux: P3S and Apple silicon (M4) support, GravityLinux/linux
-# integration branch relative to v7.3 (see sources.json).
-Patch2: gravity-m4.patch
 %endif
-
-# empty final patch to facilitate testing of kernel patches
-Patch999999: linux-kernel-test.patch
 
 # END OF PATCH DEFINITIONS
 
@@ -2139,7 +2069,7 @@ ApplyOptionalPatch()
 
 %{log_msg "Untar kernel tarball"}
 %setup -q -n kernel-%{tarfile_release} -c
-mv linux-%{tarfile_release} linux-%{KVERREL}
+mv linux-%{gravity_commit} linux-%{KVERREL}
 
 cd linux-%{KVERREL}
 cp -a %{SOURCE1} .
@@ -2149,9 +2079,6 @@ cp -a %{SOURCE1} .
 
 ApplyOptionalPatch patch-%{patchversion}-redhat.patch
 %endif
-
-ApplyOptionalPatch linux-kernel-test.patch
-ApplyOptionalPatch gravity-m4.patch
 
 %if %{with_arm64_16k}
 # grub's 20-grub.install makes a new kernel the boot default only if its
@@ -2211,24 +2138,15 @@ cp $RPM_SOURCE_DIR/%{name}-*.config .
 cp %{SOURCE80} .
 # merge.py
 cp %{SOURCE3000} .
-# kernel-local - rename and copy for partial snippet config process
-cp %{SOURCE3001} partial-kernel-local-snip.config
-cp %{SOURCE3001} partial-kernel-local-debug-snip.config
 FLAVOR=%{primary_target} SPECPACKAGE_NAME=%{name} SPECVERSION=%{specversion} SPECRPMVERSION=%{specrpmversion} ./generate_all_configs.sh
 
 # Collect custom defined config options
 %{log_msg "Collect custom defined config options"}
 PARTIAL_CONFIGS=""
-%if %{with_gcov}
-PARTIAL_CONFIGS="$PARTIAL_CONFIGS %{SOURCE70} %{SOURCE71}"
-%endif
-%if %{with toolchain_clang}
-PARTIAL_CONFIGS="$PARTIAL_CONFIGS %{SOURCE72} %{SOURCE73} %{SOURCE78} %{SOURCE79}"
-%endif
-%if %{with clang_lto}
-PARTIAL_CONFIGS="$PARTIAL_CONFIGS %{SOURCE74} %{SOURCE75} %{SOURCE76} %{SOURCE77}"
-%endif
-PARTIAL_CONFIGS="$PARTIAL_CONFIGS partial-kernel-local-snip.config partial-kernel-local-debug-snip.config"
+# Gravity: normalize CONFIG_*=n to "# CONFIG_* is not set" and merge Gravity's
+# small config fragments onto Fedora's untouched 16K baseline via merge.py.
+sed 's/^\(CONFIG_[A-Za-z0-9_]*\)=n$/# \1 is not set/' %{SOURCE900} %{SOURCE901} > partial-gravity-snip.config
+PARTIAL_CONFIGS="$PARTIAL_CONFIGS partial-gravity-snip.config"
 
 GetArch()
 {
