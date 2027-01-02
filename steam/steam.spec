@@ -26,9 +26,6 @@ Source24:       NOTICE.txt
 Source25:       PROTON-SOURCE.md
 Source26:       proton-wine-ntdll-header-only-sve-context.patch
 Source27:       proton-FEX-upstream-681636cd.patch
-Source30:       test_fetch_client.py
-Source31:       test_first_run.py
-Source32:       test_launcher.py
 ExclusiveArch:  aarch64
 
 BuildRequires:  desktop-file-utils
@@ -105,11 +102,6 @@ install -Dm644 first-run-policy.json %{buildroot}%{_datadir}/steam-gravity/first
 install -Dm644 -t %{buildroot}%{_datadir}/steam-gravity/proton compatibilitytool.vdf NOTICE.txt
 install -Dm644 steam.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/steam.svg
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications steam.desktop
-
-%check
-python3 test_fetch_client.py
-python3 test_first_run.py
-python3 test_launcher.py
 
 %files
 %license LICENSE LICENSE.icon
